@@ -12,6 +12,7 @@ export default function ProgrammeGlance({ programme, settings }: ProgrammeGlance
     { label: 'Duration', value: programme.duration },
     { label: 'Pattern', value: programme.pattern },
     { label: 'Affiliating university', value: settings.affiliation },
+    { label: 'Affiliation order', value: settings.affiliation_order },
     { label: 'Eligibility', value: programme.eligibility },
     { label: 'Intake', value: programme.intake },
     { label: 'Fees', value: programme.fee_note },

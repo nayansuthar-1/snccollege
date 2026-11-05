@@ -14,6 +14,17 @@ export default function TopBar({ settings }: { settings: Settings }) {
       <Container className="flex h-10 items-center justify-between gap-6">
         <nav aria-label="Quick links">
           <ul className="flex items-center gap-5">
+            {settings.admission_open && (
+              <li>
+                <Link
+                  href="/admissions/apply"
+                  className="inline-flex items-center gap-1.5 font-semibold text-gold-400 transition-colors duration-200 hover:text-gold-300"
+                >
+                  <span className="size-1.5 rounded-full bg-gold-400" aria-hidden="true" />
+                  {settings.session_label ? `Admissions Open ${settings.session_label}` : 'Admissions Open'}
+                </Link>
+              </li>
+            )}
             {utilityLinks.map((link) => (
               <li key={link.href}>
                 <Link href={link.href} className="transition-colors duration-200 hover:text-gold-400">

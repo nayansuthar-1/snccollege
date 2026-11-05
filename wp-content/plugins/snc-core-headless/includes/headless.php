@@ -7,8 +7,10 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-function snc_frontend_url(): string {
-    return defined('SNC_FRONTEND_URL') ? untrailingslashit(SNC_FRONTEND_URL) : '';
+if (!function_exists('snc_frontend_url')) {
+    function snc_frontend_url(): string {
+        return defined('SNC_FRONTEND_URL') ? untrailingslashit(SNC_FRONTEND_URL) : '';
+    }
 }
 
 /** Send visitors of the WordPress theme front-end to the Next.js site. */

@@ -21,16 +21,17 @@
    - List of elective subjects offered for each programme.
 
 2. **Official Contact Information**
-   - Main Admission Helpline Phone Number:
-   - College Office Phone Number:
-   - Official WhatsApp Number for queries:
-   - Primary College Email Address:
-   - Official College Address:
+   - Main Admission Helpline Phone Number: +91 94143 52319 [Verified]
+   - College Office Phone Number: +91 99830 05899 [Verified]
+   - Official WhatsApp Number for queries: +91 94143 52319 [Verified]
+   - Primary College Email Address: sncdpr@gmail.com [Verified]
+   - Official College Address: Merop Road, Near Tehsil, M. Dhambola, Simalwara, Dungarpur, Rajasthan 314403 [Verified]
+   - College Office Working Hours: **10:00 AM to 5:00 PM** [Received 2026-10-13]
 
 3. **Current Admission Status & Links**
-   - Session label (e.g., "2026–27" or "2025–26"):
-   - Is admission currently Open or Closed?
-   - Link for online application (College form, GGTU University portal, or Rajasthan SSO portal link):
+   - Session label: **2026-27** (college stated 2026-2027) [Received 2026-10-13]
+   - Is admission currently Open or Closed?: **OPEN** ("Admissions remain open as long as university exam forms are being filled out") [Received 2026-10-13]
+   - Link for online application: **Offline admission** (conducted at college office) [Received 2026-10-13]
 
 4. **Recent Notices & Circulars (PDFs)**
    - 5 to 10 recent official notices/orders issued in the last 6 months (Admission, Exams, Holidays, Scholarships, General).
@@ -46,16 +47,17 @@
 ### B. For Principal & College Management
 
 1. **Leadership Messages & Names**
-   - **Chairman / Founder:** Exact name spelling (**Prashant Choubisa** or **Prasshant Choubisa**), official designation, 1 passport-style photograph (clean background), and message text (150–300 words).
+   - **Chairman / Founder:** Exact name spelling (**Prashant Choubisa**), official designation, 1 passport-style photograph (clean background), and message text. [Text and name verified; photo pending]
    - **Principal:** Full name, educational qualifications, 1 photograph (clean background), and message text (150–300 words).
 
 2. **Affiliation & Regulatory Facts**
-   - **NAAC Status:** Is the college currently NAAC accredited? If yes, provide Grade and Year. If in process or not accredited, please confirm so no incorrect claim appears.
-   - **AISHE Code:** Exact All India Survey on Higher Education code for SNC College.
-   - **University Affiliation:** Affiliation letter number or confirmation for Govind Guru Tribal University (GGTU), Banswara.
+   - **NAAC Status:** **Not accredited** (college confirmed "No" on 2026-10-13). No incorrect claims appear on website.
+   - **AISHE Code:** **C-60759** [Received 2026-10-13]
+   - **University Affiliation:** Letter / Order Number **F/GGTU/Affiliation/2025/1992** [Received 2026-10-13]
 
-3. **Staff Directory (Excel Sheet)**
-   - List of all teaching and non-teaching staff members:
+3. **Staff Directory (Excel Sheet)** [Received & Published 2026-10-14]
+   - 10 staff members (7 teaching, 3 non-teaching) and portrait photos received, imported, and published.
+
      - Full Name
      - Designation (e.g., Assistant Professor, Lecturer, Lab Assistant, Clerk)
      - Department (Arts / Science / Administration)
@@ -68,7 +70,7 @@
 ### C. For Media / IT Coordinator
 
 1. **Google Business Listing & Reviews**
-   - Google Maps location pin link (Share link from Google Maps).
+   - Google Maps location pin link: **https://maps.app.goo.gl/eZWSeZ9FuYLEdKv76** [Received 2026-10-13]
    - The current **Star Rating** (e.g., 4.3) and **Total Review Count** from the college's Google Business profile.
    - 3 to 4 positive student/parent reviews from Google Maps to feature on the homepage:
      - Reviewer's exact name
@@ -100,7 +102,7 @@
 3. **Previous Years' Examination Papers**
    - Sample university question papers for students to download.
 4. **College Office Working Hours**
-   - Days open (e.g., Monday to Saturday) and timings (e.g., 9:00 AM – 3:30 PM).
+   - **10:00 AM to 5:00 PM** [Received 2026-10-13]
 5. **Scholarships Information**
    - Names of Rajasthan state and Central scholarship schemes accepted (e.g., Samajik Nyay Vibhag, Post Matric Scholarship, Tribal Area Development TAD).
 
@@ -113,7 +115,9 @@
 2. **Photo Gallery Albums**
    - 5 to 10 photos each for recent events: Sports Week, NSS Camp, Cultural Day, Science Exhibition.
 3. **Social Media Links**
-   - Official links for Facebook page, Instagram profile, and YouTube channel.
+   - Facebook: `https://facebook.com/SNCsimalwara` [Verified]
+   - Instagram: `https://instagram.com/snc_college_dpr` [Received 2026-10-13]
+   - YouTube: `https://youtube.com/@pragatiandsnccollege` [Verified 2026-10-13]
 
 ---
 

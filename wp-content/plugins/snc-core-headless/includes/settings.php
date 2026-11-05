@@ -31,6 +31,8 @@ function snc_settings_schema(): array {
         'hindi_name'     => ['identity', 'College name in Hindi', 'text', 'Shown in the footer.'],
         'short_about'    => ['identity', 'Short description', 'textarea', 'Footer text, max ~45 words.'],
         'affiliation'    => ['identity', 'Affiliating university', 'text', 'Shown on programme pages, e.g. Govind Guru Tribal University (GGTU), Banswara.'],
+        'affiliation_order' => ['identity', 'Affiliation order number', 'text', 'e.g. F/GGTU/Affiliation/2025/1992.'],
+        'aishe_code'     => ['identity', 'AISHE code', 'text', 'All India Survey on Higher Education code, e.g. C-60759.'],
         'phone_admission' => ['contact', 'Admission phone', 'text', 'e.g. +91 94143 52319'],
         'phone_office'   => ['contact', 'Office phone', 'text', ''],
         'whatsapp'       => ['contact', 'WhatsApp number', 'text', '10-digit mobile number or with country code.'],
@@ -58,6 +60,8 @@ function snc_settings_schema(): array {
         'google_review_count'  => ['reviews', 'Number of Google reviews', 'text', 'e.g. 87. Shown under the score.'],
         'google_reviews_url'   => ['reviews', 'Link to the Google listing', 'url', 'The "Share" link of the college on Google Maps, so visitors can read and leave reviews.'],
         'default_og_image_id' => ['seo', 'Default share image', 'image', '1200 × 630 px, used when a page has no featured image.'],
+        'frontend_url'        => ['headless', 'Frontend website URL', 'url', 'e.g. https://snccollege.vercel.app. Visitors to this WordPress backend will be redirected here. Overrides or falls back to SNC_FRONTEND_URL in wp-config.php.'],
+        'revalidate_secret'   => ['headless', 'Revalidation Secret', 'text', 'Shared secret matching REVALIDATE_SECRET in Vercel. Used for on-demand ISR cache revalidation when content changes. Overrides or falls back to SNC_REVALIDATE_SECRET in wp-config.php.'],
     ];
 }
 
@@ -70,7 +74,27 @@ function snc_settings_sections(): array {
         'home'      => 'Homepage',
         'reviews'   => 'Reviews',
         'seo'       => 'Search & sharing',
+        'headless'  => 'Frontend & Revalidation (Headless)',
     ];
+}
+
+function snc_frontend_url(): string {
+    if (defined('SNC_FRONTEND_URL') && SNC_FRONTEND_URL !== '') {
+        return untrailingslashit(SNC_FRONTEND_URL);
+    }
+    $settings = snc_get_settings();
+    if (!empty($settings['frontend_url'])) {
+        return untrailingslashit($settings['frontend_url']);
+    }
+    return '';
+}
+
+function snc_revalidate_secret(): string {
+    if (defined('SNC_REVALIDATE_SECRET') && SNC_REVALIDATE_SECRET !== '') {
+        return (string) SNC_REVALIDATE_SECRET;
+    }
+    $settings = snc_get_settings();
+    return (string) ($settings['revalidate_secret'] ?? '');
 }
 
 function snc_settings_defaults(): array {

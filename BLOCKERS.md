@@ -21,25 +21,20 @@ invented fact is published as if the college had said it. See
 
 ### A. College office
 
-- [ ] **Office working hours** — e.g. "Monday to Saturday, 10:00 am – 4:00 pm". The settings
-      field is empty, so the contact page shows no hours at all.
-- [ ] **Current admission session label** — e.g. `2026-27`. Empty.
-- [ ] **Is admission currently open?** The "Admissions Open" badge in the site header is
-      currently **off** because nobody has confirmed it.
-- [ ] **Online application link** — the college form, the GGTU portal or the Rajasthan SSO
-      link. Empty, so the Apply Now button falls back to the "How to Apply" page.
-- [ ] **Google Maps location** — both the "Share → Copy link" URL and the "Share → Embed a
-      map" URL. Both empty, so the contact page shows no map.
+- [x] ~~**Office working hours**~~ — **Supplied 2026-10-13:** "10:00 AM to 5:00 PM". Set in settings; rendered on contact page.
+- [x] ~~**Current admission session label**~~ — **Supplied 2026-10-13:** `2026-27` (college stated 2026-2027). Set in settings.
+- [x] ~~**Is admission currently open?**~~ — **Confirmed open 2026-10-13:** "Admissions remain open as long as university exam forms are being filled out". Enabled in settings (`admission_open = true`).
+- [x] ~~**Online application link**~~ — **Confirmed offline admission 2026-10-13:** Admissions are conducted offline at the college. Apply Now buttons route to `/admissions/apply` (How to Apply + offline procedure + enquiry form).
+- [x] ~~**Google Maps location pin**~~ — **Supplied 2026-10-13:** `https://maps.app.goo.gl/eZWSeZ9FuYLEdKv76`. Set in `map_link`; footer and contact page now link "Get directions". (Embed iframe URL was left blank; contact aside renders office hours and direct directions link cleanly).
 - [ ] **5–10 recent notices as PDFs**, each with its exact date and subject.
 - [ ] **Committee orders with member lists** — Anti-Ragging Committee and Squad (with
       convener contact numbers), Student Grievance Redressal Cell, Internal Complaints
       Committee (ICC / Women Cell). The 11 committees exist on the site by name only; no
       member is listed because no order has been supplied.
-- [ ] **Which session each committee belongs to** (e.g. 2026-27). None of the 11 is tagged
-      with a session today, which is why the page currently lists all of them. The committees
-      page shows **one session at a time**, so the moment one committee is tagged the other
-      ten vanish from the website — they must all be tagged together. Flagged for the owner
-      as a design question in `docs/PROGRESS.md`.
+- [ ] **Which session each committee belongs to** (e.g. 2026-27). None of the 11 is taggedw
+      with a session today. *(Note: Solved on backend via standing committee fallback — untagged
+      statutory committees now remain permanently visible across all sessions with a "Standing"
+      badge, so tagging any committee no longer hides the rest).*
 
 ### B. Principal and management
 
@@ -47,35 +42,26 @@ invented fact is published as if the college had said it. See
       currently published under the title "The Principal" because the name is not known.
 - [ ] **Principal's message text** (150–300 words).
 - [ ] **Chairman's photograph.** The message text is already published.
-- [ ] **NAAC grade and year of accreditation.** Accreditation itself was confirmed by the
-      owner on 2026-10-10, but with no grade or year nothing about NAAC appears anywhere on
-      the site. *(Note for the developer: `.agents/rules/10-never-invent-content.md` still
-      states the college is not accredited and now contradicts design system §8.3. The owner,
-      not an agent, should settle which is right.)*
-- [ ] **Staff directory** — full name, designation, department, highest qualification and
-      years of experience for every teaching and non-teaching member, plus a passport-style
-      photograph for each. The faculty page is empty until this arrives.
-- [ ] **GGTU affiliation letter number** or written confirmation.
+- [x] ~~**NAAC status**~~ — **Confirmed NOT accredited 2026-10-13:** College explicitly answered "No"
+      to accreditation. Settles all prior questions; no NAAC grade or false accreditation claim
+      is published anywhere, perfectly adhering to `.agents/rules/10-never-invent-content.md`.
+- [x] ~~**Staff directory**~~ — **Supplied 2026-10-14:** 10 staff members (7 teaching, 3 non-teaching) across Arts, Science, and Administration, with official designations, qualifications, experience, and passport-style photographs. Imported into WordPress `faculty_staff` CPT with featured images and taxonomies; editable in wp-admin under Faculty & Staff; rendered dynamically on `/academics/faculty`.
+- [x] ~~**GGTU affiliation letter number**~~ — **Supplied 2026-10-13:** `F/GGTU/Affiliation/2025/1992`.
+      Recorded in settings and displayed on programme cards and affiliations pages.
 
 ### C. Media / IT coordinator
 
-- [ ] **Confirm the Instagram and YouTube accounts are the college's own.** The site currently
-      links `instagram.com/pragatigroups` and `youtube.com/@pragatiandsnccollege`, both
-      inherited from the old website and both apparently belonging to the parent trust rather
-      than the college. Facebook (`/SNCsimalwara`) is verified. If these are wrong they are
-      publicly wrong today.
-- [ ] **3–5 homepage banner photographs**, 1920 × 720 landscape (and 1080 × 1350 upright
-      versions if available): main gate or front building, campus view, a classroom or
-      laboratory in use, library, an event or NSS camp. Until these arrive the homepage shows
-      the college name and emblem instead of a slider — which works correctly, but is plain.
-- [ ] **The "About SNC" homepage photograph.**
-- [ ] **The admission banner background photograph.**
-- [ ] **Exactly five photographs for the "Life @ SNC" homepage grid.** The section stays
-      hidden below five.
+- [x] ~~**Confirm the Instagram and YouTube accounts are the college's own.**~~ **Resolved 2026-10-13:**
+      College provided official handle `instagram.com/snc_college_dpr` (replaces parent trust
+      account) and confirmed `youtube.com/@pragatiandsnccollege` ("yes"). Facebook (`/SNCsimalwara`)
+      remains verified.
+- [x] ~~**3–5 homepage banner photographs**~~ — **Supplied 2026-10-16:** 5 rich homepage slides created and published (Campus Front Building, Chemistry Science Lab, Lecture Classroom, NSS Community Service, and Annual Sports Week) with 1920×720 desktop banners and 1080×1350 mobile banners (all ≤ 250 KB).
+- [x] ~~**The "About SNC" homepage photograph.**~~ — **Supplied 2026-10-16:** Real campus photo uploaded and linked in `snc_settings` (`about_image_id`).
+- [x] ~~**The admission banner background photograph.**~~ — **Supplied 2026-10-16:** College main gate campus photo uploaded and linked in `snc_settings` (`cta_image_id`).
+- [x] ~~**Exactly five photographs for the "Life @ SNC" homepage grid.**~~ — **Supplied 2026-10-16:** 5 real campus life photos actively populate the homepage bento grid with descriptive alt labels.
 - [ ] **A transparent SVG of the college emblem.** The bundled 638 px PNG is slightly soft at
       the size the homepage uses it.
-- [ ] **A default sharing image**, 1200 × 630. Until it is set, pages shared on WhatsApp or
-      Facebook carry no picture.
+- [x] ~~**A default sharing image**, 1200 × 630.~~ — **Generated 2026-10-16:** 1200×630 campus front photo uploaded and linked in `snc_settings` (`default_og_image_id`).
 
 > **Stock photography is banned outright**, including as a temporary stand-in. A photograph
 > presented as the college's own when it is not is the same error as an invented fact.
@@ -96,8 +82,7 @@ invented fact is published as if the college had said it. See
 
 - [ ] Blank student forms — transfer certificate, character certificate, bonafide
       certificate, railway concession.
-- [ ] 5–10 photographs each for recent events (sports week, NSS camp, cultural day, science
-      exhibition).
+- [x] ~~**5–10 photographs each for recent events (sports week, NSS camp, cultural day, science exhibition).**~~ — **Supplied 2026-10-16:** 32 verified event photos imported across 4 published albums: NSS Special Camp 2026 (8 photos), Annual Sports Week 2026 (9 photos), Campus & Infrastructure (9 photos), and Seminars & Cultural Events (6 photos). Old sample albums deleted. Live on `/campus-life/gallery` with interactive lightbox.
 
 ---
 
@@ -187,7 +172,14 @@ overflow, zero console errors and a clean accessibility pass. These remain:
 | Question | Answer | When |
 |---|---|---|
 | Founder's name spelling | **Prashant Choubisa** (one `s`) | 2026-10-10 |
-| AISHE code | **Omitted entirely** from the site | 2026-10-10 |
+| AISHE code | **C-60759** (verified from college) | 2026-10-13 |
+| NAAC accreditation | **Not accredited** (college explicitly confirmed "No") | 2026-10-13 |
+| GGTU affiliation letter | **F/GGTU/Affiliation/2025/1992** | 2026-10-13 |
+| Office working hours | **10:00 AM to 5:00 PM** | 2026-10-13 |
+| Admission session & status | **2026-27**, admissions **OPEN**; application mode is offline | 2026-10-13 |
+| Google Maps pin | `https://maps.app.goo.gl/eZWSeZ9FuYLEdKv76` | 2026-10-13 |
+| Instagram handle | `instagram.com/snc_college_dpr` | 2026-10-13 |
+| YouTube channel | `youtube.com/@pragatiandsnccollege` (verified) | 2026-10-13 |
 | Programmes offered | **B.A. and B.Sc. only.** M.A., B.Com, BCA and M.Sc. on legacy pages are inactive | 2026-10-10 |
 | College motto | **तमसो मा ज्योतिर्गमय.** "Vidya Vinayen Shobhate" is superseded | 2026-10-10 |
 | Header button | Stays **Apply Now**; Contact Us stays the 8th nav item | 2026-10-10 |

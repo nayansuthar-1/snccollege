@@ -75,6 +75,51 @@ function snc_seed_run(bool $reset, bool $samples, callable $log): void {
     }
     $log('Committees: ' . count(snc_seed_committees()));
 
+    foreach (snc_seed_faculty() as $f) {
+        $id = snc_seed_upsert('faculty_staff', $f['slug'], $f['name'], '', ['menu_order' => $f['order']]);
+        update_post_meta($id, 'snc_designation', $f['designation']);
+        update_post_meta($id, 'snc_qualification', $f['qualification']);
+        update_post_meta($id, 'snc_experience', $f['experience']);
+        update_post_meta($id, 'snc_email', $f['email']);
+        update_post_meta($id, 'snc_public_contact', $f['public_contact'] ? 1 : 0);
+        wp_set_object_terms($id, [$f['department']], 'program_department');
+        wp_set_object_terms($id, [$f['staff_type']], 'staff_type');
+
+        $photo_path = __DIR__ . '/data/staff/' . $f['photo'];
+        if (file_exists($photo_path)) {
+            $att_title = $f['name'] . ' - Photo';
+            $existing_att = get_posts([
+                'post_type'      => 'attachment',
+                'title'          => $att_title,
+                'posts_per_page' => 1,
+                'fields'         => 'ids',
+            ]);
+            $att_id = !empty($existing_att) ? (int) $existing_att[0] : 0;
+            if (!$att_id) {
+                require_once ABSPATH . 'wp-admin/includes/image.php';
+                require_once ABSPATH . 'wp-admin/includes/file.php';
+                require_once ABSPATH . 'wp-admin/includes/media.php';
+                $upload = wp_upload_bits(basename($photo_path), null, file_get_contents($photo_path));
+                if (empty($upload['error'])) {
+                    $att_id = (int) wp_insert_attachment([
+                        'post_mime_type' => $upload['type'] ?: 'image/jpeg',
+                        'post_title'     => $att_title,
+                        'post_status'    => 'inherit',
+                    ], $upload['file']);
+                    if ($att_id) {
+                        wp_update_attachment_metadata($att_id, wp_generate_attachment_metadata($att_id, $upload['file']));
+                        update_post_meta($att_id, '_wp_attachment_image_alt', $f['name']);
+                    }
+                }
+            }
+            if ($att_id) {
+                set_post_thumbnail($id, $att_id);
+            }
+        }
+    }
+    $log('Faculty & staff: ' . count(snc_seed_faculty()));
+
+
     foreach (snc_seed_pages() as $path => [$title, $subtitle, $content]) {
         $parts = explode('/', $path);
         $slug = array_pop($parts);
@@ -426,27 +471,9 @@ function snc_seed_samples(callable $log): void {
     }
     $log('Samples: documents ' . count($docs));
 
-    // Faculty — enough people to exercise the department tabs and the four-column grid.
-    $people = [
-        ['[SAMPLE] Faculty One', 'Assistant Professor (Hindi)', 'M.A., B.Ed.', 'arts', 'teaching'],
-        ['[SAMPLE] Faculty Two', 'Assistant Professor (Chemistry)', 'M.Sc., Ph.D.', 'science', 'teaching'],
-        ['[SAMPLE] Faculty Three', 'Assistant Professor (Zoology)', 'M.Sc.', 'science', 'teaching'],
-        ['[SAMPLE] Faculty Four', 'Assistant Professor (Political Science)', 'M.A., NET', 'arts', 'teaching'],
-        ['[SAMPLE] Faculty Five', 'Assistant Professor (Geography)', 'M.A., M.Phil.', 'arts', 'teaching'],
-        ['[SAMPLE] Faculty Six', 'Assistant Professor (Botany)', 'M.Sc.', 'science', 'teaching'],
-        ['[SAMPLE] Faculty Seven', 'Librarian', 'M.Lib.I.Sc.', 'administration', 'teaching'],
-        ['[SAMPLE] Staff One', 'Office Assistant', 'B.Com.', 'administration', 'non-teaching'],
-        ['[SAMPLE] Staff Two', 'Laboratory Assistant', 'B.Sc.', 'science', 'non-teaching'],
-        ['[SAMPLE] Staff Three', 'Accountant', 'B.Com., Tally', 'administration', 'non-teaching'],
-    ];
-    foreach ($people as $i => [$name, $desig, $qual, $dept, $staff]) {
-        $id = snc_seed_upsert('faculty_staff', sanitize_title($name), $name, '', ['menu_order' => $i + 1]);
-        update_post_meta($id, 'snc_designation', $desig);
-        update_post_meta($id, 'snc_qualification', $qual);
-        wp_set_object_terms($id, [$dept], 'program_department');
-        wp_set_object_terms($id, [$staff], 'staff_type');
-    }
-    $log('Samples: faculty ' . count($people));
+    // Faculty & Staff: Real verified staff from college is seeded in snc_seed_all().
+    // No [SAMPLE] faculty records are seeded.
+
 
     // Reviews — layout only. REAL Google reviews must be copied in by hand, with the
     // reviewer's name as the title and the permalink in "Link to the original review";

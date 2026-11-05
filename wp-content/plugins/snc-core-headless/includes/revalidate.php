@@ -67,7 +67,8 @@ add_action('add_option_' . SNC_SETTINGS_OPTION, fn() => snc_queue_revalidate(['s
 add_action('shutdown', function () {
     $tags = $GLOBALS['snc_revalidate_tags'] ?? [];
     $frontend = snc_frontend_url();
-    if (!$tags || $frontend === '' || !defined('SNC_REVALIDATE_SECRET') || SNC_REVALIDATE_SECRET === '') {
+    $secret = snc_revalidate_secret();
+    if (!$tags || $frontend === '' || $secret === '') {
         return;
     }
     // The frontend accepts max 20 tags; bulk edits collapse per-page tags into "pages" (every page fetch carries it).
@@ -77,7 +78,7 @@ add_action('shutdown', function () {
     $response = wp_remote_post($frontend . '/api/revalidate', [
         'timeout'  => 3,
         'blocking' => defined('WP_DEBUG') && WP_DEBUG, // blocking in debug so failures are logged
-        'headers'  => ['Content-Type' => 'application/json', 'x-snc-secret' => SNC_REVALIDATE_SECRET],
+        'headers'  => ['Content-Type' => 'application/json', 'x-snc-secret' => $secret],
         'body'     => wp_json_encode(['tags' => array_slice($tags, 0, 20)]),
     ]);
     if (defined('WP_DEBUG') && WP_DEBUG) {

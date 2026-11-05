@@ -4,7 +4,7 @@ import Container from '@/components/ui/Container';
 
 const popular = [
   { label: 'Admissions', href: '/admissions' },
-  { label: 'Notices', href: '/students/notices' },
+  { label: 'News Update', href: '/students/notices' },
   { label: 'Programmes', href: '/academics/programmes' },
   { label: 'Merit Lists', href: '/admissions/merit-lists' },
 ];

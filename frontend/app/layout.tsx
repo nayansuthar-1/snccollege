@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { Merriweather, Plus_Jakarta_Sans } from 'next/font/google';
+import localFont from 'next/font/local';
 import MobileActionBar from '@/components/layout/MobileActionBar';
 import SiteFooter from '@/components/layout/SiteFooter';
 import SiteHeader from '@/components/layout/SiteHeader';
@@ -10,6 +11,12 @@ import { siteConfig } from '@/config/site';
 import { telHref, whatsappHref } from '@/lib/contact';
 import { getSettings } from '@/lib/wp/api';
 import './globals.css';
+
+const albertus = localFont({
+  src: '../public/fonts/albr85w.ttf',
+  variable: '--font-college',
+  display: 'swap',
+});
 
 const merriweather = Merriweather({
   subsets: ['latin'],
@@ -63,8 +70,8 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
   const waHref = whatsappHref(settings.whatsapp);
 
   return (
-    <html lang="en" className={`${merriweather.variable} ${jakarta.variable}`}>
-      <body className="min-h-dvh bg-white pb-16 font-sans text-ink-700 lg:pb-0">
+    <html lang="en" suppressHydrationWarning className={`${merriweather.variable} ${jakarta.variable} ${albertus.variable}`}>
+      <body suppressHydrationWarning className="min-h-dvh bg-white pb-16 font-sans text-ink-700 lg:pb-0">
         <SkipLink />
         <TopBar settings={settings} />
         <SiteHeader settings={settings} />

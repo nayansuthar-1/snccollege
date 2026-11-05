@@ -54,7 +54,11 @@ function SlideContent({ slide, index }: { slide: Slide; index: number }) {
       <Container className="absolute inset-0 flex items-end pb-16 md:items-center md:pb-0">
         <div className="max-w-xl">
           {slide.eyebrow && <p className="mb-3 text-xs font-bold uppercase tracking-[0.16em] text-gold-400">{slide.eyebrow}</p>}
-          <h2 className="font-serif text-3xl font-bold leading-tight text-white md:text-5xl md:leading-[1.15]">{slide.heading}</h2>
+          {index === 0 ? (
+            <h1 className="font-serif text-3xl font-bold leading-tight text-white md:text-5xl md:leading-[1.15]">{slide.heading}</h1>
+          ) : (
+            <h2 className="font-serif text-3xl font-bold leading-tight text-white md:text-5xl md:leading-[1.15]">{slide.heading}</h2>
+          )}
           {slide.subtext && <p className="mt-4 text-base leading-relaxed text-white/85 md:text-lg">{slide.subtext}</p>}
           {(slide.cta1 || slide.cta2) && (
             <div className="mt-8 flex flex-wrap gap-3">

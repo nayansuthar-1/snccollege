@@ -9,7 +9,7 @@ export default function QuickLinks({ sessionLabel }: { sessionLabel: string }) {
   const items: Item[] = [
     { label: sessionLabel ? `Admissions ${sessionLabel}` : 'Admissions', sub: 'Process & eligibility', href: '/admissions', icon: GraduationCap },
     { label: 'Merit Lists', sub: 'Merit, waiting & admitted', href: '/admissions/merit-lists', icon: ListChecks },
-    { label: 'Notices', sub: 'Latest announcements', href: '/students/notices', icon: Bell },
+    { label: 'News Update', sub: 'Latest announcements', href: '/students/notices', icon: Bell },
     { label: 'Scholarships', sub: 'Government schemes', href: '/admissions/scholarships', icon: HandCoins },
   ];
 

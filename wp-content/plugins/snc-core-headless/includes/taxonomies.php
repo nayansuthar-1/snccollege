@@ -40,8 +40,8 @@ function snc_taxonomy_definitions(): array {
         ],
         'circular_type' => [
             'types'  => ['circulars'],
-            'plural' => 'Notice Types',
-            'single' => 'Notice Type',
+            'plural' => 'News Update Types',
+            'single' => 'News Update Type',
         ],
         'document_type' => [
             'types'  => ['documents'],

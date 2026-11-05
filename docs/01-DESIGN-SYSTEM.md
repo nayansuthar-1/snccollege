@@ -382,7 +382,7 @@ All cards: `rounded-xl border border-ink-200 bg-white shadow-sm`. Interactive ca
 | **FeatureCard** (Why choose SNC) | `p-6 md:p-8` · icon tile (§3.7) · `mt-5` H3 · `mt-2` body `text-sm leading-6` (max 2 lines of ~25 words). Not interactive. |
 | **ProgrammeCard** | image 16:10 top (`rounded-t-xl overflow-hidden`) · body `p-6 md:p-8`: Badge info (level "Undergraduate") · H3 programme name · meta row `mt-3 flex gap-4 text-sm text-ink-500` (Clock "3 years" · BookOpen "Semester pattern") · `mt-4` subjects as `flex flex-wrap gap-2` neutral badges · footer `mt-6 pt-6 border-t border-ink-200` link "View programme". **No fee or seat count unless the value comes from WordPress.** |
 | **NewsCard** | image 16:9 · `p-6`: meta (`CalendarDays` 16 + date, category badge) · `mt-3` H3 (2-line clamp) · `mt-2` excerpt (3-line clamp) · link. |
-| **PersonCard** (faculty) | `p-6 text-center`: portrait `size-28 mx-auto rounded-full object-cover` (or initials avatar `bg-primary-100 text-primary-800 font-serif text-2xl`) · H3 `mt-4 text-base` · designation `text-sm text-primary-800 font-medium` · department `text-sm text-ink-500` · qualification `mt-2 text-xs text-ink-500`. No phone numbers or personal emails shown unless WP field `public_contact` is true. |
+| **PersonCard** (faculty) | `p-6 text-center`: portrait `aspect-[3/4] w-40 mx-auto rounded-xl object-cover object-top` (or initials avatar `aspect-[3/4] w-40 bg-primary-100 text-primary-800 font-serif text-3xl`) · H3 `mt-4 text-base` · designation `text-sm text-primary-800 font-medium` · department `text-sm text-ink-500` · qualification `mt-2 text-xs text-ink-500` · experience `text-xs text-ink-400`. No phone numbers or personal emails shown unless WP field `public_contact` is true. |
 | **MessageCard** (Chairman/Principal) | `grid md:grid-cols-[180px_1fr] gap-6 p-6 md:p-8`: portrait 4:5 `rounded-lg` · quote mark `Quote` icon 28 `text-gold-500` · excerpt `font-serif text-lg leading-8 text-ink-900` (max ~60 words) · name `mt-5 font-semibold text-ink-900` · designation `text-sm text-ink-500` · link "Read full message". |
 | **TestimonialCard** | `p-6 md:p-8` · quote text `text-ink-700 leading-7` · `mt-6 flex items-center gap-3` avatar 44 + name + programme/batch. |
 | **InfoCard** (contact, facility) | icon tile · H3 · body / list. |
@@ -682,10 +682,14 @@ Formal, clear, institutional English. Short sentences. No marketing hype ("state
 | Address | Merop Road, Near Tehsil, M. Dhambola, Simalwara, Dungarpur, Rajasthan – 314403 | Verified (Contacts page) |
 | Phones | +91 99830 05899, +91 94143 52319 | Verified (Contacts page). `+91 94144 73665` in current build is **unverified — remove** |
 | Email | sncdpr@gmail.com | Verified |
-| Social | facebook.com/SNCsimalwara · WhatsApp +91 94143 52319 · YouTube @pragatiandsnccollege · Instagram @pragatigroups | Verify Instagram/YouTube handles with college |
+| Social | facebook.com/SNCsimalwara · WhatsApp +91 94143 52319 · YouTube @pragatiandsnccollege · Instagram @snc_college_dpr | Verified from college 2026-10-13 |
 | Sister institution | Pragati College, Dungarpur (2006) | Verified |
-| NAAC | Confirmed accredited by owner 2026-10-10; grade & year to be provided by owner before publishing | Pending grade/year details |
-| AISHE code | Omitted entirely (confirmed by owner 2026-10-10) | Verified omitted |
+| NAAC | Not accredited (college confirmed "No" on 2026-10-13) | Verified not accredited — no NAAC claims |
+| AISHE code | C-60759 (verified from college 2026-10-13) | Verified |
+| Affiliation order | F/GGTU/Affiliation/2025/1992 (GGTU Banswara) | Verified from college 2026-10-13 |
+| Office hours | 10:00 AM to 5:00 PM | Verified from college 2026-10-13 |
+| Google Maps location | https://maps.app.goo.gl/eZWSeZ9FuYLEdKv76 | Verified from college 2026-10-13 |
+| Admission session & status | Session 2026-27, admissions open; offline application mode | Verified from college 2026-10-13 |
 | Labs | Chemistry, Botany, Zoology, Geography, Computer lab; Wi-Fi campus; library | Verified (Disclosures/Infrastructure) |
 | Committees named | Cultural & Picnic, Discipline, Scholarship, … | Partially verified |
 

@@ -24,7 +24,7 @@ export default function StaticHero({ settings, applyHref }: { settings: Settings
             <span aria-hidden="true" className="h-0.5 w-8 bg-gold-500" />
             {eyebrow}
           </p>
-          <h1 className="font-serif text-3xl font-bold leading-tight text-white md:text-5xl md:leading-[1.15]">{name}</h1>
+          <h1 className="font-college text-3xl font-bold uppercase tracking-wide leading-tight text-white md:text-5xl md:leading-[1.15]">{name}</h1>
           {settings.short_about && <p className="mt-5 max-w-2xl text-base leading-relaxed text-white/80 md:text-lg">{settings.short_about}</p>}
           <div className="mt-8 flex flex-wrap gap-3">
             <Button href={applyHref} variant="accent" size="lg">

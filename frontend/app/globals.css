@@ -52,6 +52,7 @@
 
 @theme inline {
   --font-serif: var(--font-merriweather), Georgia, "Times New Roman", serif;
+  --font-college: var(--font-college), var(--font-serif);
   /* Devanagari glyphs fall through to system fonts (Nirmala UI / Noto / Kohinoor). */
   --font-sans: var(--font-jakarta), "Nirmala UI", "Noto Sans Devanagari", "Kohinoor Devanagari", system-ui, -apple-system, "Segoe UI", sans-serif;
 }

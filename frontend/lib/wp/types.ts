@@ -25,6 +25,8 @@ export type Settings = {
   hindi_name: string;
   short_about: string;
   affiliation: string;
+  affiliation_order: string;
+  aishe_code: string;
   phone_admission: string;
   phone_office: string;
   email: string;
@@ -62,6 +64,8 @@ export const emptySettings: Settings = {
   hindi_name: '',
   short_about: '',
   affiliation: '',
+  affiliation_order: '',
+  aishe_code: '',
   phone_admission: '',
   phone_office: '',
   email: '',

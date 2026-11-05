@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import ImagePlaceholder from '@/components/ui/ImagePlaceholder';
@@ -59,8 +60,12 @@ export default function MegaMenu({ item, id, open, alignRight, currentPath, onNa
           ))}
         </div>
         {item.panel && (
-          <div className="relative min-h-60">
-            <ImagePlaceholder tone="dark" className="absolute inset-0 h-full" label="" />
+          <div className="relative min-h-60 overflow-hidden">
+            {item.panel.image ? (
+              <Image src={item.panel.image} alt="" fill sizes="320px" className="object-cover" />
+            ) : (
+              <ImagePlaceholder tone="dark" className="absolute inset-0 h-full" label="" />
+            )}
             <div className="absolute inset-0 bg-primary-950/70" />
             <div className="absolute inset-x-0 bottom-0 p-5">
               <p className="text-xs font-bold uppercase tracking-[0.16em] text-gold-400">{item.panel.tagline}</p>

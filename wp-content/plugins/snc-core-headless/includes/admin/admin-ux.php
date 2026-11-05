@@ -29,7 +29,7 @@ add_action('admin_menu', function () {
 /** Clearer title placeholders. */
 add_filter('enter_title_here', function (string $text, WP_Post $post) {
     return match ($post->post_type) {
-        'circulars'     => 'Notice title, e.g. "B.A. Part I examination form schedule"',
+        'circulars'     => 'News update title, e.g. "B.A. Part I examination form schedule"',
         'merit_lists'   => 'List title, e.g. "B.A. Part I Merit List 1 (General)"',
         'documents'     => 'Document title, e.g. "B.Sc. Semester I Syllabus"',
         'faculty_staff' => 'Full name, e.g. "Dr. Name Surname"',
@@ -103,7 +103,44 @@ foreach (['circulars', 'merit_lists', 'documents'] as $snc_type) {
     }, 10, 2);
 }
 
+/** Faculty list: show photo thumbnail, designation, and experience. */
+add_filter('manage_faculty_staff_posts_columns', function (array $cols) {
+    $new = [];
+    foreach ($cols as $key => $title) {
+        if ($key === 'title') {
+            $new['snc_photo'] = 'Photo';
+            $new[$key] = 'Name';
+            $new['snc_designation'] = 'Designation';
+            $new['snc_experience'] = 'Experience';
+            continue;
+        }
+        $new[$key] = $title;
+    }
+    return $new;
+});
+
+add_action('manage_faculty_staff_posts_custom_column', function (string $col, int $post_id) {
+    switch ($col) {
+        case 'snc_photo':
+            $thumb_id = get_post_thumbnail_id($post_id);
+            if ($thumb_id) {
+                echo wp_get_attachment_image($thumb_id, [44, 44], false, ['style' => 'width:44px;height:44px;border-radius:50%;object-fit:cover;']);
+            } else {
+                echo '<span style="display:inline-block;width:44px;height:44px;border-radius:50%;background:#e2e8f0;text-align:center;line-height:44px;color:#64748b;font-weight:bold;">—</span>';
+            }
+            break;
+        case 'snc_designation':
+            echo esc_html((string) get_post_meta($post_id, 'snc_designation', true));
+            break;
+        case 'snc_experience':
+            $exp = (string) get_post_meta($post_id, 'snc_experience', true);
+            echo esc_html($exp !== '' ? $exp : '—');
+            break;
+    }
+}, 10, 2);
+
 /** Enquiry list: show phone and programme. */
+
 add_filter('manage_enquiry_posts_columns', fn(array $cols) => array_merge($cols, ['snc_phone' => 'Mobile', 'snc_programme' => 'Programme']));
 add_action('manage_enquiry_posts_custom_column', function (string $col, int $post_id) {
     if (in_array($col, ['snc_phone', 'snc_programme'], true)) {

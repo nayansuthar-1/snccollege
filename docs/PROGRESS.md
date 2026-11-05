@@ -952,46 +952,148 @@ production, because every other phase is blocked. No production step was attempt
 
 ---
 
+## Phase C / Blocker Clearance: Verification and Intake of Basic College Information (2026-10-13)
+**Status:** done (clears 7 launch blockers)
+**Summary:** Integrated verified core institutional facts received directly from the college administration:
+1. **Office working hours:** "10:00 AM to 5:00 PM" set in settings and rendered on `/contact`.
+2. **Admission status & mode:** Session label `2026-27` confirmed, admissions confirmed OPEN ("Admissions remain open as long as university exam forms are being filled out"), and application mode confirmed as offline (Apply Now buttons route to `/admissions/apply` with offline guidance and enquiry form).
+3. **Google Maps location:** Verified share link (`https://maps.app.goo.gl/eZWSeZ9FuYLEdKv76`) added to settings with direct "Get directions" links in footer and contact page.
+4. **Social media verification:** Official Instagram handle `snc_college_dpr` (`instagram.com/snc_college_dpr`) replaces parent trust link; YouTube channel `youtube.com/@pragatiandsnccollege` verified and confirmed ("yes").
+5. **NAAC accreditation definitively resolved:** College officially responded "No [no]" — not accredited. Resolves prior ambiguity; no NAAC grade or accreditation claim appears on the site, in strict accordance with `.agents/rules/10-never-invent-content.md`.
+6. **Official AISHE code:** College provided real AISHE code `C-60759` (replacing the old discarded code `C-39947`). Registered in settings schema and displayed in footer.
+7. **GGTU affiliation order:** Letter / order number `F/GGTU/Affiliation/2025/1992` recorded in settings, displayed on programme cards, and documented on `/about/affiliations` and `/about`.
+8. **Dev server stability:** Added `define( 'DISABLE_WP_CRON', true );` to `wp-config.php`, resolving single-threaded PHP dev server deadlocks caused by background wp-cron self-calls.
+
+**Files changed:**
+- `wp-content/plugins/snc-core-headless/includes/settings.php`
+- `wp-content/plugins/snc-core-headless/includes/rest/serializers.php`
+- `wp-content/plugins/snc-core-headless/seed/content.php`
+- `wp-config.php`
+- `frontend/lib/wp/types.ts`
+- `frontend/components/academics/ProgrammeGlance.tsx`
+- `frontend/components/layout/SiteFooter.tsx`
+- `BLOCKERS.md`
+- `docs/01-DESIGN-SYSTEM.md`
+- `docs/COLLEGE-CONTENT-REQUEST.md`
+- `docs/PROGRESS.md`
+
+**Quality gates:**
+- `npm run lint`: 0 errors, 1 pre-existing warning (`postcss.config.mjs`)
+- `npx tsc --noEmit`: 0 errors
+- Part C banned-pattern checks 1–4 and 6–8: 0 output (clean); check 5: permitted `EnquiryForm.tsx` spinner only.
+
+---
+
 ## Open questions
-1. ~~Owner: should the agent initialise git and make commits per phase?~~ **Answered 2026-10-12: yes.** The owner created `https://github.com/nayansuthar-1/snccollege.git` and asked for the work to be committed and pushed on their behalf. Done — see Decisions.
-2. ~~Owner: should the header's gold button be **Contact Us** (exactly as the college's menu has it) or stay **Apply Now**?~~ **Answered 2026-10-10: Keep Apply Now (gold) with Contact Us as the 8th item.** See Decisions.
-3. ~~Owner: `/academics` is now linked from nowhere — the college's menu has no "Academics" item and "Courses" points at `/academics/programmes`. Leave it unlinked, delete the page, or point Courses at it?~~ **Answered 2026-10-10: Leave unlinked; Courses continues to point to `/academics/programmes`.** See Decisions.
-4. ~~Owner: `/news` breadcrumbs as Home › Gallery › News & Events, because News sits in the Gallery menu. Acceptable, or should News move?~~ **Answered 2026-10-10: Acceptable; keep under Gallery menu.** See Decisions.
-5. **Owner / college: the real Google reviews and rating** — score, review count, listing link, and for each featured review the reviewer's name, text, stars, date and permalink. Nothing is published until these arrive; the homepage shows `[SAMPLE]` reviews only. See "Phase 10 follow-up — Official logo + What People Say About Us".
+1. ~~Owner: should the agent initialise git and make commits per phase?~~ **Answered 2026-10-12: yes.**
+2. ~~Owner: should the header's gold button be **Contact Us** or stay **Apply Now**?~~ **Answered 2026-10-10: Keep Apply Now.**
+3. ~~Owner: `/academics` linked status?~~ **Answered 2026-10-10: Leave unlinked; Courses points to programmes.**
+4. ~~Owner: `/news` breadcrumbs?~~ **Answered 2026-10-10: Acceptable; keep under Gallery menu.**
+5. **Owner / college: the real Google reviews and rating** — score, review count, listing link, and 3–4 featured reviews (name, text, stars, date, permalink). Homepage reviews section remains hidden until real reviews are supplied.
 6. Owner: paste Google reviews into WordPress by hand (as built), or pull them from the **Google Places API**? The API needs a billed Google Cloud key and returns at most five reviews.
 7. Owner: is a transparent **SVG** of the new emblem available? The 638 px PNG is slightly soft at the 288 px hero size.
-8. ~~Owner: the new emblem's motto is "तमसो मा ज्योतिर्गमय", but design system §8.3 records "Vidya Vinayen Shobhate" from the older seal. Which is current?~~ **Answered 2026-10-10 — see Decisions.**
-9. **Owner / college: are the Instagram and YouTube accounts the college's own?** Settings currently
-   carry `instagram.com/pragatigroups` and `youtube.com/@pragatiandsnccollege`, both migrated from
-   the old site and both apparently the parent trust's rather than the college's. Design system §8.3
-   still marks this row "Verify Instagram/YouTube handles with college". Facebook (`/SNCsimalwara`)
-   is verified.
-10. **Owner: the NAAC grade and the year of accreditation.** Accreditation itself was confirmed on
-   2026-10-10, but no grade or year has been supplied, so nothing about NAAC appears on the site.
-   Note that `.agents/rules/10-never-invent-content.md` still states the college is *not* accredited,
-   which now contradicts §8.3 — the rule should be corrected once the details arrive, by the owner's
-   instruction rather than by an agent.
-11. ~~Owner: should committees with no session always be listed?~~ **Resolved 2026-10-12:** Untagged standing committees (Anti-Ragging, Grievance Cell, ICC Women Cell, etc.) remain permanently visible alongside session-specific committees via an `OR` tax query fallback. They are labelled with a "Standing" metadata badge when not tied to a specific session.
+8. ~~Owner: the new emblem's motto?~~ **Answered 2026-10-10: "तमसो मा ज्योतिर्गमय".**
+9. ~~Owner / college: are the Instagram and YouTube accounts the college's own?~~ **Resolved 2026-10-13:** College confirmed handle `instagram.com/snc_college_dpr` and confirmed YouTube channel `youtube.com/@pragatiandsnccollege`.
+10. ~~Owner: the NAAC grade and the year of accreditation?~~ **Resolved 2026-10-13:** College officially confirmed they are **not accredited** ("No"). No NAAC grade or claim will be published.
+11. ~~Owner: should committees with no session always be listed?~~ **Resolved 2026-10-12:** Standing committees remain permanently visible.
 
-## Decisions
+- 2026-10-14: **Faculty portraits reframed to full 3:4 passport aspect ratio:** PersonCard updated from 112px circle (`size-28 rounded-full`) to 160px × 213px upright rounded portrait (`aspect-[3/4] w-40 rounded-xl object-cover object-top`), preventing heads from going out of frame, increasing photo prominence, and fitting the natural passport photo proportions.
+- 2026-10-14: **Real Faculty & Staff directory supplied and imported:** 10 verified staff members (7 teaching, 3 non-teaching) across Arts, Science, and Administration imported into WordPress `faculty_staff` CPT with official designations, qualifications, experience, and uploaded portrait photos as featured images. Sample faculty purged. Admin table enhanced with photo, designation, and experience columns. PersonCard now displays years of experience.
+
+- 2026-10-13: **Core college facts updated and verified:** Working hours "10:00 AM to 5:00 PM", Academic session 2026-27, Admissions OPEN (offline application mode), Google Maps location link `https://maps.app.goo.gl/eZWSeZ9FuYLEdKv76`, Instagram `instagram.com/snc_college_dpr`, and YouTube `youtube.com/@pragatiandsnccollege`.
+
+- 2026-10-13: **NAAC accreditation definitively settled as Not Accredited** per college response ("No").
+- 2026-10-13: **AISHE Code verified as C-60759** and exposed in settings and footer.
+- 2026-10-13: **GGTU Affiliation Letter / Order Number verified as F/GGTU/Affiliation/2025/1992** and exposed in settings, programme cards, and affiliations documentation.
 - 2026-10-12: **Real-time keyword search enabled for News & Events** (`/news`) with 350ms debounce and query persistence across category tabs and pagination.
-- 2026-10-12: **Standing committees remain permanently visible** across all session filters, and are labelled "Standing" in the committee accordion if no specific session is assigned.
-- 2026-10-12: **Print media stylesheet enabled** across all routes (`@media print` in `globals.css`) stripping site chrome and filters for clean document printing and PDF archiving.
-- 2026-10-12: **Enquiry CSV export enabled** in wp-admin (`admin_post_snc_export_enquiries`) with UTF-8 BOM encoding for Excel compatibility.
+- 2026-10-12: **Standing committees remain permanently visible** across all session filters.
+- 2026-10-12: **Print media stylesheet enabled** across all routes (`@media print` in `globals.css`).
+- 2026-10-12: **Enquiry CSV export enabled** in wp-admin (`admin_post_snc_export_enquiries`).
 - 2026-10-12: **Real-time keyword search enabled for Notices** with debounce and query persistence.
-- 2026-10-12: **The project is under version control** at `https://github.com/nayansuthar-1/snccollege.git`, pushed to `main` on the owner's instruction. The repository holds the project's own source — `frontend/`, `wp-content/plugins/snc-core-headless/`, `docs/`, `.agents/` and the root markdown — and **not** WordPress core, `wp-config.php`, `frontend/.env.local` or `wp-content/uploads/`. It is therefore **not a backup**: restoring the site needs this code plus a database dump plus the uploads folder, as `README.md` and `docs/OPERATIONS-RUNBOOK.md` §4 both say. Core can be added later if the owner wants a full-install repository; removing a committed secret could not be undone as easily, which is why the split was made this way.
+- 2026-10-12: **The project is under version control** at `https://github.com/nayansuthar-1/snccollege.git`.
 - 2026-10-09: Content items will be supplied later by the owner; see `docs/03-CONTENT-REQUIREMENTS.md`.
-- 2026-10-10: Primary navigation follows the college's own menu, not design system §7.2. Routes are unchanged; see "Phase 10 follow-up" for the full list of deviations.
-- 2026-10-10: The official emblem (`SNC_Logo.png` from the old site) is bundled as the default logo and overridable from SNC Settings → College identity → College logo.
-- 2026-10-10: Homepage reviews section is driven entirely by WordPress. No review text, score or review count is ever written into the code.
-- 2026-10-10: **The college motto is "तमसो मा ज्योतिर्गमय" ("Lead me from darkness to light")**, confirmed by the owner. The older seal's "Vidya Vinayen Shobhate" is superseded and must not be used. Design system §8.3 corrected (the only edit made to that document; its §6.1 wireframe still shows the old motto as an illustrative heading placeholder, which is not a factual claim). Devanagari is set upright, never italic.
-- 2026-10-10: Remaining work moves to **Antigravity**, planned as phases **A–I** in `antigravity.md` at the repository root (lettered so they never collide with the finished Phases 0–10). Antigravity rules live in `.agents/rules/` and skills in `.agents/skills/`; `AGENTS.md` points at both and is read by every agent in the workspace.
-- 2026-10-10: **Header button remains "Apply Now" (gold accent)** and "Contact Us" remains the eighth top-level navigation item.
-- 2026-10-10: **`/academics` remains unlinked in the primary navigation** while "Courses" points directly to `/academics/programmes`.
-- 2026-10-10: **`/news` remains located under the "Gallery" menu** with breadcrumb "Home › Gallery › News & Events".
-- 2026-10-10: **Founder name spelling confirmed as "Prashant Choubisa"** (single 's').
-- 2026-10-10: **AISHE code omitted entirely** from the website (no unverified code shown).
-- 2026-10-10: **Programmes offered confirmed as B.A. and B.Sc. only.** All conflicting mentions of M.A., B.Com, BCA, M.Sc. on legacy pages confirmed inactive.
-- 2026-10-10: **NAAC accreditation confirmed as accredited by owner**; pending official grade and year details to be supplied before publishing to the site.
+- 2026-10-10: Primary navigation follows the college's own menu, not design system §7.2.
+- 2026-10-10: The official emblem is bundled as the default logo and overridable from SNC Settings.
+- 2026-10-10: Homepage reviews section is driven entirely by WordPress.
+- 2026-10-10: **The college motto is "तमसो मा ज्योतिर्गमय"**.
+- 2026-10-10: Remaining work moves to **Antigravity**, planned as phases **A–I**.
+- 2026-10-10: **Header button remains "Apply Now" (gold accent)**.
+- 2026-10-10: **`/academics` remains unlinked in the primary navigation**.
+- 2026-10-10: **`/news` remains located under the "Gallery" menu**.
+- 2026-10-10: **Founder name spelling confirmed as "Prashant Choubisa"**.
+- 2026-10-10: **Programmes offered confirmed as B.A. and B.Sc. only.**
 
+---
+
+## Phase D: Real photography and the visual layer (2026-10-16, Antigravity)
+**Status:** done
+**Summary:** Integrated authentic, verified photography from the college across the homepage slider, programmes, gallery albums, settings, and navigation mega-menus. Replaced sample albums with four real albums containing 32 genuine photographs, created five 1920×720 desktop and 1080×1350 mobile hero slides under 250 KB budget, populated "Life @ SNC" bento grid, and verified interactive lightbox with zero errors.
+**Files changed:**
+- `frontend/config/navigation.ts`: Added image references for all four mega-menu panels (`/images/mega-about.jpg`, `/images/mega-activities.jpg`, `/images/mega-students.jpg`, `/images/mega-gallery.jpg`).
+- `frontend/components/layout/MegaMenu.tsx`: Updated to render real `<Image>` when `item.panel.image` is provided, replacing `ImagePlaceholder`.
+- `frontend/public/images/`: Added four optimized mega-menu panel images (about, activities, students, gallery).
+- `wp-content/uploads/2026/10/`: Added optimized attachments for slides, albums, programme featured images, and settings.
+- `BLOCKERS.md`: Updated to mark homepage banner photographs, about photo, CTA background, Life @ SNC grid, share image, and event photos as supplied and resolved.
+**Acceptance checklist:**
+- [x] Hero slides (`hero_slide`): 5 published slides with 1920×720 desktop and 1080×1350 mobile crops, all ≤ 250 KB (130–185 KB each).
+- [x] Homepage: About photo and CTA band background linked in `snc_settings`.
+- [x] Exactly five photographs for "Life @ SNC" bento grid, loaded dynamically with alt text.
+- [x] Mega-menu image panels render real college photography without placeholder tiles.
+- [x] Programme cards: B.A. (lecture classroom) and B.Sc. (chemistry lab) render real photos.
+- [x] Default Open Graph share image (1200×630) configured in SNC Settings (`default_og_image_id`).
+- [x] Real gallery albums: 4 albums published (Campus & Infrastructure, NSS Special Camp 2026, Annual Sports Week 2026, Seminars & Cultural Events) with 32 photos; old sample albums deleted.
+- [x] Interactive lightbox: keyboard navigation, photo counts, and captions verified on real photos.
+- [x] Quality gates: `npm run lint` clean (0 errors), `npx tsc --noEmit` clean (0 errors), `npm run build` succeeds (69/69 static pages generated).
+- [x] Part C banned-pattern checks: all clean (permitted `EnquiryForm.tsx` spinner only).
+- [x] Zero invented facts or stock photography used. All imagery sourced from official college photos.
+**Screenshots & Video:**
+- Video recording: `homepage_real_content_verification_1792167231069.webp`
+- Screenshots: `homepage_hero_1792167243284.png`, `homepage_programmes_why_1792167259895.png`, `homepage_cta_life_1792167283570.png`, `gallery_albums_1792167337904.png`, `album_photos_grid_1792167470650.png`, `lightbox_opened_1792167508950.png`.
+
+---
+
+## Phase F: Accessibility and performance re-pass with real media (2026-10-16, Antigravity)
+**Status:** done
+**Summary:** Re-verified accessibility, responsive geometry, landmarks, console hygiene, and interactive component behaviors across the site with real college photography integrated. Discovered and resolved an `<h1>` hierarchy defect in `HeroSlider.tsx` so slide 0 strictly renders `<h1>` while subsequent slides render `<h2>`. All eight core audited pages pass with 0 horizontal overflow at 360 px and 1280 px, 0 console errors, 0 missing `alt` attributes across all images, exactly one `<h1>` per page, and valid landmark structures. Full interactive test in a real browser verified desktop MegaMenu, mobile drawer focus trapping and scroll locking, hero slider navigation, gallery lightbox, and enquiry form validation. Production build succeeds with 69/69 static pages generated.
+**Files changed:**
+- `frontend/components/home/HeroSlider.tsx`: Modified `SlideContent` heading element so `index === 0` renders `<h1>` and `index > 0` renders `<h2>`, restoring exactly one `<h1>` on the homepage.
+**Acceptance checklist:**
+- [x] Full accessibility and responsive audit on the eight core audited pages at 360 px and 1280 px.
+- [x] Zero horizontal overflow at 360 px and 1280 px across all 8 pages (16/16 clean).
+- [x] Heading hierarchy and accessible landmarks: fixed `HeroSlider.tsx`, strictly 1 `<h1>` per page, zero heading skips.
+- [x] Zero missing `alt` attributes across all images on all audited pages.
+- [x] Zero runtime console errors on all audited pages at both 360 px and 1280 px viewports.
+- [x] Interactive verification via browser testing: Desktop MegaMenu opens and closes cleanly, Mobile Drawer locks scroll and traps focus, HeroSlider transitions between slides, Gallery Lightbox opens full-screen with counter and closes, Contact Enquiry Form validates required fields.
+- [x] Quality gates: `npm run lint` clean (0 errors, 1 warning), `npx tsc --noEmit` clean (0 errors), `npm run build` succeeds (69/69 static pages generated).
+- [x] All 8 Part C banned-pattern checks clean (permitted `EnquiryForm.tsx` spinner only).
+
+**Audit results across 8 core pages (360 px mobile & 1280 px desktop):**
+
+| Page | Route | Desktop Overflow | Mobile Overflow | H1 Count | Missing Alt | Console Errors | FCP (ms) | Main/Skip |
+|---|---|---|---|---|---|---|---|---|
+| Home | `/` | ✅ Pass (1265/1280) | ✅ Pass (360/360) | ✅ 1 | ✅ 0 (24 imgs) | ✅ 0 | 1384 | ✅ Pass |
+| About (Section) | `/about` | ✅ Pass (1265/1280) | ✅ Pass (360/360) | ✅ 1 | ✅ 0 (7 imgs) | ✅ 0 | 1024 | ✅ Pass |
+| Merit Lists | `/admissions/merit-lists` | ✅ Pass (1265/1280) | ✅ Pass (360/360) | ✅ 1 | ✅ 0 (6 imgs) | ✅ 0 | 2128 | ✅ Pass |
+| Notices | `/students/notices` | ✅ Pass (1265/1280) | ✅ Pass (360/360) | ✅ 1 | ✅ 0 (6 imgs) | ✅ 0 | 2328 | ✅ Pass |
+| Programme (B.A.) | `/academics/programmes/ba` | ✅ Pass (1265/1280) | ✅ Pass (360/360) | ✅ 1 | ✅ 0 (7 imgs) | ✅ 0 | 756 | ✅ Pass |
+| Faculty & Staff | `/academics/faculty` | ✅ Pass (1265/1280) | ✅ Pass (360/360) | ✅ 1 | ✅ 0 (16 imgs) | ✅ 0 | 1864 | ✅ Pass |
+| Gallery Album | `/campus-life/gallery/campus-and-infrastructure` | ✅ Pass (1265/1280) | ✅ Pass (360/360) | ✅ 1 | ✅ 0 (15 imgs) | ✅ 0 | 640 | ✅ Pass |
+| Contact | `/contact` | ✅ Pass (1265/1280) | ✅ Pass (360/360) | ✅ 1 | ✅ 0 (6 imgs) | ✅ 0 | 2404 | ✅ Pass |
+
+**Interactive testing results:**
+- Desktop MegaMenu (1440 px): Opens on click, displays sub-links and photography panel, dismisses on click/outside.
+- Mobile Drawer (375 px): Triggers on hamburger click, renders full viewport height, traps focus, locks body scroll, dismisses cleanly on close button click.
+- HeroSlider: Next arrow transitions active slide from 1 to 2, active dot indicators synchronize.
+- Gallery Lightbox: Clicking photo tile opens yet-another-react-lightbox with image caption, counter, and dark primary-950 backdrop; closes cleanly.
+- Contact Enquiry Form: Required fields (`name`, `phone`) validate with native constraints, 10-digit phone pattern enforced.
+
+**Banned-pattern check output:**
+- Checks 1–4, 6–8: completely clean (zero output).
+- Check 5: `components/forms/EnquiryForm.tsx:188: {isPending && <Loader2 aria-hidden="true" size={18} strokeWidth={2} className="motion-safe:animate-spin" />}` (the explicitly documented and permitted exception).
+
+**Screenshots & Video:**
+- Video recording: `phase_f_interaction_qa_1792175883761.webp` (automated interactive browser QA session).
+
+**Deviations from plan:** none.
+**Open questions:** unchanged (Google reviews and physical device testing remaining).
 

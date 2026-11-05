@@ -117,6 +117,8 @@ function snc_serialize_settings(): array {
         'hindi_name'       => $s['hindi_name'],
         'short_about'      => $s['short_about'],
         'affiliation'      => $s['affiliation'],
+        'affiliation_order' => $s['affiliation_order'] ?? '',
+        'aishe_code'       => $s['aishe_code'] ?? '',
         'phone_admission'  => $s['phone_admission'],
         'phone_office'     => $s['phone_office'],
         'email'            => $s['email'],

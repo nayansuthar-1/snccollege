@@ -17,7 +17,7 @@ export default function NoticeBoard({ notices }: { notices: Notice[] }) {
       <div className="flex items-center justify-between bg-primary-900 px-6 py-4">
         <h2 className="flex items-center gap-2.5 font-serif text-lg font-bold text-white">
           <Bell aria-hidden="true" size={18} strokeWidth={1.75} className="text-gold-400" />
-          Notice Board
+          News Update
         </h2>
         <Link href="/students/notices" className="text-sm font-semibold text-gold-400 hover:text-gold-500">
           View all
@@ -25,7 +25,7 @@ export default function NoticeBoard({ notices }: { notices: Notice[] }) {
       </div>
 
       {notices.length === 0 ? (
-        <p className="px-6 py-10 text-center text-sm text-ink-500">No notices have been published yet.</p>
+        <p className="px-6 py-10 text-center text-sm text-ink-500">No news updates have been published yet.</p>
       ) : (
         <ul className="divide-y divide-ink-200">
           {notices.map((n) => {

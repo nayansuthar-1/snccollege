@@ -50,18 +50,46 @@ const legacyRedirects: Record<string, string> = {
 
 const nextConfig: NextConfig = {
   images: {
+    unoptimized: true,
     formats: ['image/avif', 'image/webp'],
     ...(localWordpress ? { dangerouslyAllowLocalIP: true } : {}),
     remotePatterns: [
       {
-        protocol: wordpressUrl.protocol.replace(':', '') as 'http' | 'https',
-        hostname: wordpressUrl.hostname,
-        port: wordpressUrl.port,
+        protocol: 'https',
+        hostname: 'dev-snc-dpr.pantheonsite.io',
         pathname: '/wp-content/uploads/**',
       },
+      {
+        protocol: 'https',
+        hostname: '**.pantheonsite.io',
+        pathname: '/wp-content/uploads/**',
+      },
+      {
+        protocol: (wordpressUrl.protocol.replace(':', '') as 'http' | 'https') || 'https',
+        hostname: wordpressUrl.hostname,
+        ...(wordpressUrl.port ? { port: wordpressUrl.port } : {}),
+        pathname: '/wp-content/uploads/**',
+      },
+      ...(localWordpress
+        ? [
+            {
+              protocol: 'http' as const,
+              hostname: 'localhost',
+              port: '8881',
+              pathname: '/wp-content/uploads/**',
+            },
+            {
+              protocol: 'http' as const,
+              hostname: '127.0.0.1',
+              port: '8881',
+              pathname: '/wp-content/uploads/**',
+            },
+          ]
+        : []),
       // Poster frames for the click-to-load YouTube player (components/page/VideoEmbed.tsx).
       { protocol: 'https', hostname: 'i.ytimg.com', pathname: '/vi/**' },
     ],
+
   },
 
   async redirects() {

@@ -45,7 +45,7 @@ export default function NoticeSearch({ selectedQuery = '', className }: NoticeSe
   return (
     <div className={cn('relative w-full max-w-md print:hidden', isPending && 'opacity-60', className)}>
       <label htmlFor="notice-search-input" className="sr-only">
-        Search notices by subject
+        Search news updates by subject
       </label>
       <Search
         aria-hidden="true"
@@ -57,7 +57,7 @@ export default function NoticeSearch({ selectedQuery = '', className }: NoticeSe
         type="search"
         value={query}
         onChange={(e) => setQuery(e.target.value)}
-        placeholder="Search notices by subject…"
+        placeholder="Search news updates by subject…"
         className="h-11 w-full rounded-md border border-ink-300 bg-white pl-10 pr-9 text-sm text-ink-900 placeholder:text-ink-500 focus:border-primary-800 focus:outline-none focus:ring-2 focus:ring-primary-800/20"
       />
       {query && (
@@ -67,7 +67,7 @@ export default function NoticeSearch({ selectedQuery = '', className }: NoticeSe
             setQuery('');
             apply('');
           }}
-          aria-label="Clear notice search"
+          aria-label="Clear news update search"
           className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded p-1 text-ink-500 transition-colors duration-200 hover:text-ink-900"
         >
           <X size={16} />

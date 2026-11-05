@@ -18,19 +18,24 @@ export default function PersonCard({ person }: { person: Person }) {
         <Image
           src={person.photo.url}
           alt={person.photo.alt || person.name}
-          width={112}
-          height={112}
-          className="mx-auto size-28 rounded-full object-cover"
+          width={160}
+          height={213}
+          className="mx-auto aspect-[3/4] w-40 rounded-xl object-cover object-top shadow-xs"
         />
       ) : (
-        <span aria-hidden="true" className="mx-auto grid size-28 place-items-center rounded-full bg-primary-100 font-serif text-2xl font-bold text-primary-800">
+        <span aria-hidden="true" className="mx-auto grid aspect-[3/4] w-40 place-items-center rounded-xl bg-primary-100 font-serif text-3xl font-bold text-primary-800">
           {initials(person.name)}
         </span>
       )}
+
+
       <h3 className="mt-4 text-base font-bold leading-snug text-ink-900">{person.name}</h3>
       {person.designation && <p className="mt-1 text-sm font-medium text-primary-800">{person.designation}</p>}
       {person.department && <p className="text-sm text-ink-500">{person.department.name}</p>}
       {person.qualification && <p className="mt-2 text-xs leading-5 text-ink-500">{person.qualification}</p>}
+      {person.experience && person.experience !== '0' && (
+        <p className="text-xs text-ink-400">Experience: {person.experience}</p>
+      )}
       {person.email && (
         <a href={`mailto:${person.email}`} className="mt-3 inline-block break-all text-xs text-primary-800 hover:underline">
           {person.email}
@@ -39,3 +44,4 @@ export default function PersonCard({ person }: { person: Person }) {
     </article>
   );
 }
+

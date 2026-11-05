@@ -50,19 +50,21 @@ function snc_seed_settings(): array {
         'hindi_name'      => 'शिवनारायण चौबीसा महाविद्यालय, सीमलवाड़ा',
         'short_about'     => 'Shiv Narayan Choubisa College, Simalwara was established in 2005 by Pragati Sansthan, Dungarpur. The college offers undergraduate programmes in Arts and Science and is affiliated to Govind Guru Tribal University, Banswara.',
         'affiliation'     => 'Govind Guru Tribal University (GGTU), Banswara',
+        'affiliation_order' => 'F/GGTU/Affiliation/2025/1992',
+        'aishe_code'      => 'C-60759',
         'phone_admission' => '+91 94143 52319',
         'phone_office'    => '+91 99830 05899',
         'whatsapp'        => '9414352319',
         'email'           => 'sncdpr@gmail.com',
         'address'         => 'Merop Road, Near Tehsil, M. Dhambola, Simalwara, Dungarpur, Rajasthan 314403',
-        'map_link'        => '',
+        'map_link'        => 'https://maps.app.goo.gl/eZWSeZ9FuYLEdKv76',
         'map_embed_url'   => '',
-        'office_hours'    => '',
+        'office_hours'    => '10:00 AM to 5:00 PM',
         'facebook'        => 'https://www.facebook.com/SNCsimalwara',
-        'instagram'       => 'https://www.instagram.com/pragatigroups/',
+        'instagram'       => 'https://www.instagram.com/snc_college_dpr/',
         'youtube'         => 'https://www.youtube.com/@pragatiandsnccollege',
-        'session_label'   => '',
-        'admission_open'  => false,
+        'session_label'   => '2026-27',
+        'admission_open'  => true,
         'apply_url'       => '',
         'about_eyebrow'   => 'About SNC',
         'about_heading'   => 'Higher education in Arts and Science at Simalwara since 2005',
@@ -177,7 +179,8 @@ function snc_seed_pages(): array {
             . snc_b_h('At a glance')
             . snc_b_ul([
                 'Established in 2005 by Pragati Sansthan, Dungarpur',
-                'Affiliated to Govind Guru Tribal University (GGTU), Banswara',
+                'Affiliated to Govind Guru Tribal University (GGTU), Banswara (Order: F/GGTU/Affiliation/2025/1992)',
+                'AISHE Code: C-60759',
                 'Undergraduate programmes: B.A. and B.Sc.',
                 'Study centre of Vardhman Mahaveer Open University (VMOU), Kota',
                 // Not italicised: the Devanagari fallback fonts have no true italic and the
@@ -223,7 +226,7 @@ function snc_seed_pages(): array {
 
         'about/affiliations' => ['Affiliations', 'Universities with which the college is affiliated or associated.',
             snc_b_h('Govind Guru Tribal University, Banswara')
-            . snc_b_p('Shiv Narayan Choubisa College is affiliated to Govind Guru Tribal University (GGTU), Banswara. Admissions, syllabus, examinations and degrees follow GGTU rules. Website: <a href="https://ggtu.ac.in">ggtu.ac.in</a>')
+            . snc_b_p('Shiv Narayan Choubisa College is affiliated to Govind Guru Tribal University (GGTU), Banswara (Affiliation Order No. F/GGTU/Affiliation/2025/1992). Admissions, syllabus, examinations and degrees follow GGTU rules. Website: <a href="https://ggtu.ac.in">ggtu.ac.in</a>')
             . snc_b_h('Vardhman Mahaveer Open University, Kota')
             . snc_b_p('The college hosts a Distance Education Study Centre of Vardhman Mahaveer Open University (VMOU), Kota. Website: <a href="https://vmou.ac.in">vmou.ac.in</a>')],
 
@@ -260,7 +263,7 @@ function snc_seed_pages(): array {
             snc_b_p('Semester examinations are conducted by Govind Guru Tribal University (GGTU), Banswara. Examination form schedules, admit cards, time tables and results are published by the university.')
             . snc_b_ul([
                 'University website: <a href="https://ggtu.ac.in">ggtu.ac.in</a>',
-                'Examination notices from the college are listed on the <a href="/students/notices?type=examination">Notices</a> page.',
+                'Examination notices from the college are listed on the <a href="/students/notices?type=examination">News Update</a> page.',
             ])],
 
         'admissions' => ['Admissions', 'How to take admission to the B.A. and B.Sc. programmes at SNC College.',
@@ -278,13 +281,13 @@ function snc_seed_pages(): array {
             ])
             . snc_b_h('Documents required at the time of admission')
             . snc_b_ul(['10th and 12th mark sheets', 'Transfer Certificate (TC)', 'Character Certificate', 'Migration Certificate (if applicable)', 'Caste Certificate (if applicable)', 'Passport-size photographs'])
-            . snc_b_p('Admissions are made as per the rules of Govind Guru Tribal University, Banswara and the Government of Rajasthan. For the current session’s schedule, see <a href="/students/notices?type=admission">admission notices</a> or call the admission helpline.')],
+            . snc_b_p('Admissions are made as per the rules of Govind Guru Tribal University, Banswara and the Government of Rajasthan. For the current session’s schedule, see <a href="/students/notices?type=admission">admission news updates</a> or call the admission helpline.')],
 
         'admissions/apply' => ['How to Apply', 'Steps to apply for admission at SNC College.',
             snc_b_ul([
                 'Check the eligibility for your programme on the <a href="/admissions">Admissions</a> page.',
-                'Read the latest <a href="/students/notices?type=admission">admission notices</a> for the current session’s dates.',
-                'Complete the admission form as instructed in the notice (online or at the college office).',
+                'Read the latest <a href="/students/notices?type=admission">admission news updates</a> for the current session’s dates.',
+                'Complete the admission form as instructed in the update (online or at the college office).',
                 'Submit the form with the required documents and keep a copy for your records.',
                 'Check the <a href="/admissions/merit-lists">merit lists</a> and complete fee deposit and document verification on time.',
             ], true, 'snc-steps')
@@ -314,7 +317,7 @@ function snc_seed_pages(): array {
             ], true, 'snc-steps')
             . snc_b_h('Frequently asked questions')
             . snc_b_p('<strong>Can I apply for more than one scholarship?</strong><br>No. A student can receive only one government-funded scholarship at a time.')
-            . snc_b_p('<strong>What if I miss the deadline?</strong><br>Late applications are usually not accepted. Please follow the <a href="/students/notices?type=scholarship">scholarship notices</a>.')
+            . snc_b_p('<strong>What if I miss the deadline?</strong><br>Late applications are usually not accepted. Please follow the <a href="/students/notices?type=scholarship">scholarship news updates</a>.')
             . snc_b_p('Official portal: <a href="https://sje.rajasthan.gov.in">sje.rajasthan.gov.in</a>')],
 
         'admissions/admission-kit' => ['Admission Kit & Dress Code', 'College uniform and items required after admission.',
@@ -328,10 +331,10 @@ function snc_seed_pages(): array {
             . snc_b_h('Dress code rules')
             . snc_b_p('Students must wear the college uniform on all days except Wednesday and Thursday, when they may wear attire of their choice. Entry to the campus is allowed only in proper uniform on the prescribed days.')],
 
-        'students' => ['Student Corner', 'Notices, syllabus, question papers, forms and student services in one place.',
-            snc_b_p('This section brings together important academic information and services for students — notices, syllabus, previous year question papers, downloadable forms, migration assistance and support cells.')],
+        'students' => ['Student Corner', 'News updates, syllabus, question papers, forms and student services in one place.',
+            snc_b_p('This section brings together important academic information and services for students — news updates, syllabus, previous year question papers, downloadable forms, migration assistance and support cells.')],
 
-        'students/notices'         => ['Notices', 'Latest notices and circulars from the college.', snc_b_p('Notices are listed with the most recent first. Use the tabs to filter by type.')],
+        'students/notices'         => ['News Update', 'Latest news updates and circulars from the college.', snc_b_p('News updates are listed with the most recent first. Use the tabs to filter by type.')],
         'students/syllabus'        => ['Syllabus', 'Syllabus prescribed by Govind Guru Tribal University, Banswara.', snc_b_p('Download the syllabus for your programme and semester. The official syllabus is also available on the university website, <a href="https://ggtu.ac.in">ggtu.ac.in</a>.')],
         'students/question-papers' => ['Question Papers', 'Previous year university question papers.', snc_b_p('Previous year question papers help students understand the exam pattern, the types of questions asked and commonly covered topics.')],
         'students/downloads'       => ['Downloads', 'Forms and documents for students.', snc_b_p('Download forms and other documents. Submit completed forms at the college office unless the form says otherwise.')],
@@ -423,3 +426,143 @@ function snc_seed_pages(): array {
             . snc_b_p('For any question about your information, write to <a href="mailto:sncdpr@gmail.com">sncdpr@gmail.com</a>.')],
     ];
 }
+
+/**
+ * Verified faculty & staff members provided by the college (2026-10-14).
+ * Real facts only — never invent details.
+ */
+function snc_seed_faculty(): array {
+    return [
+        [
+            'name'           => 'Mrs. Ranjana Chouhan',
+            'slug'           => 'mrs-ranjana-chouhan',
+            'designation'    => 'Incharge Principal',
+            'qualification'  => 'M.A. , M. Phil',
+            'experience'     => '13 Years',
+            'email'          => 'ranjankunvar001@gmail.com',
+            'public_contact' => false,
+            'department'     => 'arts',
+            'staff_type'     => 'teaching',
+            'photo'          => 'ranjana.jpg',
+            'order'          => 1,
+        ],
+        [
+            'name'           => 'Mrs. Vidhya Patidar',
+            'slug'           => 'mrs-vidhya-patidar',
+            'designation'    => 'Lecturer',
+            'qualification'  => 'M.Sc.',
+            'experience'     => '12 Years',
+            'email'          => 'patidarvidhya111@gmail.com',
+            'public_contact' => false,
+            'department'     => 'science',
+            'staff_type'     => 'teaching',
+            'photo'          => 'vidhya.jpg',
+            'order'          => 2,
+        ],
+        [
+            'name'           => 'Mr. Pratik Pandya',
+            'slug'           => 'mr-pratik-pandya',
+            'designation'    => 'Lecturer',
+            'qualification'  => 'M.Sc.',
+            'experience'     => '7 Years',
+            'email'          => 'pratikpandya080@gmail.com',
+            'public_contact' => false,
+            'department'     => 'science',
+            'staff_type'     => 'teaching',
+            'photo'          => 'pratik.jpg',
+            'order'          => 3,
+        ],
+        [
+            'name'           => 'Mr. Ramesh Chandra Roat',
+            'slug'           => 'mr-ramesh-chandra-roat',
+            'designation'    => 'Lecturer',
+            'qualification'  => 'M.A.',
+            'experience'     => '3 Years',
+            'email'          => 'rameshroat@gmail.com',
+            'public_contact' => false,
+            'department'     => 'science',
+            'staff_type'     => 'teaching',
+            'photo'          => 'ramesh.jpg',
+            'order'          => 4,
+        ],
+        [
+            'name'           => 'Mr. Pannalal Amaliya',
+            'slug'           => 'mr-pannalal-amaliya',
+            'designation'    => 'Lecturer',
+            'qualification'  => 'M.A., Net',
+            'experience'     => '1 Year',
+            'email'          => 'pannalalamaliya62@gmail.com',
+            'public_contact' => false,
+            'department'     => 'arts',
+            'staff_type'     => 'teaching',
+            'photo'          => 'pannalal.jpg',
+            'order'          => 5,
+        ],
+        [
+            'name'           => 'Mr. Dilip Gadiya Lohar',
+            'slug'           => 'mr-dilip-gadiya-lohar',
+            'designation'    => 'Lecturer',
+            'qualification'  => 'M.A.',
+            'experience'     => '0',
+            'email'          => 'dilipgadiyalohar144@gmail.com',
+            'public_contact' => false,
+            'department'     => 'arts',
+            'staff_type'     => 'teaching',
+            'photo'          => 'dilip.jpg',
+            'order'          => 6,
+        ],
+        [
+            'name'           => 'Miss. Hemangi Bhoi',
+            'slug'           => 'miss-hemangi-bhoi',
+            'designation'    => 'Lecturer',
+            'qualification'  => 'M.A.',
+            'experience'     => '0',
+            'email'          => 'hbhoi732001@gmail.com',
+            'public_contact' => false,
+            'department'     => 'arts',
+            'staff_type'     => 'teaching',
+            'photo'          => 'hemangi.jpg',
+            'order'          => 7,
+        ],
+        [
+            'name'           => 'Nilesh Pandya',
+            'slug'           => 'nilesh-pandya',
+            'designation'    => 'OA',
+            'qualification'  => 'M.A.',
+            'experience'     => '12 Years',
+            'email'          => 'pandyanilesh77@gmail.com',
+            'public_contact' => false,
+            'department'     => 'administration',
+            'staff_type'     => 'non-teaching',
+            'photo'          => 'nilesh.jpg',
+            'order'          => 8,
+        ],
+        [
+            'name'           => 'Jagdish Chandra Patidar',
+            'slug'           => 'jagdish-chandra-patidar',
+            'designation'    => 'LDC',
+            'qualification'  => 'M.A.',
+            'experience'     => '9 Years',
+            'email'          => 'patdiarjagdish554@gmail.com',
+            'public_contact' => false,
+            'department'     => 'administration',
+            'staff_type'     => 'non-teaching',
+            'photo'          => 'jagdish.jpg',
+            'order'          => 9,
+        ],
+        [
+            'name'           => 'Manish Shah',
+            'slug'           => 'manish-shah',
+            'designation'    => 'Computer Expert',
+            'qualification'  => 'M. Com.',
+            'experience'     => '4 Year',
+            'email'          => 'manish.simalwara8233@gmail.com',
+            'public_contact' => false,
+            'department'     => 'administration',
+            'staff_type'     => 'non-teaching',
+            'photo'          => 'manish.jpg',
+            'order'          => 10,
+        ],
+    ];
+}
+

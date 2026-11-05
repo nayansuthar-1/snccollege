@@ -23,7 +23,7 @@ add_action('rest_api_init', function () {
 });
 
 function snc_enquiry_client_ip(WP_REST_Request $req): string {
-    $secret = defined('SNC_REVALIDATE_SECRET') ? (string) SNC_REVALIDATE_SECRET : '';
+    $secret = snc_revalidate_secret();
     $sent = (string) $req->get_header('x-snc-secret');
     $forwarded = (string) $req->get_header('x-snc-client-ip');
     if ($secret !== '' && $sent !== '' && hash_equals($secret, $sent) && filter_var($forwarded, FILTER_VALIDATE_IP)) {

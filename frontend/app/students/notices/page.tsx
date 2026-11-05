@@ -14,13 +14,14 @@ import type { Notice } from '@/lib/wp/types';
 
 const PATH = '/students/notices';
 const WP_PATH = 'students/notices';
-const FALLBACK_TITLE = 'Notices';
+const FALLBACK_TITLE = 'News Update';
 
 export async function generateMetadata(): Promise<Metadata> {
   const page = await getPage(WP_PATH);
+  const title = page?.title && page.title !== 'Notices' ? page.title : FALLBACK_TITLE;
   return {
-    title: page?.title ?? FALLBACK_TITLE,
-    description: page?.excerpt || 'Notices and circulars published by Shiv Narayan Choubisa College, Simalwara.',
+    title,
+    description: page?.excerpt && !page.excerpt.includes('Notices and') ? page.excerpt : 'News updates and circulars published by Shiv Narayan Choubisa College, Simalwara.',
     alternates: { canonical: PATH },
   };
 }
@@ -71,23 +72,28 @@ export default async function NoticesPage({ searchParams }: { searchParams: Sear
   const caption = q
     ? `Search results for "${q}"${activeType ? ` in ${activeType.name}` : ''}`
     : activeType
-      ? `${activeType.name} notices`
-      : 'All notices';
+      ? `${activeType.name} news updates`
+      : 'All news updates';
 
   const emptyTitle = q
-    ? `No notices found matching "${q}"`
+    ? `No news updates found matching "${q}"`
     : activeType
-      ? `No ${activeType.name.toLowerCase()} notices yet`
-      : 'No notices published yet';
+      ? `No ${activeType.name.toLowerCase()} news updates yet`
+      : 'No news updates published yet';
 
   const emptyDescription = q
     ? 'Try checking for typos or searching for a different keyword.'
-    : 'Notices appear here as soon as the college publishes them.';
+    : 'News updates appear here as soon as the college publishes them.';
+
+  const displayTitle = wpPage?.title && wpPage.title !== 'Notices' ? wpPage.title : FALLBACK_TITLE;
+  const displaySubtitle = wpPage?.subtitle && !wpPage.subtitle.includes('notices')
+    ? wpPage.subtitle
+    : 'Latest news updates and circulars from the college.';
 
   return (
     <SectionPageLayout
-      title={wpPage?.title ?? FALLBACK_TITLE}
-      subtitle={wpPage?.subtitle || 'Latest notices and circulars from the college.'}
+      title={displayTitle}
+      subtitle={displaySubtitle}
       path={PATH}
       heroImage={wpPage?.hero_image}
     >
@@ -96,7 +102,7 @@ export default async function NoticesPage({ searchParams }: { searchParams: Sear
       <div className="mb-6 flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
         {data.types.length > 1 ? (
           <div className="min-w-0 flex-1">
-            <TabLinks items={tabs} label="Filter notices by type" />
+            <TabLinks items={tabs} label="Filter news updates by type" />
           </div>
         ) : (
           <div />

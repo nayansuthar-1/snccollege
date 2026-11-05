@@ -58,10 +58,17 @@ export default function SiteFooter({ settings }: { settings: Settings }) {
               className="size-14 shrink-0 object-contain"
             />
             <div>
-              <p className="font-serif text-lg font-bold leading-snug text-white">Shiv Narayan Choubisa College</p>
+              <p className="font-college text-lg font-bold uppercase tracking-wide leading-snug text-white">
+                SHIV NARAYAN CHOUBISA COLLEGE
+              </p>
               {settings.hindi_name && (
                 <p lang="hi" className="mt-0.5 text-sm text-white/60">
                   {settings.hindi_name}
+                </p>
+              )}
+              {settings.aishe_code && (
+                <p className="mt-1 text-xs font-medium tracking-wide text-gold-400/90">
+                  AISHE: {settings.aishe_code}
                 </p>
               )}
             </div>

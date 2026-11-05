@@ -37,24 +37,49 @@ export function wpUrl(path: string, params: Params = {}): string {
   return url.toString();
 }
 
+const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
+
 /** GET a snc/v1 endpoint. Returns null on 404, throws WpError on any other failure. */
 export async function wpFetch<T>(path: string, { params, tags, revalidate = siteConfig.revalidateSeconds }: WpFetchOptions): Promise<T | null> {
-  let res: Response;
-  try {
-    res = await fetch(wpUrl(path, params), {
-      headers: { Accept: 'application/json' },
-      next: { revalidate, tags },
-    });
-  } catch (error) {
-    throw new WpError(`WordPress unreachable for ${path}: ${error instanceof Error ? error.message : String(error)}`);
+  const maxRetries = 5;
+  let lastError: Error | null = null;
+
+  for (let attempt = 0; attempt <= maxRetries; attempt++) {
+    let res: Response;
+    try {
+      res = await fetch(wpUrl(path, params), {
+        headers: { Accept: 'application/json' },
+        next: { revalidate, tags },
+      });
+    } catch (error) {
+      lastError = new WpError(`WordPress unreachable for ${path}: ${error instanceof Error ? error.message : String(error)}`);
+      if (attempt < maxRetries) {
+        await sleep(500 * (attempt + 1) + Math.floor(Math.random() * 500));
+        continue;
+      }
+      throw lastError;
+    }
+
+    if (res.status === 404) return null;
+
+    if (res.status === 429 && attempt < maxRetries) {
+      const retryHeader = res.headers.get('Retry-After');
+      const baseSec = retryHeader ? Number(retryHeader) || 1 : (attempt + 1) * 1.5;
+      const jitterMs = Math.floor(Math.random() * 1000);
+      await sleep(baseSec * 1000 + jitterMs);
+      continue;
+    }
+
+    if (!res.ok) throw new WpError(`WordPress responded ${res.status} for ${path}`, res.status);
+
+    try {
+      return (await res.json()) as T;
+    } catch {
+      throw new WpError(`WordPress returned invalid JSON for ${path}`, res.status);
+    }
   }
-  if (res.status === 404) return null;
-  if (!res.ok) throw new WpError(`WordPress responded ${res.status} for ${path}`, res.status);
-  try {
-    return (await res.json()) as T;
-  } catch {
-    throw new WpError(`WordPress returned invalid JSON for ${path}`, res.status);
-  }
+
+  throw lastError ?? new WpError(`WordPress request failed after retries for ${path}`);
 }
 
 /** POST to a snc/v1 endpoint (never cached). Sends the shared secret so WordPress trusts the forwarded visitor IP. */

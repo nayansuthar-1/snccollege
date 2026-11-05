@@ -43,7 +43,7 @@ export const mainNav: NavItem[] = [
         ],
       },
     ],
-    panel: { tagline: 'Estd. 2005', title: 'Simalwara, Dungarpur' },
+    panel: { tagline: 'Estd. 2005', title: 'Simalwara, Dungarpur', image: '/images/mega-about.jpg' },
   },
   {
     label: 'Activities',
@@ -72,7 +72,7 @@ export const mainNav: NavItem[] = [
         ],
       },
     ],
-    panel: { tagline: 'Activities', title: 'Cells, committees & compliance' },
+    panel: { tagline: 'Activities', title: 'Cells, committees & compliance', image: '/images/mega-activities.jpg' },
   },
   { label: 'Courses', href: '/academics/programmes' },
   { label: 'Scholarship', href: '/admissions/scholarships' },
@@ -85,7 +85,7 @@ export const mainNav: NavItem[] = [
           { label: 'Admission', href: '/admissions', description: 'Steps, eligibility and documents required.' },
           { label: 'Admission Form', href: '/admissions/apply', description: 'How to complete and submit your application.' },
           { label: 'Merit Lists', href: '/admissions/merit-lists', description: 'Merit, waiting and admitted lists by session.' },
-          { label: 'Notices', href: '/students/notices', description: 'Latest notices and circulars from the college.' },
+          { label: 'News Update', href: '/students/notices', description: 'Latest news updates and circulars from the college.' },
           { label: 'Syllabus', href: '/students/syllabus', description: 'Syllabus prescribed by GGTU, Banswara.' },
           { label: 'Old Question Papers', href: '/students/question-papers', description: 'Previous year university question papers.' },
           { label: 'Migration Nodal', href: '/students/migration', description: 'Applying for a migration certificate.' },
@@ -94,7 +94,7 @@ export const mainNav: NavItem[] = [
         ],
       },
     ],
-    panel: { tagline: 'Student Corner', title: 'Notices, syllabus & forms' },
+    panel: { tagline: 'Student Corner', title: 'News updates, syllabus & forms', image: '/images/mega-students.jpg' },
   },
   {
     label: 'Gallery',
@@ -110,7 +110,7 @@ export const mainNav: NavItem[] = [
         ],
       },
     ],
-    panel: { tagline: 'Life @ SNC', title: 'Photos, videos & press' },
+    panel: { tagline: 'Life @ SNC', title: 'Photos, videos & press', image: '/images/mega-gallery.jpg' },
   },
   { label: 'Contact Us', href: '/contact' },
 ];
@@ -119,7 +119,7 @@ export const utilityLinks: NavLink[] = [
   { label: 'IQAC', href: '/iqac' },
   { label: 'NAAC', href: '/iqac/naac' },
   { label: 'Mandatory Disclosures', href: '/about/mandatory-disclosures' },
-  { label: 'Notices', href: '/students/notices' },
+  { label: 'News Update', href: '/students/notices' },
   { label: 'Alumni', href: '/campus-life/alumni' },
   { label: 'Contact', href: '/contact' },
 ];
@@ -129,7 +129,7 @@ export const footerQuickLinks: NavLink[] = [
   { label: 'Courses', href: '/academics/programmes' },
   { label: 'Admission', href: '/admissions' },
   { label: 'Merit Lists', href: '/admissions/merit-lists' },
-  { label: 'Notices', href: '/students/notices' },
+  { label: 'News Update', href: '/students/notices' },
   { label: 'Photo Gallery', href: '/campus-life/gallery' },
   { label: 'Contact', href: '/contact' },
 ];

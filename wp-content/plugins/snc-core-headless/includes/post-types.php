@@ -40,7 +40,7 @@ function snc_register_post_types(): void {
             'description'   => 'Banner images for the homepage slider. Use "Order" to sort; only published slides appear (max 5).',
         ],
         'circulars' => [
-            'labels'    => snc_cpt_labels('Notices', 'Notice'),
+            'labels'    => snc_cpt_labels('News Updates', 'News Update'),
             'menu_icon' => 'dashicons-megaphone',
             'supports'  => ['title', 'editor'],
             'menu_position' => 22,

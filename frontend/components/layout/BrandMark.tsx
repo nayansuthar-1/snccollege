@@ -21,8 +21,8 @@ export default function BrandMark({ logo }: { logo?: Img | null }) {
         className="size-12 shrink-0 object-contain lg:size-14"
       />
       <span className="min-w-0">
-        <span className="block font-serif text-[15px] font-bold leading-tight text-primary-950 sm:whitespace-nowrap sm:text-lg xl:text-[15px] 2xl:text-lg">
-          Shiv Narayan Choubisa College
+        <span className="block font-college text-[13.5px] font-bold uppercase tracking-wide leading-tight text-primary-950 sm:whitespace-nowrap sm:text-base xl:text-[13.5px] 2xl:text-base">
+          SHIV NARAYAN CHOUBISA COLLEGE
         </span>
         <span className="mt-0.5 hidden whitespace-nowrap text-xs text-ink-500 sm:block">
           Simalwara, Dungarpur<span className="xl:hidden 2xl:inline"> · Affiliated to GGTU, Banswara</span>
