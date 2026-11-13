@@ -20,6 +20,7 @@ export async function sendEnquiry(_previous: EnquiryState, formData: FormData): 
       phone: value('phone'),
       email: value('email'),
       programme: value('programme'),
+      percentage: value('percentage'),
       message: value('message'),
       website: value('website'),
     },

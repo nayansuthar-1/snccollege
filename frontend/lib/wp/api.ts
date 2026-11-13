@@ -141,7 +141,7 @@ export function getPaths(): Promise<PathsResponse> {
   return safe('paths', () => wpFetch<PathsResponse>('/paths', { tags: ['paths', 'pages'] }), { pages: [], programmes: [], news: [], gallery: [] });
 }
 
-export type EnquiryInput = { name: string; phone: string; email?: string; programme?: string; message?: string; website?: string };
+export type EnquiryInput = { name: string; phone: string; email?: string; programme?: string; percentage?: string; message?: string; website?: string };
 export type EnquiryResult = { ok: boolean; errors?: Record<string, string>; status: number };
 
 export async function submitEnquiry(input: EnquiryInput, clientIp?: string): Promise<EnquiryResult> {
