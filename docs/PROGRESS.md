@@ -1097,3 +1097,174 @@ production, because every other phase is blocked. No production step was attempt
 **Deviations from plan:** none.
 **Open questions:** unchanged (Google reviews and physical device testing remaining).
 
+
+---
+
+## Header restructure + admission inquiry form (owner-requested, 2026-11-13)
+
+**What changed:** the header was restructured from one row into three, to a layout the owner
+supplied as a reference screenshot (structure only — colours stay on our own tokens):
+
+1. `NoticeTicker` — scrolling notice bar, titles live from WordPress (`/notices`).
+2. `SiteHeader` — brand row: emblem · Hindi name · English name · "Affiliated to …" line,
+   with an affiliation badge (acronym parsed from `settings.affiliation`) and an
+   "Apply Online {session_label}" button.
+3. `MainNavBar` — the main nav moved out of the brand row into its own full-width band.
+
+Sticky behaviour: from `xl` up the brand row scrolls away and the nav band stays pinned; below
+`xl` the nav band is hidden, so the brand row sticks instead and carries the menu button. The
+header's height never changes on scroll.
+
+Also added `/admissions/apply` (the route the menu and Apply buttons already pointed at) with
+`AdmissionForm`, and a new **Previous Percentage / Qualifying Marks** field wired end to end:
+form → server action → `snc/v1/enquiry` → `snc_percentage` post meta → admin column, enquiry
+details box, notification email and the CSV export.
+
+**Deviations from the design system (owner-approved, deliberate — do not "fix"):**
+
+1. **Notice ticker.** §5.4 says the utility bar carries "no ticker, no badges", and §9 bans
+   marquees outright (it is also listed as an old-site defect in §1). The owner asked for it
+   explicitly after being shown those rules. Accessibility is preserved: the animation pauses on
+   hover and focus, stops completely under `prefers-reduced-motion`, the duplicated track is
+   `aria-hidden` and untabbable, and each notice is a real link. With no notices the row renders
+   nothing. **It replaces the old `TopBar` utility row** (IQAC/NAAC links, phone, email, socials);
+   `TopBar.tsx` is retained, unused, so it can be restored.
+2. **Nav in its own band.** §5.5 places the nav inline with the brand inside one `<Container>`
+   row. It now sits in a separate full-width `bg-primary-950` band below, with light-on-dark
+   items (`text-white/85`, hover/active `text-gold-400`).
+3. **Admission form styling.** `AdmissionForm` restyles §5.20 (eyebrow, large heading,
+   full-width submit). The §5.20 form on `/contact` is unchanged, and both post to the same
+   endpoint, so the server keeps `programme` optional — the admission form only requires it in
+   the browser.
+
+**Banned-pattern check output:**
+- Checks 1–4, 6, 7: completely clean (zero output).
+- Check 5: `app/globals.css:493: @keyframes snc-ticker-scroll` (deviation 1 above), plus the
+  pre-existing permitted `motion-safe:animate-spin` spinners in `EnquiryForm`/`AdmissionForm`.
+
+**Verified:** `npx tsc --noEmit` clean · `eslint` clean on all changed files · header renders at
+`/` with real WordPress data · enquiry POST returns 201 and stores `snc_percentage`.
+
+**Not done:** production `npm run build` (dev server was kept running), and the §A3 visual
+verification pass at 360/768/1280/1440 px for the new header.
+
+### Navigation rebuilt to a 10-item bar (owner-requested, 2026-11-13)
+
+`mainNav` was replaced to match a reference menu the owner supplied: **Home · About Us ·
+Academics · Admissions · IQAC · NAAC Portal · Faculty & Staff · Student Corner ·
+Compliance & NOC · Contact Us**, with plain single-column dropdowns (`MegaMenu` restyled from
+the §5.6 wide panel + photograph; the open/close and `aria-current` contract is unchanged).
+
+Every one of the 47 links was tested and resolves (0 × 404).
+
+**⚠ NAAC Portal — owner override of a confirmed fact.**
+The college stated on **2026-10-13** that it is **NOT NAAC accredited** (`BLOCKERS.md:45`,
+"College explicitly answered 'No'"). The owner was shown this and still asked for the full
+NAAC Portal, so it was built. Scope of what was and was not done:
+
+- Added: a `NAAC Portal` menu → `/iqac/naac` plus 8 new **empty** WordPress pages
+  (`iqac/naac/ssr`, `iqac/naac/criterion-1…7`), created with titles only.
+- **Not** added, and must never be added without the college confirming accreditation: a grade,
+  a CGPA, a year of accreditation, a peer-team date, or any text calling the college accredited.
+  Each page renders its normal empty state until the office uploads real documents.
+- If the college is still not accredited when this goes live, this menu will read to applicants
+  as an accreditation claim. Flagged to the owner; the decision is recorded here deliberately.
+
+**Items from the reference menu deliberately NOT copied** (each would have asserted something
+untrue about SNC or linked to a 404):
+- "Apply Online & Pay Fees" / "Track Application Status" — admissions are **offline**
+  (`BLOCKERS.md:27`). Replaced with "Admission Inquiry 2026-27" → `/admissions/apply`.
+- "Fee Structure & Refund Rules" — `/admissions/fee-structure` is in `config/documents.ts` but
+  has **no WordPress page** (404), and fees were never confirmed public.
+- "Eligibility & Seat Matrix", "Secretary's Desk", "RTI Cell", "Raj. Govt. Permanent NOC",
+  "Minutes of Meetings (ATR)", "Student & Stakeholder Feedback", "Institutional Best Practices"
+  — no such page or confirmed fact for SNC.
+- "GGTU NEP ERP Portal", "GGTU Official Syllabi Portal" — real external URLs not supplied.
+  `MegaMenu` now renders `external` links with an icon and new-tab handling, so these are one
+  config line each once the college gives the URLs.
+
+**Orphan check:** the new menu has no Gallery section, so `Video Gallery` and `Alumni` were
+added to `footerQuickLinks`; `Photo Gallery`, `Support & Guidance` and `Placement Cell` moved
+into Student Corner. Nothing that was reachable before is unreachable now.
+
+### Header sizing, centred nav and §A3 responsive pass (2026-11-13)
+
+- **Brand row shortened:** `lg:h-24` → `lg:h-20`; emblem `size-12 lg:size-16` → `size-10
+  sm:size-12 lg:size-14`; college name `sm:text-lg lg:text-xl` → `sm:text-base lg:text-lg`.
+  Measured header height at ≥lg: **97 px → 81 px**. Mobile stays 65 px (the name wraps to two
+  lines below `sm`, which the brand block has always allowed).
+- **Nav band centred:** `MainNavBar` container gained `justify-center`. Measured at 1280 px the
+  nav was `x=32` with 121 px of dead space on the right; it is now `x=93 / right=93`, and
+  `x=173 / right=173` at 1440 px. The nav row itself is 1095 px wide, which is why the band
+  stays `xl:block` — at 1024 px the container is only 960 px, so below `xl` the drawer is the
+  navigation (verified: all 10 items and their accordions work at 360 px).
+
+**Bug found and fixed by measuring** (it was invisible in the code): `/admissions/apply`
+rendered a **389 px** layout viewport at a 360 px window. `buttonClasses` sets
+`whitespace-nowrap`, so the full-width submit label "Submit Admission Inquiry 2026-27" set a
+~309 px min-content width that the grid column could not shrink below. The submit button now
+uses `h-auto min-h-12 whitespace-normal py-3`. `/contact` was never affected (its label is
+"Send enquiry"). A `min-w-0` was also added to the programme `<select>` and its grid cell as a
+guard against the same class of overflow.
+
+**§A3 verification** — 7 pages × 4 widths, `docW === winW === window` on every one, **0
+failures**: `/`, `/admissions/apply`, `/contact`, `/academics/programmes`, `/students/notices`,
+`/iqac/naac/criterion-1`, `/academics/faculty` at 360 / 768 / 1280 / 1440 px.
+Dropdowns checked at 1280 px: the long NAAC panel and the right-aligned Compliance & NOC panel
+both open inside the viewport.
+
+Screenshots: `docs/screenshots/header-restructure/` (home at 360/768/1024/1280/1440, the NAAC
+dropdown, and the mobile drawer).
+
+**Checks:** `npx tsc --noEmit` clean · `npm run lint` 0 errors (1 pre-existing
+`postcss.config.mjs` warning) · banned-pattern checks clean on all changed files.
+
+### NAAC seven-criteria content added (2026-11-13)
+
+The owner pointed at `https://gurukepeeth-clg.vercel.app/naac` ("Seven Assessment Criteria of
+Higher Education") and asked for that data on our site. The eight NAAC pages created earlier
+were empty; they now carry the criteria framework.
+
+**What was taken:** the seven criteria and their **Key Indicators** — the NAAC framework for
+affiliated colleges. This is a national standard, identical for every institution, and asserts
+nothing about this college. Each criterion page now has a short description of what the
+criterion assesses plus its Key Indicator list (1.1–1.4, 2.1–2.7, 3.1–3.5, 4.1–4.4, 5.1–5.4,
+6.1–6.5, 7.1–7.3). `/iqac/naac` carries an index of the seven, each linked.
+
+**What was deliberately NOT taken** — all of it specific to *that* college:
+`NAAC Track ID RJCOGN104231`, `AISHE C-48902`, **"Current Status: Accredited B+ (Cycle-1)"**,
+"SSR Active", their metric templates and SSR PDF links, their officers' names and phone
+numbers, and their seat counts. Verified absent: a sweep of all eight rendered pages for
+`RJCOGN`, `C-48902`, `Accredited`, `CGPA`, `SSR Active`, `Cycle-1`, `Gurukripa` returns **0**.
+
+Nothing on these pages states or implies that this college is accredited — it still is not
+(`BLOCKERS.md:45`). The pages describe the framework only. Content was set via
+`wp_update_post`, so the office can edit any of it in wp-admin.
+
+Note: that source page only ever renders Criterion 1 — its other six tabs do not switch and
+its NAAC dropdown links all point back to `/naac` — so criteria 2–7 were written from the
+NAAC framework itself rather than copied.
+
+**Verified:** 7/7 criterion pages render their description and Key Indicators after a
+`pages`/`paths` revalidation; `/iqac/naac` lists all seven and links to each; no horizontal
+overflow at 1280 px.
+
+### NAAC hub: duplicate link list removed, sidebar template (2026-11-13)
+
+The owner reported seeing the criteria as a bullet list of links on `/iqac/naac` (not wanted)
+and preferred the sticky section sidebar that the child pages show. Two changes:
+
+1. **The hub's bullet list is gone.** Its WordPress body is now the intro paragraph only. The
+   list was the third copy of the same navigation on one screen — nav dropdown, the list, and
+   the child-page card grid.
+2. **`app/[...path]/page.tsx`:** a section root that is *also* a document library now renders
+   with `SectionPageLayout` (hero + sticky `SectionNav` sidebar + content) instead of
+   `LandingPageLayout` (hero + child-page cards): `if (sectionRoot && !documents)`.
+   The hub now looks exactly like its criterion pages, with "NAAC Accreditation Hub" marked
+   current in the sidebar and the NAAC document list beside it.
+
+Affects exactly two pages — `/iqac/naac` and `/about/mandatory-disclosures`. Verified that the
+other section roots (`/about`, `/admissions`, `/iqac`, `/students`) still use the card landing.
+
+**Checks:** `tsc` clean · `eslint` clean · both pages HTTP 200, no horizontal overflow at
+1280 px · `a a` nested anchors 0 · exactly one `<h1>` · no console errors captured.

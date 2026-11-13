@@ -1,15 +1,16 @@
 import type { Metadata } from 'next';
 import { Merriweather, Plus_Jakarta_Sans } from 'next/font/google';
 import localFont from 'next/font/local';
+import MainNavBar from '@/components/layout/MainNavBar';
 import MobileActionBar from '@/components/layout/MobileActionBar';
+import NoticeTicker from '@/components/layout/NoticeTicker';
 import SiteFooter from '@/components/layout/SiteFooter';
 import SiteHeader from '@/components/layout/SiteHeader';
 import SkipLink from '@/components/layout/SkipLink';
-import TopBar from '@/components/layout/TopBar';
 import WhatsAppButton from '@/components/layout/WhatsAppButton';
 import { siteConfig } from '@/config/site';
 import { telHref, whatsappHref } from '@/lib/contact';
-import { getSettings } from '@/lib/wp/api';
+import { getNotices, getSettings } from '@/lib/wp/api';
 import './globals.css';
 
 const albertus = localFont({
@@ -64,7 +65,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   // From WordPress; if unreachable, empty values simply hide their UI (no fallback facts).
-  const settings = await getSettings();
+  const [settings, notices] = await Promise.all([getSettings(), getNotices({ perPage: 8 })]);
   const applyHref = settings.apply_url || '/admissions/apply';
   const phoneHref = telHref(settings.phone_admission || settings.phone_office);
   const waHref = whatsappHref(settings.whatsapp);
@@ -73,8 +74,9 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
     <html lang="en" suppressHydrationWarning className={`${merriweather.variable} ${jakarta.variable} ${albertus.variable}`}>
       <body suppressHydrationWarning className="min-h-dvh bg-white pb-16 font-sans text-ink-700 lg:pb-0">
         <SkipLink />
-        <TopBar settings={settings} />
+        <NoticeTicker notices={notices.items} />
         <SiteHeader settings={settings} />
+        <MainNavBar />
         <main id="main">{children}</main>
         <SiteFooter settings={settings} />
         <MobileActionBar phoneHref={phoneHref} whatsappHref={waHref} applyHref={applyHref} />

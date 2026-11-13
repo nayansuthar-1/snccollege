@@ -11,12 +11,12 @@ import MegaMenu from './MegaMenu';
 const OPEN_DELAY = 120;
 const CLOSE_DELAY = 200;
 
-// Padding and tracking tighten between xl and 2xl so that eight uppercase items, the brand
-// block and Apply Now fit on one 1280 px line without overlapping (design system §5.5).
+// The nav now sits on its own dark band (MainNavBar), so items are light-on-dark.
+// Padding and tracking tighten between xl and 2xl so every uppercase item fits one 1280 px line.
 const itemClasses =
-  'relative flex h-full items-center gap-1 whitespace-nowrap px-1.5 2xl:px-3 text-[13px] font-bold uppercase tracking-normal 2xl:tracking-wide transition-colors duration-200 hover:text-primary-800';
+  'relative flex h-full items-center gap-1 whitespace-nowrap px-2 2xl:px-3 text-[12.5px] 2xl:text-[13px] font-bold uppercase tracking-normal transition-colors duration-200 hover:bg-primary-900 hover:text-gold-400';
 const activeClasses =
-  'text-primary-800 after:absolute after:inset-x-1.5 2xl:after:inset-x-3 after:bottom-0 after:h-0.5 after:bg-gold-500';
+  'bg-primary-900 text-gold-400 after:absolute after:inset-x-0 after:bottom-0 after:h-0.5 after:bg-gold-500';
 
 /** Desktop navigation with hover + keyboard mega menus, xl+ only (design system §5.5–5.6). */
 export default function DesktopNav() {
@@ -65,7 +65,15 @@ export default function DesktopNav() {
     <nav ref={navRef} aria-label="Main" className="hidden h-full xl:flex">
       <ul className="flex h-full items-center gap-0 2xl:gap-1">
         {mainNav.map((item, index) => {
-          const isActive = item.href === '/' ? pathname === '/' : activeSection?.href === item.href || isActivePath(pathname, item.href);
+          // getSectionForPath already resolves the LONGEST matching section, so a nested item
+          // (NAAC Portal at /iqac/naac) wins over its ancestor (IQAC at /iqac) instead of both
+          // lighting up. Prefix matching is only a fallback for paths no section claims.
+          const isActive =
+            item.href === '/'
+              ? pathname === '/'
+              : activeSection
+                ? activeSection.href === item.href
+                : isActivePath(pathname, item.href);
 
           if (!item.groups) {
             return (
@@ -73,7 +81,7 @@ export default function DesktopNav() {
                 <Link
                   href={item.href}
                   aria-current={pathname === item.href ? 'page' : undefined}
-                  className={cn(itemClasses, isActive ? activeClasses : 'text-ink-700')}
+                  className={cn(itemClasses, isActive ? activeClasses : 'text-white/85')}
                 >
                   {item.label}
                 </Link>
@@ -102,7 +110,7 @@ export default function DesktopNav() {
                 aria-controls={`mega-${index}`}
                 onClick={() => setOpen(isOpen ? null : index)}
                 onKeyDown={(e) => onTriggerKeyDown(e, index)}
-                className={cn(itemClasses, isActive ? activeClasses : 'text-ink-700')}
+                className={cn(itemClasses, isActive ? activeClasses : 'text-white/85')}
               >
                 {item.label}
                 <ChevronDown

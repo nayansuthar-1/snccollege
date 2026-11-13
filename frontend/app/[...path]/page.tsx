@@ -76,7 +76,10 @@ export default async function WordPressPage({ params }: PageProps) {
   const sectionRoot = getSectionRoot(href);
 
   // Section root (/about, /academics, …): intro text + cards for the pages inside it.
-  if (sectionRoot) {
+  // Exception: a root that is itself a document library (/iqac/naac, /about/mandatory-disclosures)
+  // uses the ordinary section template, so its documents sit beside the sticky section sidebar
+  // instead of under a second card grid that repeats the same links.
+  if (sectionRoot && !documents) {
     const settings = await getSettings();
     const heroAction =
       href === '/admissions' ? (

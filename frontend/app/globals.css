@@ -473,4 +473,36 @@
     gap: 0.75rem;
     margin-block: 1.5rem;
   }
+
+  /*
+   * Notice ticker — DELIBERATE DEVIATION from §9 ("no marquee/ticker") and §5.4
+   * ("no ticker"), requested by the owner. See docs/PROGRESS.md.
+   * The track holds the notice list twice; translating it -50% loops seamlessly.
+   * It pauses on hover and on keyboard focus, and does not move at all when the
+   * visitor has asked for reduced motion.
+   */
+  .snc-ticker-track {
+    animation: snc-ticker-scroll 45s linear infinite;
+  }
+
+  .snc-ticker:hover .snc-ticker-track,
+  .snc-ticker:focus-within .snc-ticker-track {
+    animation-play-state: paused;
+  }
+
+  @keyframes snc-ticker-scroll {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .snc-ticker-track {
+      animation: none;
+      transform: none;
+    }
+  }
 }
