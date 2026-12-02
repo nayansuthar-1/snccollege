@@ -26,11 +26,13 @@ invented fact is published as if the college had said it. See
 - [x] ~~**Is admission currently open?**~~ — **Confirmed open 2026-10-13:** "Admissions remain open as long as university exam forms are being filled out". Enabled in settings (`admission_open = true`).
 - [x] ~~**Online application link**~~ — **Confirmed offline admission 2026-10-13:** Admissions are conducted offline at the college. Apply Now buttons route to `/admissions/apply` (How to Apply + offline procedure + enquiry form).
 - [x] ~~**Google Maps location pin**~~ — **Supplied 2026-10-13:** `https://maps.app.goo.gl/eZWSeZ9FuYLEdKv76`. Set in `map_link`; footer and contact page now link "Get directions". (Embed iframe URL was left blank; contact aside renders office hours and direct directions link cleanly).
-- [ ] **5–10 recent notices as PDFs**, each with its exact date and subject.
+- [x] ~~**5–10 recent notices with exact dates and subjects**~~ — The supplied 32-page compilation was transcribed into 24 dated, filterable text notices and an additional page for three items whose issue dates were not readable. The compilation PDF is no longer a public notice record. New notices after October 2026 must still be supplied by the college.
 - [ ] **Committee orders with member lists** — Anti-Ragging Committee and Squad (with
       convener contact numbers), Student Grievance Redressal Cell, Internal Complaints
       Committee (ICC / Women Cell). The 11 committees exist on the site by name only; no
-      member is listed because no order has been supplied.
+      current-session member orders have been supplied. A signed Anti-Ragging Committee order
+      for **2023–24** was supplied on 2026-11-24 and published as a historical record with its
+      eight named members; it does not verify the current committee or squad.
 - [ ] **Which session each committee belongs to** (e.g. 2026-27). None of the 11 is taggedw
       with a session today. *(Note: Solved on backend via standing committee fallback — untagged
       statutory committees now remain permanently visible across all sessions with a "Standing"
@@ -71,7 +73,7 @@ invented fact is published as if the college had said it. See
 ## P2 — Needed shortly after launch
 
 - [ ] Recent merit lists and waiting lists as PDFs (B.A. and B.Sc., by category).
-- [ ] Academic calendar 2026–27 (PDF).
+- [x] ~~Academic calendar 2026–27 (PDF).~~ **Supplied 2026-11-24:** the 2026–27 calendar and five earlier sessions (2021–22 through 2025–26) were uploaded to WordPress.
 - [ ] GGTU syllabus copies for B.A. and B.Sc. (PDFs).
 - [ ] Previous years' university question papers.
 - [ ] Names of the scholarship schemes the college accepts.

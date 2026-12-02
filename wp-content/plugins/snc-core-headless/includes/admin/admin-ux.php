@@ -141,9 +141,9 @@ add_action('manage_faculty_staff_posts_custom_column', function (string $col, in
 
 /** Enquiry list: show phone and programme. */
 
-add_filter('manage_enquiry_posts_columns', fn(array $cols) => array_merge($cols, ['snc_phone' => 'Mobile', 'snc_programme' => 'Programme']));
+add_filter('manage_enquiry_posts_columns', fn(array $cols) => array_merge($cols, ['snc_phone' => 'Mobile', 'snc_programme' => 'Programme', 'snc_percentage' => 'Prev %/marks']));
 add_action('manage_enquiry_posts_custom_column', function (string $col, int $post_id) {
-    if (in_array($col, ['snc_phone', 'snc_programme'], true)) {
+    if (in_array($col, ['snc_phone', 'snc_programme', 'snc_percentage'], true)) {
         echo esc_html((string) get_post_meta($post_id, $col, true));
     }
 }, 10, 2);
@@ -151,7 +151,7 @@ add_action('manage_enquiry_posts_custom_column', function (string $col, int $pos
 /** Read-only enquiry details box. */
 add_action('add_meta_boxes_enquiry', function () {
     add_meta_box('snc_enquiry', 'Enquiry details', function (WP_Post $post) {
-        $rows = ['Mobile' => 'snc_phone', 'Email' => 'snc_email', 'Programme' => 'snc_programme', 'Message' => 'snc_message'];
+        $rows = ['Mobile' => 'snc_phone', 'Email' => 'snc_email', 'Programme' => 'snc_programme', 'Previous %/marks' => 'snc_percentage', 'Message' => 'snc_message'];
         echo '<table class="form-table"><tbody>';
         foreach ($rows as $label => $key) {
             printf('<tr><th>%s</th><td>%s</td></tr>', esc_html($label), nl2br(esc_html((string) get_post_meta($post->ID, $key, true))));
@@ -200,7 +200,7 @@ add_action('admin_post_snc_export_enquiries', function () {
     // Output UTF-8 BOM for Microsoft Excel compatibility
     fwrite($out, "\xEF\xBB\xBF");
 
-    fputcsv($out, ['ID', 'Date', 'Student Name', 'Mobile', 'Email', 'Programme', 'Message']);
+    fputcsv($out, ['ID', 'Date', 'Student Name', 'Mobile', 'Email', 'Programme', 'Previous %/marks', 'Message']);
 
     foreach ($q->posts as $post) {
         fputcsv($out, [
@@ -210,6 +210,7 @@ add_action('admin_post_snc_export_enquiries', function () {
             (string) get_post_meta($post->ID, 'snc_phone', true),
             (string) get_post_meta($post->ID, 'snc_email', true),
             (string) get_post_meta($post->ID, 'snc_programme', true),
+            (string) get_post_meta($post->ID, 'snc_percentage', true),
             (string) get_post_meta($post->ID, 'snc_message', true),
         ]);
     }

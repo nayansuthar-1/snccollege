@@ -28,89 +28,126 @@ export type NavItem = {
 export const mainNav: NavItem[] = [
   { label: 'Home', href: '/' },
   {
-    label: 'About',
+    label: 'About Us',
     href: '/about',
     groups: [
       {
         links: [
-          { label: 'About SNC', href: '/about', description: 'The college, its history and what it stands for.' },
-          { label: 'Message', href: '/about/messages', description: 'Messages from the Chairman and the Principal.' },
-          { label: 'Infrastructure', href: '/about/infrastructure', description: 'Library, laboratories, classrooms and campus facilities.' },
-          { label: 'College Committee', href: '/iqac/committees', description: 'College committees and cells, session-wise.' },
+          { label: 'Institutional Profile', href: '/about', description: 'The college, its history and what it stands for.' },
+          { label: 'Vision, Mission & Core Values', href: '/about/vision-mission', description: 'Vision, mission, ladder of success and philosophy.' },
+          { label: 'Managing Society & Trust (Pragati Sansthan)', href: '/about/pragati-sansthan', description: 'The organisation that runs the college, and its milestones.' },
+          { label: "Chairman's & Principal's Desk", href: '/about/messages', description: 'Messages from the Chairman and the Principal.' },
+          { label: 'Governing Council & Statutory Bodies', href: '/iqac/committees', description: 'College committees and cells, session-wise.' },
+          { label: 'Infrastructure & Facilities', href: '/about/infrastructure', description: 'Library, laboratories, classrooms and campus facilities.' },
           { label: 'Affiliations', href: '/about/affiliations', description: 'Universities the college is affiliated and associated with.' },
-          { label: 'Our Values', href: '/about/vision-mission', description: 'Vision, mission, ladder of success and philosophy.' },
-          { label: 'Pragati Sansthan', href: '/about/pragati-sansthan', description: 'The organisation that runs the college, and its milestones.' },
         ],
       },
     ],
-    panel: { tagline: 'Estd. 2005', title: 'Simalwara, Dungarpur', image: '/images/mega-about.jpg' },
   },
   {
-    label: 'Activities',
-    href: '/campus-life',
-    wide: true,
-    // Two groups = the two columns of the menu, in the order the college's menu shows them.
+    label: 'Academics',
+    href: '/academics/programmes',
     groups: [
       {
         links: [
-          { label: 'Support & Guidance', href: '/campus-life/support-guidance', description: 'Student welfare, counselling and complaint cells.' },
-          { label: 'IQAC', href: '/iqac', description: 'The Internal Quality Assurance Cell and its functions.' },
-          { label: 'Student Grievance Redressal Cell', href: '/students/grievance-redressal', description: 'How to raise and resolve a student grievance.' },
-          { label: 'Mandatory Disclosures', href: '/about/mandatory-disclosures', description: 'Information disclosed as required by regulatory bodies.' },
-          { label: 'Examination Section', href: '/academics/examinations', description: 'University examination forms, time tables and results.' },
-          { label: 'UGC / Statutory Bodies Compliance', href: '/iqac/ugc-compliance', description: 'Statutory and regulatory compliance documents.' },
-        ],
-      },
-      {
-        links: [
-          { label: 'NAAC', href: '/iqac/naac', description: 'Assessment and accreditation by NAAC.' },
-          { label: 'Placement Cell', href: '/campus-life/placement-cell', description: 'Career guidance, skill development and placement support.' },
-          { label: 'Anti-Ragging Committee & Undertaking', href: '/students/anti-ragging', description: 'Policy, committee and how to report ragging.' },
-          { label: 'Faculty / Staff Details', href: '/academics/faculty', description: 'Teaching and administrative staff of the college.' },
+          { label: 'Academic Programmes Overview', href: '/academics/programmes', description: 'Every programme the college offers.' },
+          { label: 'Faculty of Arts (B.A.)', href: '/academics/programmes/ba', description: 'Subjects, duration and eligibility for B.A.' },
+          { label: 'Faculty of Science (B.Sc.)', href: '/academics/programmes/bsc', description: 'Subjects, duration and eligibility for B.Sc.' },
           { label: 'Academic Calendar', href: '/academics/academic-calendar', description: 'Teaching, examination and holiday schedule.' },
-          { label: 'Reports (AQAR / AISHE)', href: '/iqac/reports', description: 'Quality and statistical reports submitted by the college.' },
+          { label: 'Examination Section', href: '/academics/examinations', description: 'University examination forms, time tables and results.' },
         ],
       },
     ],
-    panel: { tagline: 'Activities', title: 'Cells, committees & compliance', image: '/images/mega-activities.jpg' },
   },
-  { label: 'Courses', href: '/academics/programmes' },
-  { label: 'Scholarship', href: '/admissions/scholarships' },
+  {
+    // Admissions are conducted offline at the college (confirmed 2026-10-13), so there is no
+    // "apply online", fee payment or application-tracking link here.
+    label: 'Admissions',
+    href: '/admissions',
+    groups: [
+      {
+        links: [
+          { label: 'Admission Guidelines', href: '/admissions', description: 'Steps, eligibility and documents required.' },
+          { label: 'Admission Inquiry 2026-27', href: '/admissions/apply', description: 'How to apply, the offline procedure and the inquiry form.' },
+          { label: 'Merit Lists', href: '/admissions/merit-lists', description: 'Merit, waiting and admitted lists by session.' },
+          { label: 'Scholarships', href: '/admissions/scholarships', description: 'Government and college scholarships students can claim.' },
+          { label: 'Admission Kit & Dress Code', href: '/admissions/admission-kit', description: 'College uniform and items required after admission.' },
+        ],
+      },
+    ],
+  },
+  {
+    label: 'IQAC',
+    href: '/iqac',
+    groups: [
+      {
+        links: [
+          { label: 'IQAC Cell Composition & Mandate', href: '/iqac', description: 'The Internal Quality Assurance Cell and its functions.' },
+          { label: 'Annual Quality Assurance Reports (AQAR)', href: '/iqac/reports', description: 'Quality and statistical reports submitted by the college.' },
+          { label: 'Committees & Statutory Bodies', href: '/iqac/committees', description: 'College committees and cells, session-wise.' },
+          { label: 'UGC & Statutory Compliance', href: '/iqac/ugc-compliance', description: 'Statutory and regulatory compliance documents.' },
+        ],
+      },
+    ],
+  },
+  {
+    // NOTE: the college confirmed on 2026-10-13 that it is NOT NAAC accredited. This menu was
+    // added at the owner's explicit request (see docs/PROGRESS.md). No page under it states or
+    // implies a grade, a year of accreditation or a completed assessment — each is an empty
+    // WordPress page the office fills once real documents exist.
+    label: 'NAAC Portal',
+    href: '/iqac/naac',
+    groups: [
+      {
+        links: [
+          { label: 'NAAC Accreditation Hub', href: '/iqac/naac', description: 'NAAC documents published by the college.' },
+          { label: 'Self Study Report (SSR)', href: '/iqac/naac/ssr' },
+          { label: 'Criterion 1: Curricular Aspects', href: '/iqac/naac/criterion-1' },
+          { label: 'Criterion 2: Teaching-Learning & Evaluation', href: '/iqac/naac/criterion-2' },
+          { label: 'Criterion 3: Research, Innovations & Extension', href: '/iqac/naac/criterion-3' },
+          { label: 'Criterion 4: Infrastructure & Learning Resources', href: '/iqac/naac/criterion-4' },
+          { label: 'Criterion 5: Student Support & Progression', href: '/iqac/naac/criterion-5' },
+          { label: 'Criterion 6: Governance, Leadership & Management', href: '/iqac/naac/criterion-6' },
+          { label: 'Criterion 7: Institutional Values & Best Practices', href: '/iqac/naac/criterion-7' },
+        ],
+      },
+    ],
+  },
+  { label: 'Faculty & Staff', href: '/academics/faculty' },
   {
     label: 'Student Corner',
     href: '/students',
     groups: [
       {
         links: [
-          { label: 'Admission', href: '/admissions', description: 'Steps, eligibility and documents required.' },
-          { label: 'Admission Form', href: '/admissions/apply', description: 'How to complete and submit your application.' },
-          { label: 'Merit Lists', href: '/admissions/merit-lists', description: 'Merit, waiting and admitted lists by session.' },
           { label: 'News Update', href: '/students/notices', description: 'Latest news updates and circulars from the college.' },
+          { label: 'News & Events', href: '/news', description: 'College news, events and press notes.' },
           { label: 'Syllabus', href: '/students/syllabus', description: 'Syllabus prescribed by GGTU, Banswara.' },
           { label: 'Old Question Papers', href: '/students/question-papers', description: 'Previous year university question papers.' },
-          { label: 'Migration Nodal', href: '/students/migration', description: 'Applying for a migration certificate.' },
+          { label: 'Examination Schedule & Results', href: '/academics/examinations', description: 'University examination forms, time tables and results.' },
           { label: 'Downloads', href: '/students/downloads', description: 'Forms and documents for students.' },
-          { label: 'Admission Kit & Dress Code', href: '/admissions/admission-kit', description: 'College uniform and items required after admission.' },
+          { label: 'Migration Nodal', href: '/students/migration', description: 'Applying for a migration certificate.' },
+          { label: 'Support & Guidance', href: '/campus-life/support-guidance', description: 'Student welfare, counselling and complaint cells.' },
+          { label: 'Placement Cell', href: '/campus-life/placement-cell', description: 'Career guidance, skill development and placement support.' },
+          { label: 'Photo Gallery', href: '/campus-life/gallery', description: 'Photographs of campus events and activities.' },
         ],
       },
     ],
-    panel: { tagline: 'Student Corner', title: 'News updates, syllabus & forms', image: '/images/mega-students.jpg' },
   },
   {
-    label: 'Gallery',
-    href: '/campus-life/gallery',
+    label: 'Compliance & NOC',
+    href: '/about/mandatory-disclosures',
     groups: [
       {
         links: [
-          { label: 'Photo Gallery', href: '/campus-life/gallery', description: 'Photographs of campus events and activities.' },
-          { label: 'Video Gallery', href: '/campus-life/videos', description: 'Videos of college events and activities.' },
-          { label: 'Press Note', href: '/news?category=press-notes', description: 'The college in the press.' },
-          { label: 'Alumni', href: '/campus-life/alumni', description: 'Stay connected with the SNC alumni network.' },
-          { label: 'News & Events', href: '/news', description: 'College news, events and press notes.' },
+          { label: 'Mandatory Disclosures Hub', href: '/about/mandatory-disclosures', description: 'Information disclosed as required by regulatory bodies.' },
+          { label: 'GGTU Affiliation Orders', href: '/about/affiliations', description: 'Universities the college is affiliated and associated with.' },
+          { label: 'UGC & Statutory Compliance', href: '/iqac/ugc-compliance', description: 'Statutory and regulatory compliance documents.' },
+          { label: 'Anti-Ragging Policy & Committee', href: '/students/anti-ragging', description: 'Policy, committee and how to report ragging.' },
+          { label: 'Grievance Redressal', href: '/students/grievance-redressal', description: 'How to raise and resolve a student grievance.' },
         ],
       },
     ],
-    panel: { tagline: 'Life @ SNC', title: 'Photos, videos & press', image: '/images/mega-gallery.jpg' },
   },
   { label: 'Contact Us', href: '/contact' },
 ];
@@ -131,13 +168,14 @@ export const footerQuickLinks: NavLink[] = [
   { label: 'Merit Lists', href: '/admissions/merit-lists' },
   { label: 'News Update', href: '/students/notices' },
   { label: 'Photo Gallery', href: '/campus-life/gallery' },
+  // The main menu no longer has a Gallery section, so these keep their only entry point here.
+  { label: 'Video Gallery', href: '/campus-life/videos' },
+  { label: 'Alumni', href: '/campus-life/alumni' },
   { label: 'Contact', href: '/contact' },
 ];
 
 export const footerImportantLinks: NavLink[] = [
   { label: 'GGTU, Banswara', href: 'https://ggtu.ac.in', external: true },
-  { label: 'VMOU, Kota', href: 'https://vmou.ac.in', external: true },
-  { label: 'Rajasthan Scholarship Portal', href: 'https://sje.rajasthan.gov.in', external: true },
   { label: 'UGC', href: 'https://www.ugc.gov.in', external: true },
   { label: 'AISHE', href: 'https://aishe.gov.in', external: true },
   { label: 'Academic Bank of Credits', href: 'https://www.abc.gov.in', external: true },

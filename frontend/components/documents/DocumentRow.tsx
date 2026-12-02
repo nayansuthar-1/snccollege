@@ -12,9 +12,13 @@ export type DocumentItem = {
   important?: boolean;
   file?: WpFile | null;
   url?: string;
+  readHref?: string;
 };
 
 export function documentLink(item: DocumentItem) {
+  if (item.readHref) {
+    return { href: item.readHref, text: 'Read', label: `Read ${item.title}, opens in new tab`, icon: FileText };
+  }
   if (item.file) {
     const type = fileTypeLabel(item.file.mime);
     const size = formatFileSize(item.file.size_bytes);

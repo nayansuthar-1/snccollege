@@ -43,6 +43,9 @@ export default function SiteFooter({ settings }: { settings: Settings }) {
   const phones = [settings.phone_admission, settings.phone_office].filter(Boolean);
   const emblem = logoSrc(settings.logo);
   const year = new Date().getFullYear();
+  const importantLinks: NavLink[] = settings.scholarship_portal_url
+    ? [footerImportantLinks[0], { label: 'Scholarship Portal', href: settings.scholarship_portal_url, external: true }, ...footerImportantLinks.slice(1)]
+    : footerImportantLinks;
 
   return (
     <footer className="border-t-4 border-gold-500 bg-primary-950 text-white/70">
@@ -86,7 +89,7 @@ export default function SiteFooter({ settings }: { settings: Settings }) {
 
         <div className="lg:col-span-3">
           <FooterHeading>Important Links</FooterHeading>
-          <LinkList links={footerImportantLinks} />
+          <LinkList links={importantLinks} />
         </div>
 
         <div className="lg:col-span-3">

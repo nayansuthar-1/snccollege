@@ -45,6 +45,7 @@ export default async function NoticesPage({ searchParams }: { searchParams: Sear
     meta: [{ label: 'Type', value: notice.type?.name ?? '—' }],
     file: notice.file,
     url: notice.url,
+    readHref: `/students/notices/${notice.slug}`,
   });
 
   const buildTabHref = (typeSlug?: string) => {
@@ -116,6 +117,7 @@ export default async function NoticesPage({ searchParams }: { searchParams: Sear
         items={data.items.map(toItem)}
         metaColumns={['Type']}
         caption={caption}
+        actionHeading="Read"
         emptyTitle={emptyTitle}
         emptyDescription={emptyDescription}
       />

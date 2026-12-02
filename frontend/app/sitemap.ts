@@ -7,7 +7,7 @@ import { getPaths } from '@/lib/wp/api';
 const codeRoutes = ['/', '/academics/programmes', '/academics/faculty', '/campus-life/gallery', '/news', '/contact'];
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const { pages, programmes, news, gallery } = await getPaths();
+  const { pages, programmes, news, notices, gallery } = await getPaths();
 
   const paths = new Set<string>([
     ...codeRoutes,
@@ -20,6 +20,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...pages.map((path) => `/${path}`),
     ...programmes.map((slug) => `/academics/programmes/${slug}`),
     ...news.map((slug) => `/news/${slug}`),
+    ...(notices ?? []).map((slug) => `/students/notices/${slug}`),
     ...gallery.map((slug) => `/campus-life/gallery/${slug}`),
   ]);
 

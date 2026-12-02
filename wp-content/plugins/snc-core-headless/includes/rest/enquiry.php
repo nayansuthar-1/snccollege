@@ -45,6 +45,7 @@ function snc_rest_enquiry(WP_REST_Request $req) {
     $phone     = strlen($phone_raw) === 12 && str_starts_with($phone_raw, '91') ? substr($phone_raw, 2) : $phone_raw;
     $email     = sanitize_email($params['email'] ?? '');
     $programme = sanitize_text_field($params['programme'] ?? '');
+    $percentage = sanitize_text_field($params['percentage'] ?? '');
     $message   = sanitize_textarea_field($params['message'] ?? '');
 
     $errors = [];
@@ -59,6 +60,9 @@ function snc_rest_enquiry(WP_REST_Request $req) {
     }
     if (mb_strlen($programme) > 60) {
         $errors['programme'] = 'Please choose a programme.';
+    }
+    if (mb_strlen($percentage) > 60) {
+        $errors['percentage'] = 'Please keep the percentage / marks under 60 characters.';
     }
     if (mb_strlen($message) > 1000) {
         $errors['message'] = 'Please keep the message under 1000 characters.';
@@ -80,11 +84,12 @@ function snc_rest_enquiry(WP_REST_Request $req) {
         'post_status' => 'private',
         'post_title'  => sprintf('%s — %s', $name, $phone),
         'meta_input'  => [
-            'snc_phone'     => $phone,
-            'snc_email'     => $email,
-            'snc_programme' => $programme,
-            'snc_message'   => $message,
-            'snc_ip_hash'   => $ip_hash,
+            'snc_phone'      => $phone,
+            'snc_email'      => $email,
+            'snc_programme'  => $programme,
+            'snc_percentage' => $percentage,
+            'snc_message'    => $message,
+            'snc_ip_hash'    => $ip_hash,
         ],
     ], true);
 
@@ -94,7 +99,7 @@ function snc_rest_enquiry(WP_REST_Request $req) {
 
     $to = snc_get_settings()['email'] ?: get_option('admin_email');
     if ($to) {
-        $body = "New admission enquiry from the website\n\nName: $name\nMobile: $phone\nEmail: $email\nProgramme: $programme\n\nMessage:\n$message\n\nView: " . admin_url("post.php?post=$post_id&action=edit");
+        $body = "New admission enquiry from the website\n\nName: $name\nMobile: $phone\nEmail: $email\nProgramme: $programme\nPrevious %/marks: $percentage\n\nMessage:\n$message\n\nView: " . admin_url("post.php?post=$post_id&action=edit");
         wp_mail($to, 'Website enquiry: ' . $name, $body, $email ? ['Reply-To: ' . $email] : []);
     }
 

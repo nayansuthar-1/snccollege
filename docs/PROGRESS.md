@@ -1097,3 +1097,253 @@ production, because every other phase is blocked. No production step was attempt
 **Deviations from plan:** none.
 **Open questions:** unchanged (Google reviews and physical device testing remaining).
 
+
+---
+
+## Header restructure + admission inquiry form (owner-requested, 2026-11-13)
+
+**What changed:** the header was restructured from one row into three, to a layout the owner
+supplied as a reference screenshot (structure only — colours stay on our own tokens):
+
+1. `NoticeTicker` — scrolling notice bar, titles live from WordPress (`/notices`).
+2. `SiteHeader` — brand row: emblem · Hindi name · English name · "Affiliated to …" line,
+   with an affiliation badge (acronym parsed from `settings.affiliation`) and an
+   "Apply Online {session_label}" button.
+3. `MainNavBar` — the main nav moved out of the brand row into its own full-width band.
+
+Sticky behaviour: from `xl` up the brand row scrolls away and the nav band stays pinned; below
+`xl` the nav band is hidden, so the brand row sticks instead and carries the menu button. The
+header's height never changes on scroll.
+
+Also added `/admissions/apply` (the route the menu and Apply buttons already pointed at) with
+`AdmissionForm`, and a new **Previous Percentage / Qualifying Marks** field wired end to end:
+form → server action → `snc/v1/enquiry` → `snc_percentage` post meta → admin column, enquiry
+details box, notification email and the CSV export.
+
+**Deviations from the design system (owner-approved, deliberate — do not "fix"):**
+
+1. **Notice ticker.** §5.4 says the utility bar carries "no ticker, no badges", and §9 bans
+   marquees outright (it is also listed as an old-site defect in §1). The owner asked for it
+   explicitly after being shown those rules. Accessibility is preserved: the animation pauses on
+   hover and focus, stops completely under `prefers-reduced-motion`, the duplicated track is
+   `aria-hidden` and untabbable, and each notice is a real link. With no notices the row renders
+   nothing. **It replaces the old `TopBar` utility row** (IQAC/NAAC links, phone, email, socials);
+   `TopBar.tsx` is retained, unused, so it can be restored.
+2. **Nav in its own band.** §5.5 places the nav inline with the brand inside one `<Container>`
+   row. It now sits in a separate full-width `bg-primary-950` band below, with light-on-dark
+   items (`text-white/85`, hover/active `text-gold-400`).
+3. **Admission form styling.** `AdmissionForm` restyles §5.20 (eyebrow, large heading,
+   full-width submit). The §5.20 form on `/contact` is unchanged, and both post to the same
+   endpoint, so the server keeps `programme` optional — the admission form only requires it in
+   the browser.
+
+**Banned-pattern check output:**
+- Checks 1–4, 6, 7: completely clean (zero output).
+- Check 5: `app/globals.css:493: @keyframes snc-ticker-scroll` (deviation 1 above), plus the
+  pre-existing permitted `motion-safe:animate-spin` spinners in `EnquiryForm`/`AdmissionForm`.
+
+**Verified:** `npx tsc --noEmit` clean · `eslint` clean on all changed files · header renders at
+`/` with real WordPress data · enquiry POST returns 201 and stores `snc_percentage`.
+
+**Not done:** production `npm run build` (dev server was kept running), and the §A3 visual
+verification pass at 360/768/1280/1440 px for the new header.
+
+### Navigation rebuilt to a 10-item bar (owner-requested, 2026-11-13)
+
+`mainNav` was replaced to match a reference menu the owner supplied: **Home · About Us ·
+Academics · Admissions · IQAC · NAAC Portal · Faculty & Staff · Student Corner ·
+Compliance & NOC · Contact Us**, with plain single-column dropdowns (`MegaMenu` restyled from
+the §5.6 wide panel + photograph; the open/close and `aria-current` contract is unchanged).
+
+Every one of the 47 links was tested and resolves (0 × 404).
+
+**⚠ NAAC Portal — owner override of a confirmed fact.**
+The college stated on **2026-10-13** that it is **NOT NAAC accredited** (`BLOCKERS.md:45`,
+"College explicitly answered 'No'"). The owner was shown this and still asked for the full
+NAAC Portal, so it was built. Scope of what was and was not done:
+
+- Added: a `NAAC Portal` menu → `/iqac/naac` plus 8 new **empty** WordPress pages
+  (`iqac/naac/ssr`, `iqac/naac/criterion-1…7`), created with titles only.
+- **Not** added, and must never be added without the college confirming accreditation: a grade,
+  a CGPA, a year of accreditation, a peer-team date, or any text calling the college accredited.
+  Each page renders its normal empty state until the office uploads real documents.
+- If the college is still not accredited when this goes live, this menu will read to applicants
+  as an accreditation claim. Flagged to the owner; the decision is recorded here deliberately.
+
+**Items from the reference menu deliberately NOT copied** (each would have asserted something
+untrue about SNC or linked to a 404):
+- "Apply Online & Pay Fees" / "Track Application Status" — admissions are **offline**
+  (`BLOCKERS.md:27`). Replaced with "Admission Inquiry 2026-27" → `/admissions/apply`.
+- "Fee Structure & Refund Rules" — `/admissions/fee-structure` is in `config/documents.ts` but
+  has **no WordPress page** (404), and fees were never confirmed public.
+- "Eligibility & Seat Matrix", "Secretary's Desk", "RTI Cell", "Raj. Govt. Permanent NOC",
+  "Minutes of Meetings (ATR)", "Student & Stakeholder Feedback", "Institutional Best Practices"
+  — no such page or confirmed fact for SNC.
+- "GGTU NEP ERP Portal", "GGTU Official Syllabi Portal" — real external URLs not supplied.
+  `MegaMenu` now renders `external` links with an icon and new-tab handling, so these are one
+  config line each once the college gives the URLs.
+
+**Orphan check:** the new menu has no Gallery section, so `Video Gallery` and `Alumni` were
+added to `footerQuickLinks`; `Photo Gallery`, `Support & Guidance` and `Placement Cell` moved
+into Student Corner. Nothing that was reachable before is unreachable now.
+
+### Header sizing, centred nav and §A3 responsive pass (2026-11-13)
+
+- **Brand row shortened:** `lg:h-24` → `lg:h-20`; emblem `size-12 lg:size-16` → `size-10
+  sm:size-12 lg:size-14`; college name `sm:text-lg lg:text-xl` → `sm:text-base lg:text-lg`.
+  Measured header height at ≥lg: **97 px → 81 px**. Mobile stays 65 px (the name wraps to two
+  lines below `sm`, which the brand block has always allowed).
+- **Nav band centred:** `MainNavBar` container gained `justify-center`. Measured at 1280 px the
+  nav was `x=32` with 121 px of dead space on the right; it is now `x=93 / right=93`, and
+  `x=173 / right=173` at 1440 px. The nav row itself is 1095 px wide, which is why the band
+  stays `xl:block` — at 1024 px the container is only 960 px, so below `xl` the drawer is the
+  navigation (verified: all 10 items and their accordions work at 360 px).
+
+**Bug found and fixed by measuring** (it was invisible in the code): `/admissions/apply`
+rendered a **389 px** layout viewport at a 360 px window. `buttonClasses` sets
+`whitespace-nowrap`, so the full-width submit label "Submit Admission Inquiry 2026-27" set a
+~309 px min-content width that the grid column could not shrink below. The submit button now
+uses `h-auto min-h-12 whitespace-normal py-3`. `/contact` was never affected (its label is
+"Send enquiry"). A `min-w-0` was also added to the programme `<select>` and its grid cell as a
+guard against the same class of overflow.
+
+**§A3 verification** — 7 pages × 4 widths, `docW === winW === window` on every one, **0
+failures**: `/`, `/admissions/apply`, `/contact`, `/academics/programmes`, `/students/notices`,
+`/iqac/naac/criterion-1`, `/academics/faculty` at 360 / 768 / 1280 / 1440 px.
+Dropdowns checked at 1280 px: the long NAAC panel and the right-aligned Compliance & NOC panel
+both open inside the viewport.
+
+Screenshots: `docs/screenshots/header-restructure/` (home at 360/768/1024/1280/1440, the NAAC
+dropdown, and the mobile drawer).
+
+**Checks:** `npx tsc --noEmit` clean · `npm run lint` 0 errors (1 pre-existing
+`postcss.config.mjs` warning) · banned-pattern checks clean on all changed files.
+
+### NAAC seven-criteria content added (2026-11-13)
+
+The owner pointed at `https://gurukepeeth-clg.vercel.app/naac` ("Seven Assessment Criteria of
+Higher Education") and asked for that data on our site. The eight NAAC pages created earlier
+were empty; they now carry the criteria framework.
+
+**What was taken:** the seven criteria and their **Key Indicators** — the NAAC framework for
+affiliated colleges. This is a national standard, identical for every institution, and asserts
+nothing about this college. Each criterion page now has a short description of what the
+criterion assesses plus its Key Indicator list (1.1–1.4, 2.1–2.7, 3.1–3.5, 4.1–4.4, 5.1–5.4,
+6.1–6.5, 7.1–7.3). `/iqac/naac` carries an index of the seven, each linked.
+
+**What was deliberately NOT taken** — all of it specific to *that* college:
+`NAAC Track ID RJCOGN104231`, `AISHE C-48902`, **"Current Status: Accredited B+ (Cycle-1)"**,
+"SSR Active", their metric templates and SSR PDF links, their officers' names and phone
+numbers, and their seat counts. Verified absent: a sweep of all eight rendered pages for
+`RJCOGN`, `C-48902`, `Accredited`, `CGPA`, `SSR Active`, `Cycle-1`, `Gurukripa` returns **0**.
+
+Nothing on these pages states or implies that this college is accredited — it still is not
+(`BLOCKERS.md:45`). The pages describe the framework only. Content was set via
+`wp_update_post`, so the office can edit any of it in wp-admin.
+
+Note: that source page only ever renders Criterion 1 — its other six tabs do not switch and
+its NAAC dropdown links all point back to `/naac` — so criteria 2–7 were written from the
+NAAC framework itself rather than copied.
+
+**Verified:** 7/7 criterion pages render their description and Key Indicators after a
+`pages`/`paths` revalidation; `/iqac/naac` lists all seven and links to each; no horizontal
+overflow at 1280 px.
+
+### NAAC hub: duplicate link list removed, sidebar template (2026-11-13)
+
+The owner reported seeing the criteria as a bullet list of links on `/iqac/naac` (not wanted)
+and preferred the sticky section sidebar that the child pages show. Two changes:
+
+1. **The hub's bullet list is gone.** Its WordPress body is now the intro paragraph only. The
+   list was the third copy of the same navigation on one screen — nav dropdown, the list, and
+   the child-page card grid.
+2. **`app/[...path]/page.tsx`:** a section root that is *also* a document library now renders
+   with `SectionPageLayout` (hero + sticky `SectionNav` sidebar + content) instead of
+   `LandingPageLayout` (hero + child-page cards): `if (sectionRoot && !documents)`.
+   The hub now looks exactly like its criterion pages, with "NAAC Accreditation Hub" marked
+   current in the sidebar and the NAAC document list beside it.
+
+Affects exactly two pages — `/iqac/naac` and `/about/mandatory-disclosures`. Verified that the
+other section roots (`/about`, `/admissions`, `/iqac`, `/students`) still use the card landing.
+
+**Checks:** `tsc` clean · `eslint` clean · both pages HTTP 200, no horizontal overflow at
+1280 px · `a a` nested anchors 0 · exactly one `<h1>` · no console errors captured.
+
+---
+
+## Phase C follow-up — owner content intake — 2026-11-24
+
+**Status:** supplied content imported; further college documents remain outstanding.
+
+**Summary:** Imported the owner's 12 files into local WordPress: six scanned academic calendars (2021–22 through 2026–27), a signed 2023–24 Anti-Ragging Committee order, a 32-page 2026 notice-board compilation, three Class IV staff portraits, and a campus hero photograph. Created three non-teaching staff records from the supplied filenames; no qualifications or experience were inferred. The historical order has its eight named members and does **not** replace the current standing committee. The first homepage slide now uses the new photo at both breakpoints. The supplied Rajasthan SSO URL is in SNC Settings → Important links → Scholarship Portal URL and the Scholarships WordPress page; the footer shows “Scholarship Portal” and omits VMOU Kota and the former SJE portal entry.
+
+**Sample cleanup:** Backed up `snc_db` before deletion to `C:\Temp\snc-before-content-2026-11-24.sql`. Removed the two replaced sample calendars, then ran the sample purge after reviewing `--dry-run`: 123 `[SAMPLE]` posts and 129 sample attachments/files removed. A second dry run found zero sample records; the public `/home` API now has one real notice and zero reviews. Cleared the Next.js build cache after its first build still carried cached sample news paths; a clean build generates no sample news paths. The post-import database and uploads backups are `C:\Temp\snc-after-content-2026-11-24.sql` and `C:\Temp\snc-uploads-after-content-2026-11-24.zip`. These local CMS files must accompany any future deployment; Git does not contain uploads or the database.
+
+**Files changed:** `frontend/components/layout/SiteFooter.tsx`, `frontend/config/navigation.ts`, `frontend/lib/wp/types.ts`, `wp-content/plugins/snc-core-headless/includes/settings.php`, `includes/rest/serializers.php`, `seed/content.php`, `BLOCKERS.md`, `docs/03-CONTENT-REQUIREMENTS.md`, and this log. WordPress database and media uploads also changed.
+
+**Acceptance checklist:**
+- [x] All supplied files represented in WordPress with the correct content type and session; file sizes resolve from real attachments.
+- [x] Scholarship Portal is editable in wp-admin and renders in the footer from the settings API; VMOU Kota absent from Important Links.
+- [x] No `[SAMPLE]` records remain; missing content renders empty states or omitted homepage sections.
+- [x] Seven affected routes return HTTP 200; homepage HTML contains the SSO link and no `[SAMPLE]` or “VMOU, Kota”.
+- [x] `php -l` for all three edited plugin PHP files; `npm run lint` (0 errors, one pre-existing PostCSS warning), `npx tsc --noEmit` (0 errors), clean `npm run build` (62/62 static pages). Next.js 16.4.0 reported a known security vulnerability and recommends an upgrade; no dependency change was made during this content intake.
+- [x] Part C checks: palette 0, hex 0, inline style 0, radii/shadows 0, stock 0, raw img 0, unlayered CSS 0. Existing exceptions: ticker keyframe and two form loading spinners; one factual “NOT NAAC accredited” source-code comment matched the fake-data grep.
+- [x] Design review and browser check: all six affected pages at 360/768/1280/1440 px had `docW === winW`, and the footer’s new link was inspected at 360 and 1280 px. No new spacing, colour, type or container rules were introduced.
+
+**Screenshots:** `docs/screenshots/phase-C/{home,calendar,anti-ragging,faculty,notices,scholarships}-{360,768,1280,1440}.png` and `footer-verified-{360,1280}.png`.
+
+**Deviations from plan:** The notice PDF is a mixed, scanned compilation, so it is published as one clearly labelled archive record. Exact dates and subjects for each notice need separate files or a verified index. The anti-ragging order is explicitly tagged 2023–24 because its signed date is 28 July 2023. No present-day committee membership is inferred from it.
+
+**Open questions / remaining college inputs:** Current-session Anti-Ragging Committee and Squad order, Student Grievance and ICC orders, individual dated notices, and other items still unticked in `BLOCKERS.md`. Production hosting/DNS is still undecided; this update is in the local CMS and preview only.
+
+---
+
+## Phase C correction — scanned content implemented as site text — 2026-11-24
+
+**Status:** content intake advanced; remaining college inputs are tracked in `BLOCKERS.md`.
+
+**Summary:** The preceding Phase C entry misread the owner's intention: PDFs were attached as public records. This entry supersedes that presentation. The six supplied calendars are now editable WordPress pages with session-specific activity tables; the 2023–24 Anti-Ragging Committee order is readable on the anti-ragging page and in the committee record. The 32-page notice compilation is now 24 dated, typed, editable notices with individual web pages, plus one page for three items with no readable issue date. The scholarship transfer notice includes its 164 named students; both SJE objection lists include the named students and their classes. PDF-only document/notice records and the committee's order attachment were withdrawn from public lists; media attachments remain in the library for provenance. The scholarship portal and VMOU change from the previous entry remain in place.
+
+**Source handling:** The 2026–27 calendar's Major Dhyan Chand entry prints 2025, and its June observances print 2026 inside a 2027 section. Those disputed dates are omitted and explained on the calendar page. The October test timetables have a “DEC.2026” header but dated rows for 7–8 October; the page states the discrepancy. Undated Kho-Kho, B.Sc. rechecking and scholarship biometric items are on the undated archive page without invented publication dates. The 2023–24 anti-ragging order is labelled historical and does not claim current membership.
+
+**Files changed:** WordPress pages, circulars, committee and document records; `wp-content/plugins/snc-core-headless/includes/rest/routes.php`, `includes/revalidate.php`; `frontend/app/students/notices/[slug]/page.tsx`, `frontend/app/students/notices/page.tsx`, `frontend/app/sitemap.ts`, `frontend/components/documents/DocumentList.tsx`, `DocumentRow.tsx`, `frontend/components/layout/NoticeTicker.tsx`, `frontend/config/documents.ts`, `frontend/lib/wp/api.ts`, `types.ts`; `BLOCKERS.md`, `docs/03-CONTENT-REQUIREMENTS.md`, this log. Local database backup: `C:\Temp\snc-readable-content-2026-11-24.sql`; media backup remains `C:\Temp\snc-uploads-after-content-2026-11-24.zip`. These backups, together, are needed for deployment because Git does not hold CMS records or uploads.
+
+**Acceptance and checks:** 24 published notices, 0 notice file links, 0 published document records, 0 sample records. The calendar index, 2021–22 and 2026–27 sessions, long scholarship list, undated archive, anti-ragging page, and committees route return 200. Homepage HTML has the SSO scholarship link and no VMOU Kota. PHP lint passed for routes and revalidation; TypeScript passed; ESLint reported 0 errors and the existing PostCSS warning; production build passed. Part C checks on changed code introduce no banned patterns; existing matches are the two form loading spinners, raw-image fallback in `lib/wp/html.tsx`, and the comment stating the college is not NAAC accredited.
+
+**Design and browser review:** Reused `SectionPageLayout`, `Prose` and the existing document table. Screenshots at 360/768/1280/1440 px for the calendar index, 2026–27 calendar, notices, a timetable detail, anti-ragging page and undated archive; `docW ≤ winW` throughout. The 164-name scholarship table was also scrolled and checked at 360 px. Screenshots: `docs/screenshots/phase-C/{calendar-index,calendar-2026,notices-text,notice-detail,anti-ragging-text,notice-archive}-{360,768,1280,1440}.png`, plus final calendar/notices and scholarship-list views.
+
+**Open questions:** The college still needs to supply a current anti-ragging committee/squad order and other unfulfilled content in `BLOCKERS.md`. The source's conflicting dates need correction only if the college wants those omitted events shown with dates.
+
+---
+
+## Phase C follow-up — header college name colour — 2026-12-02
+
+**Summary:** Changed the English college name in the white header from `text-primary-950` to the site's primary navy `text-primary-800` (`#0F2D6B`), matching the Hindi name. The footer and hero names remain white because they sit on dark navy backgrounds.
+
+**Files changed:** `frontend/components/layout/BrandMark.tsx`; this progress entry.
+
+**Design-system deviation:** §5.5 specifies `primary-950` for the header name. The owner explicitly requested the website's navy blue; `primary-800` is the primary brand colour in §3.1 and retains contrast on the white header.
+
+**Checks:** `npm run lint` and `npx tsc --noEmit` passed. Part C checks found no new violations; existing matches are the ticker keyframe, two form loading spinners, and a factual NAAC comment. `npm run build` could not fetch Merriweather and Plus Jakarta Sans from Google Fonts in this network-restricted environment, so production build verification remains pending. The local WordPress settings endpoint returned 500 during visual verification; the homepage rendered its existing empty-data fallback.
+
+**Visual verification:** Header inspected at 360, 768, 1280 and 1440 px with `docW === winW` at each width. Computed header name colour was `rgb(15, 45, 107)`. Screenshots: `docs/screenshots/phase-C/brand-{360,768,1280,1440}.png`.
+
+**Open questions:** None for this colour change.
+
+---
+
+## Phase C follow-up — Gurukepeeth frontend structure — 2026-12-02
+
+**Status:** homepage structure implemented and verified.
+
+**Summary:** Inspected the owner-supplied Gurukepeeth repository at commit `b3424e3` and rebuilt the SNC homepage in its rendered order: split welcome and notice hero, admissions band, six service cards, institutional facts, programmes, leadership and quality documents. The existing SNC navigation, four-column footer and inner-page templates already use the reference's multi-row header, page hero, card grids and document/sidebar patterns; those routes and the college's own menu remain in place. The reference's invented statistics, online payment flow and NAAC accreditation claims were not transferred. All factual text, photographs, programmes, notices, leaders and fact values still come from SNC WordPress.
+
+**Files changed:** `frontend/app/page.tsx`; new `components/home/{HomeGatewayHero,AdmissionsPromo,ServiceGateway,FactStrip,QualityHub}.tsx`; `components/home/{NoticeBoard,ProgrammesSection}.tsx`; `components/layout/SiteHeader.tsx`; this progress entry.
+
+**Design-system deviation:** The owner explicitly requested the Gurukepeeth homepage structure, so this replaces the order in design system §6.1. SNC's navy/gold tokens, section container discipline, responsive behaviour and truthfulness rules remain binding. `Apply Online` in the header was corrected to `Apply Now` because SNC admissions are offline.
+
+**Checks:** `npm run lint` passed with 0 errors and the pre-existing `postcss.config.mjs` warning; `npx tsc --noEmit` passed. `npm run build -- --webpack` passed with the documented empty-CMS environment (`WORDPRESS_URL=http://127.0.0.1:9`); a build against the local single-threaded WordPress server stalled during parallel prerendering. The regular Turbopack build hit an existing `next/font/google` resolution failure. Part C checks 1–8 on all changed frontend files returned zero matches; existing repository exceptions remain the owner-approved notice ticker, form spinners, WordPress prose image fallback and a factual NAAC comment. Next.js CLI reported a security upgrade recommendation for the installed version.
+
+**Visual verification:** With live SNC WordPress data, screenshots at 360, 768, 1280 and 1440 px all had `docW === winW`; the homepage had one H1 and zero images missing `alt`. The split hero, six-card grid, facts strip and programme cards were visually inspected. Screenshots: `docs/screenshots/phase-C/reference-final-{360,768,1280,1440}.png`, `reference-programmes-{360,768,1280,1440}.png`, and full page views `reference-home-full-{360,1280}.png`.
+
+**Open questions:** None for the homepage restructure. Reference-only claims and workflows require college-verified data or a separate owner decision before they could appear on SNC.
