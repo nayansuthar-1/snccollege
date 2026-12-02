@@ -38,6 +38,7 @@ export type Settings = {
   facebook: string;
   instagram: string;
   youtube: string;
+  scholarship_portal_url: string;
   session_label: string;
   admission_open: boolean;
   apply_url: string;
@@ -77,6 +78,7 @@ export const emptySettings: Settings = {
   facebook: '',
   instagram: '',
   youtube: '',
+  scholarship_portal_url: '',
   session_label: '',
   admission_open: false,
   apply_url: '',
@@ -117,6 +119,8 @@ export type Notice = {
   file: WpFile | null;
   url: string;
 };
+
+export type NoticeDetail = Notice & { content_html: string };
 
 export type MeritList = {
   id: number;
@@ -258,7 +262,7 @@ export type DocumentsResponse = { items: Doc[]; years: Term[] };
 
 export type CommitteesResponse = { items: Committee[]; selected_year: string; years: Term[] };
 
-export type PathsResponse = { pages: string[]; programmes: string[]; news: string[]; gallery: string[] };
+export type PathsResponse = { pages: string[]; programmes: string[]; news: string[]; notices: string[]; gallery: string[] };
 
 export type HomeData = {
   slides: Slide[];

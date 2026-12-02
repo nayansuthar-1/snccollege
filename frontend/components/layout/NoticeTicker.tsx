@@ -22,7 +22,7 @@ export default function NoticeTicker({ notices }: { notices: Notice[] }) {
         <li key={`${duplicate ? 'dup-' : ''}${notice.id}`} className="flex items-center gap-x-10">
           <span aria-hidden="true" className="size-1.5 shrink-0 rotate-45 bg-gold-400" />
           <Link
-            href={notice.url || `/students/notices#notice-${notice.id}`}
+            href={`/students/notices/${notice.slug}`}
             tabIndex={duplicate ? -1 : undefined}
             className="text-xs font-medium text-white/90 transition-colors duration-200 hover:text-gold-400 focus-visible:text-gold-400"
           >

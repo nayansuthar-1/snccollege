@@ -176,8 +176,6 @@ export const footerQuickLinks: NavLink[] = [
 
 export const footerImportantLinks: NavLink[] = [
   { label: 'GGTU, Banswara', href: 'https://ggtu.ac.in', external: true },
-  { label: 'VMOU, Kota', href: 'https://vmou.ac.in', external: true },
-  { label: 'Rajasthan Scholarship Portal', href: 'https://sje.rajasthan.gov.in', external: true },
   { label: 'UGC', href: 'https://www.ugc.gov.in', external: true },
   { label: 'AISHE', href: 'https://aishe.gov.in', external: true },
   { label: 'Academic Bank of Credits', href: 'https://www.abc.gov.in', external: true },

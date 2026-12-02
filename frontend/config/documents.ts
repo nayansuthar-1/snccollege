@@ -49,13 +49,6 @@ export const documentSections: Record<string, DocumentSection> = {
     emptyTitle: 'No reports published yet',
     emptyDescription: 'AQAR, AISHE and annual reports appear here once they are submitted and published.',
   },
-  '/academics/academic-calendar': {
-    types: 'calendar',
-    heading: 'Academic calendar',
-    groupByYear: true,
-    emptyTitle: 'No academic calendar published yet',
-    emptyDescription: 'The calendar for the current session appears here once it is released.',
-  },
   '/about/mandatory-disclosures': {
     types: 'disclosure',
     heading: 'Disclosure documents',
@@ -73,12 +66,6 @@ export const documentSections: Record<string, DocumentSection> = {
     heading: 'Compliance documents',
     emptyTitle: 'No compliance documents published yet',
     emptyDescription: PUBLISHED_WHEN_RELEASED,
-  },
-  '/students/anti-ragging': {
-    types: 'anti-ragging',
-    heading: 'Anti-ragging documents',
-    emptyTitle: 'No anti-ragging documents published yet',
-    emptyDescription: 'The undertaking format and committee order appear here once they are published.',
   },
   '/admissions/fee-structure': {
     types: 'fee',

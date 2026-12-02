@@ -63,6 +63,7 @@ function snc_seed_settings(): array {
         'facebook'        => 'https://www.facebook.com/SNCsimalwara',
         'instagram'       => 'https://www.instagram.com/snc_college_dpr/',
         'youtube'         => 'https://www.youtube.com/@pragatiandsnccollege',
+        'scholarship_portal_url' => 'https://sso.rajasthan.gov.in/signin',
         'session_label'   => '2026-27',
         'admission_open'  => true,
         'apply_url'       => '',
@@ -318,7 +319,7 @@ function snc_seed_pages(): array {
             . snc_b_h('Frequently asked questions')
             . snc_b_p('<strong>Can I apply for more than one scholarship?</strong><br>No. A student can receive only one government-funded scholarship at a time.')
             . snc_b_p('<strong>What if I miss the deadline?</strong><br>Late applications are usually not accepted. Please follow the <a href="/students/notices?type=scholarship">scholarship news updates</a>.')
-            . snc_b_p('Official portal: <a href="https://sje.rajasthan.gov.in">sje.rajasthan.gov.in</a>')],
+            . snc_b_p('Scholarship portal: <a href="https://sso.rajasthan.gov.in/signin">sso.rajasthan.gov.in/signin</a>')],
 
         'admissions/admission-kit' => ['Admission Kit & Dress Code', 'College uniform and items required after admission.',
             snc_b_h('Kit provided by the college')

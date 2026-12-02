@@ -7,7 +7,7 @@ import type { Notice } from '@/lib/wp/types';
 function noticeHref(n: Notice): { href: string; external: boolean } {
   if (n.file) return { href: n.file.url, external: true };
   if (n.url) return { href: n.url, external: /^https?:\/\//.test(n.url) };
-  return { href: '/students/notices', external: false };
+  return { href: `/students/notices/${n.slug}`, external: false };
 }
 
 /** Latest notices, static list (design system §5.15). */

@@ -12,7 +12,7 @@ if (!defined('ABSPATH')) {
 function snc_tags_for_post_type(string $post_type): array {
     return match ($post_type) {
         'hero_slide'    => ['slides', 'home'],
-        'circulars'     => ['notices', 'home'],
+        'circulars'     => ['notices', 'home', 'paths'],
         'merit_lists'   => ['merit-lists'],
         'documents'     => ['documents'],
         'programs'      => ['programmes', 'home', 'paths'],
@@ -52,7 +52,7 @@ add_action('trashed_post', 'snc_queue_post_revalidate');
 add_action('untrashed_post', 'snc_queue_post_revalidate');
 add_action('edited_term', function ($term_id, $tt_id, $taxonomy) {
     $map = [
-        'circular_type' => ['notices', 'home'], 'academic_year' => ['merit-lists', 'documents', 'committees'],
+        'circular_type' => ['notices', 'home', 'paths'], 'academic_year' => ['merit-lists', 'documents', 'committees'],
         'programme' => ['merit-lists', 'documents', 'programmes'], 'list_type' => ['merit-lists'],
         'merit_category' => ['merit-lists'], 'document_type' => ['documents'], 'program_level' => ['programmes', 'home'],
         'program_department' => ['faculty'], 'staff_type' => ['faculty'], 'category' => ['news', 'home'],

@@ -130,6 +130,7 @@ function snc_serialize_settings(): array {
         'facebook'         => $s['facebook'],
         'instagram'        => $s['instagram'],
         'youtube'          => $s['youtube'],
+        'scholarship_portal_url' => $s['scholarship_portal_url'],
         'session_label'    => $s['session_label'],
         'admission_open'   => (bool) $s['admission_open'],
         'apply_url'        => $s['apply_url'],

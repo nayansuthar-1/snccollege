@@ -11,6 +11,7 @@ type DocumentListProps = {
   caption: string;
   emptyTitle?: string;
   emptyDescription?: string;
+  actionHeading?: string;
 };
 
 /** Core document component (design system §5.14): table on md+, stacked rows on mobile. */
@@ -21,6 +22,7 @@ export default function DocumentList({
   caption,
   emptyTitle = 'Nothing published yet',
   emptyDescription = 'Documents are published here as soon as the college releases them.',
+  actionHeading = 'File',
 }: DocumentListProps) {
   if (items.length === 0) {
     return <EmptyState icon={FileX} title={emptyTitle} description={emptyDescription} />;
@@ -47,7 +49,7 @@ export default function DocumentList({
                 </th>
               )}
               <th scope="col" className="px-5 py-3 text-right">
-                File
+                {actionHeading}
               </th>
             </tr>
           </thead>

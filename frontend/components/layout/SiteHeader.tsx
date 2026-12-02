@@ -15,7 +15,7 @@ import MobileNav from './MobileNav';
  */
 export default function SiteHeader({ settings }: { settings: Settings }) {
   const applyHref = settings.apply_url || '/admissions/apply';
-  const applyLabel = settings.session_label ? `Apply Online ${settings.session_label}` : 'Apply Now';
+  const applyLabel = 'Apply Now';
   // "Govind Guru Tribal University (GGTU), Banswara" → "GGTU". No parenthetical, no badge.
   const acronym = settings.affiliation.match(/\(([A-Za-z.&]{2,12})\)/)?.[1];
 

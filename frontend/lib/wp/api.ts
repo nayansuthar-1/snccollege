@@ -14,6 +14,7 @@ import {
   type NewsResponse,
   type NewsSummary,
   type Notice,
+  type NoticeDetail,
   type NoticesResponse,
   type Paged,
   type PathsResponse,
@@ -82,6 +83,11 @@ export function getNotices(params: { type?: string; page?: number; perPage?: num
   );
 }
 
+export const getNotice = cache(
+  (slug: string): Promise<NoticeDetail | null> =>
+    safeItem(`notice ${slug}`, () => wpFetch<NoticeDetail>(`/notices/${encodeURIComponent(slug)}`, { tags: ['notices'] })),
+);
+
 export function getMeritLists(params: { year?: string; programme?: string; listType?: string; category?: string } = {}): Promise<MeritListsResponse> {
   return safe(
     'merit-lists',
@@ -138,7 +144,7 @@ export const getNewsItem = cache(
 );
 
 export function getPaths(): Promise<PathsResponse> {
-  return safe('paths', () => wpFetch<PathsResponse>('/paths', { tags: ['paths', 'pages'] }), { pages: [], programmes: [], news: [], gallery: [] });
+  return safe('paths', () => wpFetch<PathsResponse>('/paths', { tags: ['paths', 'pages'] }), { pages: [], programmes: [], news: [], notices: [], gallery: [] });
 }
 
 export type EnquiryInput = { name: string; phone: string; email?: string; programme?: string; percentage?: string; message?: string; website?: string };

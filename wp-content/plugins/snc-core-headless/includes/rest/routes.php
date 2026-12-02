@@ -19,6 +19,7 @@ add_action('rest_api_init', function () {
         '/home'                       => 'snc_rest_home',
         '/page'                       => 'snc_rest_page',
         '/notices'                    => 'snc_rest_notices',
+        '/notices/(?P<slug>[a-z0-9-]+)' => 'snc_rest_notice',
         '/merit-lists'                => 'snc_rest_merit_lists',
         '/documents'                  => 'snc_rest_documents',
         '/programmes'                 => 'snc_rest_programmes',
@@ -174,6 +175,13 @@ function snc_rest_notices(WP_REST_Request $req) {
     return snc_paged($args, 'snc_serialize_notice', $req) + ['types' => snc_terms_in_use('circular_type')];
 }
 
+function snc_rest_notice(WP_REST_Request $req) {
+    $post = get_page_by_path((string) $req['slug'], OBJECT, 'circulars');
+    return ($post && $post->post_status === 'publish')
+        ? snc_serialize_notice($post) + ['content_html' => snc_content_html($post)]
+        : snc_not_found('Notice');
+}
+
 function snc_rest_merit_lists(WP_REST_Request $req) {
     $year = snc_resolve_year($req, 'merit_lists');
     $args = [
@@ -300,6 +308,7 @@ function snc_rest_paths() {
         'pages'      => array_values(array_filter($pages)),
         'programmes' => $slugs('programs'),
         'news'       => $slugs('post'),
+        'notices'    => $slugs('circulars'),
         'gallery'    => $slugs('gallery'),
     ];
 }

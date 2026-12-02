@@ -79,7 +79,7 @@ Folder: `04-governance/`
 | # | Item | Details | Priority | Status |
 |---|------|---------|----------|--------|
 | 5.1 | **College committees for 2025-26 and 2026-27** (Excel or PDF) | For each committee: name, purpose (1 line), convener, members (name, designation, role), and the office order PDF if one exists | P2 | ☐ |
-| 5.2 | Anti-Ragging committee, squad and undertaking format | Members, helpline numbers, undertaking PDF | P1 (mandatory) | ☐ |
+| 5.2 | Anti-Ragging committee, squad and undertaking format | Members, helpline numbers, undertaking PDF | P1 (mandatory) | ◐ 2023–24 committee order received; current order, squad and undertaking still needed |
 | 5.3 | Student Grievance Redressal Cell | Members, process, contact | P1 (mandatory) | ☐ |
 | 5.4 | Internal Complaints Committee (ICC) | Members, contact | P1 (mandatory) | ☐ |
 | 5.5 | SC/ST Cell, Ombudsperson (if applicable) | Members, contact | P2 | ☐ |
@@ -102,10 +102,10 @@ Folder: `05-admissions/` and `06-students/`
 | 6.3 | **Merit / waiting / admitted lists** (current and past sessions) | PDFs. Name each file: `Session_Programme_ListType_Category.pdf`, e.g. `2026-27_BA_Merit-1_General.pdf` | P1 when published | ☐ |
 | 6.4 | Admission kit & dress code details | Text + photo | P3 | ◐ (old site has a section) |
 | 6.5 | Scholarships | Schemes you actively support, contact person, portal links. The old site text is available; please confirm it is current | P2 | ◐ |
-| 6.6 | **Notices archive** | Last 12 months of notices as PDFs, each with date and type (Admission/Exam/Scholarship/Academic/Event/General) | P1 | ☐ |
+| 6.6 | **Notices archive** | Last 12 months of notices, with date and type (Admission/Exam/Scholarship/Academic/Event/General) | P1 | ☑ Supplied compilation transcribed to 24 dated WordPress notices and one page of undated archived items; new notices must be supplied as they are issued |
 | 6.7 | Syllabus (GGTU) per programme and session | PDFs or official GGTU links | P2 | ◐ (old site links one PDF) |
 | 6.8 | Previous year question papers | PDFs, year-wise | P2 | ◐ |
-| 6.9 | Academic calendar 2026-27 | PDF | P2 | ☐ |
+| 6.9 | Academic calendar 2026-27 | Published activity dates and session archive | P2 | ☑ Received with 2021–22 through 2025–26 archives; all six sessions entered as editable WordPress pages |
 | 6.10 | Examination section | Exam form schedule, GGTU result link, contact person | P2 | ☐ |
 | 6.11 | Downloadable forms (TC, character certificate, bonafide, etc.) | PDFs | P3 | ☐ |
 
