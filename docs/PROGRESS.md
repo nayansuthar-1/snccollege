@@ -1347,3 +1347,25 @@ other section roots (`/about`, `/admissions`, `/iqac`, `/students`) still use th
 **Visual verification:** With live SNC WordPress data, screenshots at 360, 768, 1280 and 1440 px all had `docW === winW`; the homepage had one H1 and zero images missing `alt`. The split hero, six-card grid, facts strip and programme cards were visually inspected. Screenshots: `docs/screenshots/phase-C/reference-final-{360,768,1280,1440}.png`, `reference-programmes-{360,768,1280,1440}.png`, and full page views `reference-home-full-{360,1280}.png`.
 
 **Open questions:** None for the homepage restructure. Reference-only claims and workflows require college-verified data or a separate owner decision before they could appear on SNC.
+
+---
+
+## Phase C follow-up — owner corrections, chairman photo and admission form — 2026-12-06
+
+**Status:** requested local changes complete; Phase C still has the unrelated college inputs listed in `BLOCKERS.md`.
+
+**Summary:** Increased the Hindi college name in the header from 11/12 px to 12/14 px at the breakpoints where it is shown. Non-teaching Class IV staff now follow the office staff, both in the WordPress order and in the faculty grouping component. Changed the six published “Lecturer” designations to “Assistant Professor” using the owner's wording. Removed VMOU from the About overview, Pragati Sansthan milestones and Affiliations page; changed the dress code exception to Thursday alone. Uploaded the owner-supplied chairman photograph to his leadership record and the supplied two-page admission-form PDF to WordPress; the How to Apply page links to it through the site's uploads redirect, and it also appears in Downloads. The PDF was treated as a supplied file, not as instructions for the site.
+
+**Files changed:** `frontend/components/layout/BrandMark.tsx`, `frontend/components/academics/FacultyGroups.tsx`, `wp-content/plugins/snc-core-headless/seed/content.php`, `seed/data/staff/staff_directory_template.csv`, `BLOCKERS.md`, `docs/03-CONTENT-REQUIREMENTS.md`, this log, and WordPress database/media. The content changes are made in WordPress, which remains the source of college facts. The seed text was updated to avoid reintroducing superseded copy on a future seed.
+
+**Acceptance and checks:** All nine affected routes returned HTTP 200. The faculty API lists office staff before the three Class IV members and has zero “Lecturer” designations; `/leaders` resolves the chairman's image with alt text; `/documents?type=form` resolves the real PDF with `size_bytes=7712635`; the PDF URL returned HTTP 200 from WordPress and the frontend uploads path returned the expected 308 redirect. About pages have no published VMOU/Vardhman text, and the admission-kit API says “except Thursday.” `php -l` passed for edited seed PHP. `npm run lint` passed with zero errors and the existing PostCSS warning; `npx tsc --noEmit` passed. The regular `npm run build` still fails when Turbopack cannot reach Google Fonts in this network-restricted environment; `npm run build -- --webpack` compiled and completed, with the known local WordPress server outage during parallel prerendering (empty CMS states, no code failure). A live development preview with WordPress data returned 200 for every affected route.
+
+**Banned-pattern check output:** Checks 1–4, 6–7 and 9 were empty. Existing check 5 matches remain the approved ticker keyframe and two form loading spinners; check 8 matches only the factual source comment saying the college is not NAAC accredited. No new banned patterns were introduced.
+
+**Design review and visual verification:** The existing header/container layout and tokens were retained. Home, Faculty, About, Pragati Sansthan, Affiliations, Admission Kit, How to Apply, Downloads and Leadership Messages were inspected at 360/768/1280/1440 px; all had `docW ≤ winW`. The Hindi name fits at 768/1280/1440 px, and the chairman's photo renders on mobile and desktop. The Hindi line remains hidden below 640 px as before, since the 64 px mobile header has a one-line brand block. Screenshots: `docs/screenshots/phase-C/owner-{home,faculty,about,pragati,affiliations,dress-code,apply,downloads,messages}-{360,768,1280,1440}.png`.
+
+**Backups:** Before editing: `C:\Temp\snc-before-owner-edits-2026-12-06.sql`. After editing: `C:\Temp\snc-after-owner-edits-2026-12-06.sql`, `C:\Temp\snc-chairman-2026-12-06.jpeg`, `C:\Temp\snc-admission-form-2026-12-06.pdf`. Git excludes WordPress uploads and the database; these files must accompany deployment.
+
+**Deviations from plan:** The owner explicitly supplied the new copy and image, superseding earlier content and design-system wording. The original admission form remains a PDF for download; no facts or fields were inferred from its pages.
+
+**Open questions:** None for these requested changes. Production hosting and the unrelated college inputs remain open in `BLOCKERS.md`.

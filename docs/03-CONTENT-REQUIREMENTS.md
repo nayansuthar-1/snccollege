@@ -57,7 +57,7 @@ Folder: `02-photos/` with subfolders as named. Photos must be **SNC's own**. Use
 | 3.3 | `labs/`: Chemistry, Botany, Zoology, Geography and Computer labs | 1–2 each | P1 | ☐ |
 | 3.4 | `library/` | 2–3 | P2 | ☐ |
 | 3.5 | `events/`: annual function, NSS camps, sports, cultural programmes, guest lectures. One folder per event, with event name and date | 5+ events | P2 | ☐ |
-| 3.6 | `people/chairman/`: portrait, chest-up, plain background, portrait orientation | 1 | P1 | ☐ |
+| 3.6 | `people/chairman/`: portrait, chest-up, plain background, portrait orientation | 1 | P1 | ☑ Supplied 2026-12-06 and published in WordPress |
 | 3.7 | `people/principal/`: same style as above | 1 | P1 | ☐ |
 | 3.8 | `people/faculty/`: one portrait per faculty member, same style, file named after the person | all | P2 | ☐ |
 
@@ -108,6 +108,7 @@ Folder: `05-admissions/` and `06-students/`
 | 6.9 | Academic calendar 2026-27 | Published activity dates and session archive | P2 | ☑ Received with 2021–22 through 2025–26 archives; all six sessions entered as editable WordPress pages |
 | 6.10 | Examination section | Exam form schedule, GGTU result link, contact person | P2 | ☐ |
 | 6.11 | Downloadable forms (TC, character certificate, bonafide, etc.) | PDFs | P3 | ☐ |
+| 6.12 | Admission form | Official PDF for students to print and submit at the college office | P1 | ☑ Supplied 2026-12-06 and linked on How to Apply |
 
 ## 7. Campus life, news & alumni
 

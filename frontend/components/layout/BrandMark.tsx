@@ -32,7 +32,7 @@ export default function BrandMark({ logo, hindiName, affiliation }: BrandMarkPro
       />
       <span className="min-w-0">
         {hindiName && (
-          <span className="hidden text-[11px] font-semibold leading-tight text-primary-800 sm:block lg:text-xs">
+          <span className="hidden text-xs font-semibold leading-tight text-primary-800 sm:block lg:text-sm">
             {hindiName}
           </span>
         )}
