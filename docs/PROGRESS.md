@@ -1369,3 +1369,25 @@ other section roots (`/about`, `/admissions`, `/iqac`, `/students`) still use th
 **Deviations from plan:** The owner explicitly supplied the new copy and image, superseding earlier content and design-system wording. The original admission form remains a PDF for download; no facts or fields were inferred from its pages.
 
 **Open questions:** None for these requested changes. Production hosting and the unrelated college inputs remain open in `BLOCKERS.md`.
+
+---
+
+## Phase H follow-up — production readiness audit — 2026-12-06
+
+**Status:** blocked on hosting and DNS access; no public deployment or DNS change made.
+
+**Summary:** The owner requested that the current changes go live. The public `snccollegedpr.in` still serves the old WordPress site; its `snc/v1/settings` endpoint returns 404. The repository has a linked Vercel project (`atulrajpurohit25-2344s-projects/frontend`) with production environment variables, but no college domain. Its `WORDPRESS_URL` points to `dev-snc-dpr.pantheonsite.io`, which returned 403 and 504 during this audit. The last Vercel production deployment failed during a Turbopack/`next/font` build. The Vercel account is authenticated locally, but ownership and intended hosting have not been confirmed.
+
+**Files changed:** `frontend/package.json` (production build now uses the documented `next build --webpack` option, which passed locally); `BLOCKERS.md` (current hosting evidence); this entry. No content, navigation or design changes.
+
+**Checks:** `npm run lint` passed with zero errors and the existing PostCSS warning; `npx tsc --noEmit` passed; `npm run build` now completes with the WordPress failure fallback when `WORDPRESS_URL` is deliberately set to an unreachable local port. The local CMS contains zero `[SAMPLE]` posts. `git diff --check` is clean. Fresh paired backups were created and checked: `C:\Temp\snc-predeploy-2026-12-06.sql` and `C:\Temp\snc-uploads-predeploy-2026-12-06.tar.gz` (342 archive entries). The public old site was observed directly with HTTP 200, while the new API route there returned 404.
+
+**Acceptance checklist:** Production environment, CMS migration, domain routing, production redirects, revalidation, backups/restore, Lighthouse and Search Console remain unticked. Deployment cannot be verified until the intended CMS host is reachable and control of the college domain is available. The current old site must not be replaced with an empty CMS fallback.
+
+**Banned-pattern check output:** No frontend component or stylesheet changed; Part C checks are unchanged from the Phase C entry above.
+
+**Screenshots:** none; this phase changed only the build script and hosting documentation.
+
+**Deviations from plan:** none. Webpack is an installed Next.js 16 build option and avoids the observed Turbopack font failure.
+
+**Open questions:** Confirm the intended Vercel project and WordPress host; provide access to the CMS hosting and the domain's DNS account. The CMS must receive the local database and uploads before the domain is switched.

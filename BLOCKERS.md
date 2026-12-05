@@ -1,6 +1,6 @@
 # BLOCKERS — what the website is waiting for
 
-**Last checked:** 12 October 2026
+**Last checked:** 6 December 2026
 
 Everything below is work that **cannot be done by the development team**. It needs a fact, a
 file, a photograph or a decision from someone else. The engineering is finished and verified;
@@ -114,10 +114,15 @@ settings as a placeholder.**
       2026-10-12** — pushed to `https://github.com/nayansuthar-1/snccollege.git`. Note that the
       repository is **not a backup**: it excludes WordPress core, `wp-config.php` and
       `wp-content/uploads/`, so a restore also needs a database dump and the uploads folder.
-- [ ] **Hosting for the website** (Next.js) — provider and account.
+- [ ] **Hosting for the website** (Next.js) — confirm that the linked Vercel project
+      `atulrajpurohit25-2344s-projects/frontend` is the intended production host. It has
+      previous deployments, but no college domain attached.
 - [ ] **Hosting for the CMS** (WordPress). The plan assumes `cms.snccollegedpr.in` unless the
-      owner says otherwise.
-- [ ] **DNS access** for `snccollegedpr.in`, to point the domain at the new hosting.
+      owner says otherwise. The linked Vercel project's current `WORDPRESS_URL` points to
+      `dev-snc-dpr.pantheonsite.io`, which returned 403/504 on 2026-12-06. The public
+      `snccollegedpr.in` WordPress host does not serve the `snc/v1` API (404).
+- [ ] **DNS access** for `snccollegedpr.in`, to point the domain at the new hosting. The
+      domain still serves the old site as of 2026-12-06.
 - [x] ~~**wp-admin login for the development team**~~ **Done 2026-10-12** — Admin session
       established locally via WP auth cookies; all 12 wp-admin screenshots captured and
       embedded in `docs/CMS-HANDOVER-GUIDE.md` (`docs/screenshots/staff-guide/`).
