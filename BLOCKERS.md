@@ -116,11 +116,17 @@ settings as a placeholder.**
       `wp-content/uploads/`, so a restore also needs a database dump and the uploads folder.
 - [ ] **Hosting for the website** (Next.js) — confirm that the linked Vercel project
       `atulrajpurohit25-2344s-projects/frontend` is the intended production host. It has
-      previous deployments, but no college domain attached.
+      previous deployments, but no college domain attached. **Preview clarified 2026-12-06:**
+      the owner means `snccollege.vercel.app`, which is a different Vercel project. A push to
+      `main` deployed the frontend changes there; the locally authenticated Vercel account
+      cannot inspect that project.
 - [ ] **Hosting for the CMS** (WordPress). The plan assumes `cms.snccollegedpr.in` unless the
       owner says otherwise. The linked Vercel project's current `WORDPRESS_URL` points to
       `dev-snc-dpr.pantheonsite.io`, which returned 403/504 on 2026-12-06. The public
-      `snccollegedpr.in` WordPress host does not serve the `snc/v1` API (404).
+      `snccollegedpr.in` WordPress host does not serve the `snc/v1` API (404). The owner's
+      actual preview CMS is `universally-barbarian-traveler.wpcomstaging.com`; its public
+      `snc/v1` API works, but wp-admin redirects to WordPress.com authentication. CMS write
+      access is still needed to publish the local content and media changes there.
 - [ ] **DNS access** for `snccollegedpr.in`, to point the domain at the new hosting. The
       domain still serves the old site as of 2026-12-06.
 - [x] ~~**wp-admin login for the development team**~~ **Done 2026-10-12** — Admin session

@@ -1391,3 +1391,17 @@ other section roots (`/about`, `/admissions`, `/iqac`, `/students`) still use th
 **Deviations from plan:** none. Webpack is an installed Next.js 16 build option and avoids the observed Turbopack font failure.
 
 **Open questions:** Confirm the intended Vercel project and WordPress host; provide access to the CMS hosting and the domain's DNS account. The CMS must receive the local database and uploads before the domain is switched.
+
+---
+
+## Phase H follow-up — owner-identified preview deployment — 2026-12-06
+
+**Status:** frontend updates live on `snccollege.vercel.app`; WordPress preview content updates await CMS write access.
+
+**Summary:** The owner clarified that the target is `snccollege.vercel.app`, backed by `universally-barbarian-traveler.wpcomstaging.com`, not the public `snccollegedpr.in` site or the previously linked Pantheon project. The preview CMS serves the custom `snc/v1` API and has the same staff and leader record IDs as local WordPress. It still publishes Lecturer designations, the old VMOU text, the old dress code, no chairman photo and no admission-form document. Its wp-admin redirects to WordPress.com login; no authenticated WordPress connection is available yet. The owner offered another access method, and the access details were requested without asking for passwords in chat.
+
+**Frontend deployment:** Remote `main` had already merged the earlier feature branch at `edec29d`. The two follow-up commits were rebased onto it and pushed as `64bda2d`. The live page then showed the larger Hindi-name class (`text-xs` / `lg:text-sm`), and the faculty page placed Class IV staff after the other non-teaching staff. All nine relevant routes returned HTTP 200. The remaining outdated items on those routes come from the preview CMS.
+
+**Security maintenance:** The Next.js 16.4.0 production build reported a known security vulnerability, and `npm audit --omit=dev` found one critical runtime advisory. Updated `next` and `eslint-config-next` to 16.5.0, then applied non-breaking dependency fixes with `npm audit fix`. The full audit now reports zero vulnerabilities. ESLint passed with zero errors and the pre-existing PostCSS warning; TypeScript and a production build against the actual preview CMS passed. This package update still needs to be committed and pushed.
+
+**Remaining work:** Obtain authenticated access to the WordPress.com preview, back up its current data, apply the targeted local CMS changes and media, verify the `snc/v1` API and live pages, then confirm the PDF download. The public `snccollegedpr.in` deployment is a separate Phase H decision.
