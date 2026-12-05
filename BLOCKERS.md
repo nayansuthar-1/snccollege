@@ -43,7 +43,7 @@ invented fact is published as if the college had said it. See
 - [ ] **Principal's full name**, qualifications and photograph. The leadership message is
       currently published under the title "The Principal" because the name is not known.
 - [ ] **Principal's message text** (150–300 words).
-- [ ] **Chairman's photograph.** The message text is already published.
+- [x] ~~**Chairman's photograph.**~~ **Supplied 2026-12-06:** the owner's photograph of Mr. Prashant Choubisa is uploaded to WordPress and shown in his leadership message.
 - [x] ~~**NAAC status**~~ — **Confirmed NOT accredited 2026-10-13:** College explicitly answered "No"
       to accreditation. Settles all prior questions; no NAAC grade or false accreditation claim
       is published anywhere, perfectly adhering to `.agents/rules/10-never-invent-content.md`.
@@ -83,7 +83,7 @@ invented fact is published as if the college had said it. See
 ## P3 — Nice to have
 
 - [ ] Blank student forms — transfer certificate, character certificate, bonafide
-      certificate, railway concession.
+      certificate, railway concession. **The admission form was supplied 2026-12-06** and is available on the How to Apply page and in Downloads.
 - [x] ~~**5–10 photographs each for recent events (sports week, NSS camp, cultural day, science exhibition).**~~ — **Supplied 2026-10-16:** 32 verified event photos imported across 4 published albums: NSS Special Camp 2026 (8 photos), Annual Sports Week 2026 (9 photos), Campus & Infrastructure (9 photos), and Seminars & Cultural Events (6 photos). Old sample albums deleted. Live on `/campus-life/gallery` with interactive lightbox.
 
 ---

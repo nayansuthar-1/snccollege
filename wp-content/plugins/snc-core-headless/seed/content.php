@@ -183,7 +183,6 @@ function snc_seed_pages(): array {
                 'Affiliated to Govind Guru Tribal University (GGTU), Banswara (Order: F/GGTU/Affiliation/2025/1992)',
                 'AISHE Code: C-60759',
                 'Undergraduate programmes: B.A. and B.Sc.',
-                'Study centre of Vardhman Mahaveer Open University (VMOU), Kota',
                 // Not italicised: the Devanagari fallback fonts have no true italic and the
                 // browser's synthesised slant is unreadable at body size.
                 'Motto: <span lang="sa">तमसो मा ज्योतिर्गमय</span> — “Lead me from darkness to light”',
@@ -200,7 +199,6 @@ function snc_seed_pages(): array {
                 ['2009', 'ISO 9001:2008 certification for institutions run by Pragati Sansthan.'],
                 ['2010', 'Pragati Public School, an English-medium school, started at Simalwara.'],
                 ['2012', 'Foundation laid for the college’s own building at Simalwara (26,000 sq. ft.).'],
-                ['2014', 'VMOU, Kota study centre for distance education established at SNC College, Simalwara.'],
                 ['2015', 'Authorised RKCL study centre started at SNC College, Simalwara.'],
             ])],
 
@@ -225,11 +223,9 @@ function snc_seed_pages(): array {
                 '<strong>Career readiness</strong> — skills and guidance for real-world challenges.',
             ])],
 
-        'about/affiliations' => ['Affiliations', 'Universities with which the college is affiliated or associated.',
+        'about/affiliations' => ['Affiliations', 'University affiliation of the college.',
             snc_b_h('Govind Guru Tribal University, Banswara')
-            . snc_b_p('Shiv Narayan Choubisa College is affiliated to Govind Guru Tribal University (GGTU), Banswara (Affiliation Order No. F/GGTU/Affiliation/2025/1992). Admissions, syllabus, examinations and degrees follow GGTU rules. Website: <a href="https://ggtu.ac.in">ggtu.ac.in</a>')
-            . snc_b_h('Vardhman Mahaveer Open University, Kota')
-            . snc_b_p('The college hosts a Distance Education Study Centre of Vardhman Mahaveer Open University (VMOU), Kota. Website: <a href="https://vmou.ac.in">vmou.ac.in</a>')],
+            . snc_b_p('Shiv Narayan Choubisa College is affiliated to Govind Guru Tribal University (GGTU), Banswara (Affiliation Order No. F/GGTU/Affiliation/2025/1992). Admissions, syllabus, examinations and degrees follow GGTU rules. Website: <a href="https://ggtu.ac.in">ggtu.ac.in</a>')],
 
         'about/infrastructure' => ['Infrastructure', 'A campus designed for learning and growth.',
             snc_b_p('The college functions from its own building at Simalwara (foundation laid in 2012, about 26,000 sq. ft.). Facilities are planned to provide a safe and focused learning environment.')
@@ -288,7 +284,7 @@ function snc_seed_pages(): array {
             snc_b_ul([
                 'Check the eligibility for your programme on the <a href="/admissions">Admissions</a> page.',
                 'Read the latest <a href="/students/notices?type=admission">admission news updates</a> for the current session’s dates.',
-                'Complete the admission form as instructed in the update (online or at the college office).',
+                'Download and complete the admission form, then submit it at the college office.',
                 'Submit the form with the required documents and keep a copy for your records.',
                 'Check the <a href="/admissions/merit-lists">merit lists</a> and complete fee deposit and document verification on time.',
             ], true, 'snc-steps')
@@ -330,7 +326,7 @@ function snc_seed_pages(): array {
             . snc_b_h('To be brought by the student')
             . snc_b_ul(['Identity card', 'College bag'])
             . snc_b_h('Dress code rules')
-            . snc_b_p('Students must wear the college uniform on all days except Wednesday and Thursday, when they may wear attire of their choice. Entry to the campus is allowed only in proper uniform on the prescribed days.')],
+            . snc_b_p('Students must wear the college uniform on all days except Thursday, when they may wear attire of their choice. Entry to the campus is allowed only in proper uniform on the prescribed days.')],
 
         'students' => ['Student Corner', 'News updates, syllabus, question papers, forms and student services in one place.',
             snc_b_p('This section brings together important academic information and services for students — news updates, syllabus, previous year question papers, downloadable forms, migration assistance and support cells.')],
@@ -450,7 +446,7 @@ function snc_seed_faculty(): array {
         [
             'name'           => 'Mrs. Vidhya Patidar',
             'slug'           => 'mrs-vidhya-patidar',
-            'designation'    => 'Lecturer',
+            'designation'    => 'Assistant Professor',
             'qualification'  => 'M.Sc.',
             'experience'     => '12 Years',
             'email'          => 'patidarvidhya111@gmail.com',
@@ -463,7 +459,7 @@ function snc_seed_faculty(): array {
         [
             'name'           => 'Mr. Pratik Pandya',
             'slug'           => 'mr-pratik-pandya',
-            'designation'    => 'Lecturer',
+            'designation'    => 'Assistant Professor',
             'qualification'  => 'M.Sc.',
             'experience'     => '7 Years',
             'email'          => 'pratikpandya080@gmail.com',
@@ -476,7 +472,7 @@ function snc_seed_faculty(): array {
         [
             'name'           => 'Mr. Ramesh Chandra Roat',
             'slug'           => 'mr-ramesh-chandra-roat',
-            'designation'    => 'Lecturer',
+            'designation'    => 'Assistant Professor',
             'qualification'  => 'M.A.',
             'experience'     => '3 Years',
             'email'          => 'rameshroat@gmail.com',
@@ -489,7 +485,7 @@ function snc_seed_faculty(): array {
         [
             'name'           => 'Mr. Pannalal Amaliya',
             'slug'           => 'mr-pannalal-amaliya',
-            'designation'    => 'Lecturer',
+            'designation'    => 'Assistant Professor',
             'qualification'  => 'M.A., Net',
             'experience'     => '1 Year',
             'email'          => 'pannalalamaliya62@gmail.com',
@@ -502,7 +498,7 @@ function snc_seed_faculty(): array {
         [
             'name'           => 'Mr. Dilip Gadiya Lohar',
             'slug'           => 'mr-dilip-gadiya-lohar',
-            'designation'    => 'Lecturer',
+            'designation'    => 'Assistant Professor',
             'qualification'  => 'M.A.',
             'experience'     => '0',
             'email'          => 'dilipgadiyalohar144@gmail.com',
@@ -515,7 +511,7 @@ function snc_seed_faculty(): array {
         [
             'name'           => 'Miss. Hemangi Bhoi',
             'slug'           => 'miss-hemangi-bhoi',
-            'designation'    => 'Lecturer',
+            'designation'    => 'Assistant Professor',
             'qualification'  => 'M.A.',
             'experience'     => '0',
             'email'          => 'hbhoi732001@gmail.com',
