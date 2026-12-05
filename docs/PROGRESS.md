@@ -1409,3 +1409,17 @@ other section roots (`/about`, `/admissions`, `/iqac`, `/students`) still use th
 **Preview update check, 2026-12-06:** The owner showed WordPress Studio's `Updating…` state for `universally-barbarian-traveler.wpcomstaging.com`. Repeated public API checks during the following minutes still returned six Lecturer designations, no chairman photo, no admission-form document, VMOU text and the Wednesday/Thursday dress exception. The source WordPress Studio site's local path was requested to determine whether its preview is copying the edited Laragon database and uploads. No CMS change was claimed live on the basis of the update indicator alone.
 
 **Owner-requested recheck:** A fresh cache-busted CMS API request still returned all of the older values above. The Vercel site rendered the new Hindi-name size and placed Class IV staff last, but its About, faculty, admission-kit, leadership and download pages still reflected the old preview CMS. The source path or authenticated CMS access remains the next dependency.
+
+---
+
+## Phase H follow-up — WordPress Studio preview content sync — 2026-12-06
+
+**Status:** preview CMS published and verified; Vercel page cache refresh pending at the first check.
+
+**Summary:** The owner provided the WordPress Studio site path `C:\Users\Nayan Suthar\Studio\localhost-20261128-075543-dn0u973cg825`. Studio CLI confirmed this local site is linked to `universally-barbarian-traveler.wpcomstaging.com` and authenticated to WordPress.com. The Studio SQLite site was distinct from Laragon's MySQL site, explaining why an earlier Studio preview update had copied older records. A full Studio backup was created at `C:\Temp\snc-studio-before-owner-sync-2026-12-06.zip` (62,421,556 bytes) before any edits.
+
+**Changes:** Exported only the owner-approved Laragon records: five page bodies, 13 staff order/designation values, the chairman attachment, and the admission-form document and PDF. A Studio WP-CLI dry run matched the page/staff identities and found five pages, nine staff records, the missing chairman photo and the missing document. The targeted import updated those records using WordPress APIs and media handling. The two changed plugin seed files were copied into Studio; the other six plugin file hash differences were only line endings, with identical normalized content. `studio preview update universally-barbarian-traveler.wpcomstaging.com` completed successfully and retained the existing preview URL.
+
+**Verification:** Studio local and published preview APIs show zero Lecturer titles, six Assistant Professor titles, Class IV staff last, no VMOU mention on the three About pages, Thursday as the sole dress exception, a chairman photo and a linked admission form on How to Apply and in Documents. The preview JPEG and 7,712,635-byte PDF both returned HTTP 200. The first Vercel page check still hit its old CDN/ISR cache (`X-Vercel-Cache: HIT`, age 87 seconds); the local revalidation secret did not match the live Vercel project (401), so the site must refresh through its normal build/cache cycle. The frontend's previously deployed Hindi-size and Class IV order changes remained visible.
+
+**Files changed:** WordPress Studio SQLite content and media, its two plugin seed files, `BLOCKERS.md`, this log. Import helpers under `scratch/` are ignored by Git and were not published. The source Laragon CMS and the public `snccollegedpr.in` site were not changed by this sync.
