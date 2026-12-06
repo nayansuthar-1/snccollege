@@ -1452,7 +1452,7 @@ other section roots (`/about`, `/admissions`, `/iqac`, `/students`) still use th
 
 ## Phase H follow-up — separate Class IV staff — 2026-12-06
 
-**Status:** CMS published; frontend verified for deployment.
+**Status:** done; CMS and frontend live on `snccollege.vercel.app`.
 
 **Summary:** The owner requested a separate Class IV section below Non-teaching staff. Added `Class IV` (`class-iv`) to the existing WordPress Staff Types taxonomy and assigned it to the three verified Class IV records: Hanju Roat, Jeeva Arhoda and Kantilal Roat. The frontend orders Teaching, Non-teaching and Class IV as distinct sections and no longer sorts Class IV designations inside Non-teaching. Names, photographs and card details continue to come from WordPress. The existing serializer and TypeScript `Term` contract already support the new taxonomy value.
 
@@ -1465,3 +1465,5 @@ other section roots (`/about`, `/admissions`, `/iqac`, `/students`) still use th
 **Screenshots:** `docs/screenshots/phase-H/class-iv-follow-up/faculty-class-iv-{360,768,1280,1440}.png` show the Administration filter with separate Non-teaching and Class IV sections. The existing container, spacing, card grid and colours were retained.
 
 **Deviations / open questions:** None. The Studio preview is the owner's specified CMS; the separate Laragon database was not migrated in this change.
+
+**Live verification:** Commit `4ad5dc3` was pushed to main and GitHub reported Vercel deployment success. After the data cache refreshed, browser checks on the live All view confirmed Teaching 7, Non-teaching 3 and Class IV 3; Administration shows Non-teaching 3 and Class IV 3. The separate Class IV heading and all three portraits were visually verified at 1280 px with no horizontal overflow. Full Part C scans showed only the existing ticker keyframe and two form loading spinners.
