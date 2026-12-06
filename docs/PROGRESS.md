@@ -1472,7 +1472,7 @@ other section roots (`/about`, `/admissions`, `/iqac`, `/students`) still use th
 
 ## Phase H follow-up — larger Hindi header name — 2026-12-06
 
-**Status:** verified for deployment.
+**Status:** done; live on `snccollege.vercel.app`.
 
 **Summary:** The owner requested a larger Hindi header name that remains visually subordinate to the English name. Increased the Kruti Dev header line from 16/18 px to 18/20 px at tablet/desktop sizes, with 22 px on screens at least 1536 px wide. Documented the brand size exception in design system §3.2. The mobile header below 640 px retains its existing compact English-only layout.
 
@@ -1481,3 +1481,5 @@ other section roots (`/about`, `/admissions`, `/iqac`, `/students`) still use th
 **Verification:** Lint passed with only the existing PostCSS warning; TypeScript and the final production build passed against the published preview CMS. No banned patterns in the changed component; no stylesheet changes. Screenshots at 360/768/1280/1440/1536 px show the name fitting above the English line without clipping or horizontal overflow (`scrollWidth === innerWidth`). Screenshots: `docs/screenshots/phase-H/hindi-header-size/home-{360,768,1280,1440,1536}.png`.
 
 **Deviations / open questions:** Owner-requested brand sizes documented in §3.2; none outstanding.
+
+**Live verification:** Commit `3458a01` was pushed to main and Vercel reported deployment success. The live homepage rendered the new header classes and the 22 px Hindi name at 1536 px, with no horizontal overflow. The live header was visually inspected after deployment.
