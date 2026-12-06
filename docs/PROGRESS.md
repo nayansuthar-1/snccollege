@@ -1467,3 +1467,17 @@ other section roots (`/about`, `/admissions`, `/iqac`, `/students`) still use th
 **Deviations / open questions:** None. The Studio preview is the owner's specified CMS; the separate Laragon database was not migrated in this change.
 
 **Live verification:** Commit `4ad5dc3` was pushed to main and GitHub reported Vercel deployment success. After the data cache refreshed, browser checks on the live All view confirmed Teaching 7, Non-teaching 3 and Class IV 3; Administration shows Non-teaching 3 and Class IV 3. The separate Class IV heading and all three portraits were visually verified at 1280 px with no horizontal overflow. Full Part C scans showed only the existing ticker keyframe and two form loading spinners.
+
+---
+
+## Phase H follow-up — larger Hindi header name — 2026-12-06
+
+**Status:** verified for deployment.
+
+**Summary:** The owner requested a larger Hindi header name that remains visually subordinate to the English name. Increased the Kruti Dev header line from 16/18 px to 18/20 px at tablet/desktop sizes, with 22 px on screens at least 1536 px wide. Documented the brand size exception in design system §3.2. The mobile header below 640 px retains its existing compact English-only layout.
+
+**Files changed:** `frontend/components/layout/BrandMark.tsx`, `docs/01-DESIGN-SYSTEM.md`, this log and screenshots.
+
+**Verification:** Lint passed with only the existing PostCSS warning; TypeScript and the final production build passed against the published preview CMS. No banned patterns in the changed component; no stylesheet changes. Screenshots at 360/768/1280/1440/1536 px show the name fitting above the English line without clipping or horizontal overflow (`scrollWidth === innerWidth`). Screenshots: `docs/screenshots/phase-H/hindi-header-size/home-{360,768,1280,1440,1536}.png`.
+
+**Deviations / open questions:** Owner-requested brand sizes documented in §3.2; none outstanding.

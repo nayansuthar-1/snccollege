@@ -33,7 +33,7 @@ export default function BrandMark({ logo, hindiName, affiliation }: BrandMarkPro
       />
       <span className="min-w-0">
         {hindiName && (
-          <LegacyHindiName text={hindiName} face="header" className="hidden text-base leading-tight text-primary-800 sm:block lg:text-lg" />
+          <LegacyHindiName text={hindiName} face="header" className="hidden text-lg leading-tight text-primary-800 sm:block lg:text-xl 2xl:text-[22px]" />
         )}
         <span className="block font-college text-[12.5px] font-bold uppercase leading-tight tracking-wide text-primary-800 sm:whitespace-nowrap sm:text-base lg:text-lg 2xl:text-xl">
           SHIV NARAYAN CHOUBISA COLLEGE

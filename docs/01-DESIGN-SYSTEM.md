@@ -175,7 +175,7 @@ Brand colours are taken from the SNC emblem (deep navy field, gold laurel/letter
 
 Load with `display: 'swap'`, `subsets: ['latin']` for the Google fonts. No `<link>` tags to Google Fonts. No other families. The Kruti Dev files use a legacy keyboard encoding rather than Unicode Devanagari, so only the verified Hindi college name is converted for display; the Unicode CMS value remains in the DOM for screen readers and as the visible fallback if either font cannot load. This owner-requested brand exception does not apply to Hindi notices or running text.
 
-The header Hindi brand uses `text-base lg:text-lg` so the legacy font's small glyph metrics still produce a readable name. The footer Hindi brand uses `text-base`. Kruti Dev 600 has an intrinsic calligraphic slant; the owner-requested footer brand is the sole exception to the usual no-italic Devanagari rule. No CSS italic is applied.
+The header Hindi brand uses `text-lg lg:text-xl 2xl:text-[22px]` to compensate for the Kruti Dev face's smaller visible glyphs: the owner wants it slightly smaller visually than the English name. The footer Hindi brand uses `text-base`. Kruti Dev 600 has an intrinsic calligraphic slant; the owner-requested footer brand is the sole exception to the usual no-italic Devanagari rule. No CSS italic is applied.
 
 **Type scale** (mobile → desktop). Use these combinations only.
 
