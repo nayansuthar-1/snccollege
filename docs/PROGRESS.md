@@ -1447,3 +1447,21 @@ other section roots (`/about`, `/admissions`, `/iqac`, `/students`) still use th
 **Open questions:** None for the font implementation.
 
 **Live verification:** Commit `4966a44` was pushed to `main`, and the public GitHub commit status reported `Vercel: success` with “Deployment has completed.” A cache-busted request to `https://snccollege.vercel.app/` returned HTTP 200 with `X-Vercel-Cache: PRERENDER`, the converted legacy string, and the readable Unicode Hindi name. The deployed CSS includes the header and footer Kruti font rules; all three emitted `.ttf` font assets returned HTTP 200 with `font/ttf` content type.
+
+---
+
+## Phase H follow-up — separate Class IV staff — 2026-12-06
+
+**Status:** CMS published; frontend verified for deployment.
+
+**Summary:** The owner requested a separate Class IV section below Non-teaching staff. Added `Class IV` (`class-iv`) to the existing WordPress Staff Types taxonomy and assigned it to the three verified Class IV records: Hanju Roat, Jeeva Arhoda and Kantilal Roat. The frontend orders Teaching, Non-teaching and Class IV as distinct sections and no longer sorts Class IV designations inside Non-teaching. Names, photographs and card details continue to come from WordPress. The existing serializer and TypeScript `Term` contract already support the new taxonomy value.
+
+**CMS deployment:** Backed up the Studio site to `scratch/snc-studio-before-class-iv-2026-12-06.zip` (70,296,383 bytes), then ran a guarded migration that checked the exact names, designations and original categories before writing. Copied the two reviewed plugin files to Studio and published its connected preview. The public preview API now returns Teaching 7, Non-teaching 3 and Class IV 3. Editors can select Class IV under Faculty & Staff → edit member → Staff Types. Plugin version 2.0.1 inserts the default term on existing installations.
+
+**Files changed:** `frontend/components/academics/FacultyGroups.tsx`, `wp-content/plugins/snc-core-headless/includes/taxonomies.php`, `wp-content/plugins/snc-core-headless/snc-core-headless.php`, this log and screenshots.
+
+**Checks:** Lint and TypeScript passed, with only the pre-existing PostCSS lint warning; PHP syntax checks and production build passed. Changed frontend file has no banned-pattern matches. Browser verification using the published CMS confirmed section counts of 7/3/3 on All, and 3/3 on Administration; one H1, zero images missing alt, and no horizontal overflow at 360/768/1280/1440 px. The three portraits loaded with nonzero natural widths. The first restricted browser could not load external images; repeating with network access resolved that environment issue.
+
+**Screenshots:** `docs/screenshots/phase-H/class-iv-follow-up/faculty-class-iv-{360,768,1280,1440}.png` show the Administration filter with separate Non-teaching and Class IV sections. The existing container, spacing, card grid and colours were retained.
+
+**Deviations / open questions:** None. The Studio preview is the owner's specified CMS; the separate Laragon database was not migrated in this change.

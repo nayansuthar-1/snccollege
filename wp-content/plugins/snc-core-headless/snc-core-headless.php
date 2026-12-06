@@ -3,7 +3,7 @@
  * Plugin Name: SNC College Headless Core
  * Plugin URI:  https://snccollegedpr.in/
  * Description: Content model, admin screens and REST API (snc/v1) for the Shiv Narayan Choubisa College headless website. See docs/02-IMPLEMENTATION-PLAN.md Part B.
- * Version:     2.0.0
+ * Version:     2.0.1
  * Author:      Singularity Labs
  * License:     GPL-2.0+
  * Text Domain: snc-core
@@ -14,7 +14,7 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-define('SNC_CORE_VERSION', '2.0.0');
+define('SNC_CORE_VERSION', '2.0.1');
 define('SNC_CORE_PATH', plugin_dir_path(__FILE__));
 define('SNC_CORE_URL', plugin_dir_url(__FILE__));
 

@@ -115,7 +115,7 @@ function snc_default_terms(): array {
             'fee' => 'Fee Structure', 'committee-order' => 'Committee Order', 'anti-ragging' => 'Anti-Ragging', 'other' => 'Other',
         ],
         'program_department' => ['arts' => 'Arts', 'science' => 'Science', 'administration' => 'Administration'],
-        'staff_type'         => ['teaching' => 'Teaching', 'non-teaching' => 'Non-teaching'],
+        'staff_type'         => ['teaching' => 'Teaching', 'non-teaching' => 'Non-teaching', 'class-iv' => 'Class IV'],
         'category'           => ['news' => 'News', 'events' => 'Events', 'press-notes' => 'Press Notes'],
     ];
 }

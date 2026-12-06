@@ -2,7 +2,7 @@ import PersonCard from '@/components/cards/PersonCard';
 import type { Person } from '@/lib/wp/types';
 
 /** Staff-type slugs in the order shown; any other type follows in the order WordPress returns. */
-const STAFF_TYPE_ORDER = ['teaching', 'non-teaching'];
+const STAFF_TYPE_ORDER = ['teaching', 'non-teaching', 'class-iv'];
 
 type Group = { key: string; heading: string; people: Person[] };
 
@@ -19,13 +19,6 @@ function groupByStaffType(people: Person[]): Group[] {
     const index = STAFF_TYPE_ORDER.indexOf(key);
     return index === -1 ? STAFF_TYPE_ORDER.length : index;
   };
-  const nonTeaching = groups.get('non-teaching');
-  if (nonTeaching) {
-    nonTeaching.people.sort((a, b) =>
-      Number(/^class\s*(?:iv|fourth|4)(?:\b|\s)/i.test(a.designation)) -
-      Number(/^class\s*(?:iv|fourth|4)(?:\b|\s)/i.test(b.designation)),
-    );
-  }
   return [...groups.values()].sort((a, b) => rank(a.key) - rank(b.key));
 }
 
