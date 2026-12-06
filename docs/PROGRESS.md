@@ -1430,13 +1430,13 @@ other section roots (`/about`, `/admissions`, `/iqac`, `/students`) still use th
 
 ## Phase H follow-up — owner-supplied brand fonts — 2026-12-06
 
-**Status:** local verification complete; deployment verification pending.
+**Status:** done; deployed to `snccollege.vercel.app`.
 
 **Summary:** The three supplied font files exactly match the copies in the repository by SHA-256. Albertus Extra Bold already served the English college name. The owner chose Kruti Dev for the Hindi name with a safe converted display and readable Unicode retained. Both Kruti files use legacy keyboard encoding and have no Unicode Devanagari glyphs, so the exact CMS Hindi name was visually checked after conversion in both faces. The header uses Kruti Dev 710 at `text-base lg:text-lg`; the footer uses Kruti Dev 600 Bold. A client component keeps the CMS Unicode name available to screen readers and as the visible fallback until the matching font loads, or whenever the CMS name differs from the verified phrase.
 
 **Files changed:** `frontend/app/layout.tsx`, `frontend/app/globals.css`, `frontend/components/layout/BrandMark.tsx`, `frontend/components/layout/SiteFooter.tsx`, new `frontend/components/layout/LegacyHindiName.tsx`, the two Kruti font filenames (renamed to lowercase `.ttf` for Next.js), `docs/01-DESIGN-SYSTEM.md`, this log, and screenshots below.
 
-**Acceptance checklist:** Supplied font hashes match; local production build passes; header and footer visibly render the converted name using the selected Kruti faces; the Unicode source remains in the DOM and renders when a face is unavailable; no horizontal overflow at 360, 768, 1280 or 1440 px; desktop menu and mobile drawer remain usable. The final live deployment check is pending.
+**Acceptance checklist:** Supplied font hashes match; local production build passes; header and footer visibly render the converted name using the selected Kruti faces; the Unicode source remains in the DOM and renders when a face is unavailable; no horizontal overflow at 360, 768, 1280 or 1440 px; desktop menu and mobile drawer remain usable; Vercel deployment and live font assets verified.
 
 **Banned-pattern check output:** No newly introduced matches. Existing matches are the layered notice ticker `@keyframes`, `motion-safe:animate-spin` in the two enquiry/admission forms, and a factual NAAC comment in `config/navigation.ts`. Lint passed with only the pre-existing `postcss.config.mjs` warning; `tsc --noEmit` and `npm run build` passed.
 
@@ -1445,3 +1445,5 @@ other section roots (`/about`, `/admissions`, `/iqac`, `/students`) still use th
 **Deviations from plan:** The owner specifically requested the three local brand faces, so design system §3.2 now permits them for the college name while Merriweather and Plus Jakarta Sans remain the page fonts. Kruti Dev 600 has an intrinsic calligraphic slant visible in the footer brand; no CSS italic is applied. The CMS and all other Hindi text remain Unicode.
 
 **Open questions:** None for the font implementation.
+
+**Live verification:** Commit `4966a44` was pushed to `main`, and the public GitHub commit status reported `Vercel: success` with “Deployment has completed.” A cache-busted request to `https://snccollege.vercel.app/` returned HTTP 200 with `X-Vercel-Cache: PRERENDER`, the converted legacy string, and the readable Unicode Hindi name. The deployed CSS includes the header and footer Kruti font rules; all three emitted `.ttf` font assets returned HTTP 200 with `font/ttf` content type.
