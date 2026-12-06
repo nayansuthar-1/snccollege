@@ -24,7 +24,7 @@ This document is the **single source of truth** for how the site looks and behav
 1. Clean, quiet, institutional. It must look like a serious Indian college website, not a startup landing page.
 2. Generous whitespace. Every section uses the standard section padding (§4.3). No cramped blocks.
 3. Two colours (navy + gold) on neutral greys/white. No other brand colours, no gradients on text, no glow shadows.
-4. Two font families only (Merriweather + Plus Jakarta Sans), loaded via `next/font`.
+4. Merriweather and Plus Jakarta Sans remain the page fonts. The owner-approved college-name exception uses three supplied local faces through `next/font` (§3.2).
 5. **No invented facts.** No fake fees, seat counts, accreditation grades, statistics, testimonials, or programmes. If WordPress has no data, render an empty state or hide the section.
 6. No auto-opening popups, no blinking text, no marquee tickers, no infinite decorative animations.
 7. Every page is fully usable at 360 px wide and by keyboard only.
@@ -169,8 +169,13 @@ Brand colours are taken from the SNC emblem (deep navy field, gold laurel/letter
 | Display & headings (H1, H2, page hero, card titles in "message" blocks) | **Merriweather** 700 | `next/font/google`, variable `--font-merriweather`. Weight 900 is **not** loaded: nothing uses `font-black` (this document bans it outside an optional hero title) and the extra file delayed the text LCP by ~0.3 s. Add `'900'` back only if a hero title actually needs it. |
 | Body, UI, nav, buttons, H3–H6 | **Plus Jakarta Sans** 400, 500, 600, 700 | `next/font/google`, variable `--font-jakarta` |
 | Hindi (Devanagari) fallback only | System fonts: Nirmala UI (Windows), Noto Sans Devanagari (Android), Kohinoor Devanagari (iOS/macOS) | Listed in the `--font-sans` stack after Plus Jakarta Sans; no web font download. (The Noto web font via `next/font` fails under Turbopack in Next 16.4, so do not add it back.) |
+| English college-name brand | **Albertus Extra Bold** | Owner-supplied `albr85w.ttf` via `next/font/local`, used in header/footer brand text. |
+| Hindi college name in header | **Kruti Dev 710** | Owner-supplied `kruti-dev-710.ttf` via `next/font/local`; visible legacy text is shown only after the face loads. |
+| Hindi college name in footer | **Kruti Dev 600 Bold** | Owner-supplied `kruti-dev-600.ttf` via `next/font/local`; visible legacy text is shown only after the face loads. |
 
-Load with `display: 'swap'`, `subsets: ['latin']`. No `<link>` tags to Google Fonts. No other families.
+Load with `display: 'swap'`, `subsets: ['latin']` for the Google fonts. No `<link>` tags to Google Fonts. No other families. The Kruti Dev files use a legacy keyboard encoding rather than Unicode Devanagari, so only the verified Hindi college name is converted for display; the Unicode CMS value remains in the DOM for screen readers and as the visible fallback if either font cannot load. This owner-requested brand exception does not apply to Hindi notices or running text.
+
+The header Hindi brand uses `text-base lg:text-lg` so the legacy font's small glyph metrics still produce a readable name. The footer Hindi brand uses `text-base`. Kruti Dev 600 has an intrinsic calligraphic slant; the owner-requested footer brand is the sole exception to the usual no-italic Devanagari rule. No CSS italic is applied.
 
 **Type scale** (mobile → desktop). Use these combinations only.
 

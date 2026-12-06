@@ -1414,7 +1414,7 @@ other section roots (`/about`, `/admissions`, `/iqac`, `/students`) still use th
 
 ## Phase H follow-up — WordPress Studio preview content sync — 2026-12-06
 
-**Status:** preview CMS published and verified; Vercel page cache refresh pending at the first check.
+**Status:** preview CMS and all owner-requested changes live on `snccollege.vercel.app`.
 
 **Summary:** The owner provided the WordPress Studio site path `C:\Users\Nayan Suthar\Studio\localhost-20261128-075543-dn0u973cg825`. Studio CLI confirmed this local site is linked to `universally-barbarian-traveler.wpcomstaging.com` and authenticated to WordPress.com. The Studio SQLite site was distinct from Laragon's MySQL site, explaining why an earlier Studio preview update had copied older records. A full Studio backup was created at `C:\Temp\snc-studio-before-owner-sync-2026-12-06.zip` (62,421,556 bytes) before any edits.
 
@@ -1423,3 +1423,25 @@ other section roots (`/about`, `/admissions`, `/iqac`, `/students`) still use th
 **Verification:** Studio local and published preview APIs show zero Lecturer titles, six Assistant Professor titles, Class IV staff last, no VMOU mention on the three About pages, Thursday as the sole dress exception, a chairman photo and a linked admission form on How to Apply and in Documents. The preview JPEG and 7,712,635-byte PDF both returned HTTP 200. The first Vercel page check still hit its old CDN/ISR cache (`X-Vercel-Cache: HIT`, age 87 seconds); the local revalidation secret did not match the live Vercel project (401), so the site must refresh through its normal build/cache cycle. The frontend's previously deployed Hindi-size and Class IV order changes remained visible.
 
 **Files changed:** WordPress Studio SQLite content and media, its two plugin seed files, `BLOCKERS.md`, this log. Import helpers under `scratch/` are ignored by Git and were not published. The source Laragon CMS and the public `snccollegedpr.in` site were not changed by this sync.
+
+**Final public verification:** A documentation-only `main` push triggered a fresh Vercel build against the updated preview CMS; GitHub reported `Vercel: success` for commit `900f89f`. All nine affected Vercel routes returned HTTP 200. The homepage renders the larger Hindi brand and the chairman photo; Faculty shows six Assistant Professors, no Lecturer title and Class IV staff last; all three About pages omit VMOU; Admission Kit says Thursday only; Leadership Messages renders the chairman image; How to Apply and Downloads link the PDF. The live page's exact chairman image URL returned `image/jpeg` HTTP 200. The live admission-form link returned 308 to the preview CMS's PDF, whose HEAD request returned `application/pdf` HTTP 200 with 7,712,635 bytes. The older content observed immediately after the CMS update was the Vercel cache, and was replaced by the fresh build.
+
+---
+
+## Phase H follow-up — owner-supplied brand fonts — 2026-12-06
+
+**Status:** local verification complete; deployment verification pending.
+
+**Summary:** The three supplied font files exactly match the copies in the repository by SHA-256. Albertus Extra Bold already served the English college name. The owner chose Kruti Dev for the Hindi name with a safe converted display and readable Unicode retained. Both Kruti files use legacy keyboard encoding and have no Unicode Devanagari glyphs, so the exact CMS Hindi name was visually checked after conversion in both faces. The header uses Kruti Dev 710 at `text-base lg:text-lg`; the footer uses Kruti Dev 600 Bold. A client component keeps the CMS Unicode name available to screen readers and as the visible fallback until the matching font loads, or whenever the CMS name differs from the verified phrase.
+
+**Files changed:** `frontend/app/layout.tsx`, `frontend/app/globals.css`, `frontend/components/layout/BrandMark.tsx`, `frontend/components/layout/SiteFooter.tsx`, new `frontend/components/layout/LegacyHindiName.tsx`, the two Kruti font filenames (renamed to lowercase `.ttf` for Next.js), `docs/01-DESIGN-SYSTEM.md`, this log, and screenshots below.
+
+**Acceptance checklist:** Supplied font hashes match; local production build passes; header and footer visibly render the converted name using the selected Kruti faces; the Unicode source remains in the DOM and renders when a face is unavailable; no horizontal overflow at 360, 768, 1280 or 1440 px; desktop menu and mobile drawer remain usable. The final live deployment check is pending.
+
+**Banned-pattern check output:** No newly introduced matches. Existing matches are the layered notice ticker `@keyframes`, `motion-safe:animate-spin` in the two enquiry/admission forms, and a factual NAAC comment in `config/navigation.ts`. Lint passed with only the pre-existing `postcss.config.mjs` warning; `tsc --noEmit` and `npm run build` passed.
+
+**Screenshots:** `docs/screenshots/phase-H/font-follow-up/home-header-{360,768,1280,1440}.png`, `home-footer-{360,768,1280,1440}.png`, `mobile-drawer-360.png`, `about-menu-1280.png`. All four widths measured `scrollWidth === innerWidth`.
+
+**Deviations from plan:** The owner specifically requested the three local brand faces, so design system §3.2 now permits them for the college name while Merriweather and Plus Jakarta Sans remain the page fonts. Kruti Dev 600 has an intrinsic calligraphic slant visible in the footer brand; no CSS italic is applied. The CMS and all other Hindi text remain Unicode.
+
+**Open questions:** None for the font implementation.

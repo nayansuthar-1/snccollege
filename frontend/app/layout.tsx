@@ -19,6 +19,20 @@ const albertus = localFont({
   display: 'swap',
 });
 
+const krutiDev600 = localFont({
+  src: '../public/fonts/kruti-dev-600.ttf',
+  variable: '--font-kruti-600',
+  weight: '700',
+  display: 'swap',
+});
+
+const krutiDev710 = localFont({
+  src: '../public/fonts/kruti-dev-710.ttf',
+  variable: '--font-kruti-710',
+  weight: '400',
+  display: 'swap',
+});
+
 const merriweather = Merriweather({
   subsets: ['latin'],
   // 700 only: nothing uses font-black, and design system §3.2 bans 900 outside an optional
@@ -71,7 +85,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
   const waHref = whatsappHref(settings.whatsapp);
 
   return (
-    <html lang="en" suppressHydrationWarning className={`${merriweather.variable} ${jakarta.variable} ${albertus.variable}`}>
+    <html lang="en" suppressHydrationWarning className={`${merriweather.variable} ${jakarta.variable} ${albertus.variable} ${krutiDev600.variable} ${krutiDev710.variable}`}>
       <body suppressHydrationWarning className="min-h-dvh bg-white pb-16 font-sans text-ink-700 lg:pb-0">
         <SkipLink />
         <NoticeTicker notices={notices.items} />

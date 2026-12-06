@@ -6,6 +6,7 @@ import { footerImportantLinks, footerQuickLinks, type NavLink } from '@/config/n
 import { logoSrc } from '@/config/site';
 import { telHref } from '@/lib/contact';
 import type { Settings } from '@/lib/wp/types';
+import LegacyHindiName from './LegacyHindiName';
 import SocialLinks from './SocialLinks';
 
 function FooterHeading({ children }: { children: string }) {
@@ -65,9 +66,7 @@ export default function SiteFooter({ settings }: { settings: Settings }) {
                 SHIV NARAYAN CHOUBISA COLLEGE
               </p>
               {settings.hindi_name && (
-                <p lang="hi" className="mt-0.5 text-sm text-white/60">
-                  {settings.hindi_name}
-                </p>
+                <LegacyHindiName text={settings.hindi_name} face="footer" className="mt-0.5 block text-base font-bold leading-snug text-white/80" />
               )}
               {settings.aishe_code && (
                 <p className="mt-1 text-xs font-medium tracking-wide text-gold-400/90">

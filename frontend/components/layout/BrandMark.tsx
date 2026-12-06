@@ -2,6 +2,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { logoSrc } from '@/config/site';
 import type { Img } from '@/lib/wp/types';
+import LegacyHindiName from './LegacyHindiName';
 
 type BrandMarkProps = {
   logo?: Img | null;
@@ -32,9 +33,7 @@ export default function BrandMark({ logo, hindiName, affiliation }: BrandMarkPro
       />
       <span className="min-w-0">
         {hindiName && (
-          <span className="hidden text-xs font-semibold leading-tight text-primary-800 sm:block lg:text-sm">
-            {hindiName}
-          </span>
+          <LegacyHindiName text={hindiName} face="header" className="hidden text-base leading-tight text-primary-800 sm:block lg:text-lg" />
         )}
         <span className="block font-college text-[12.5px] font-bold uppercase leading-tight tracking-wide text-primary-800 sm:whitespace-nowrap sm:text-base lg:text-lg 2xl:text-xl">
           SHIV NARAYAN CHOUBISA COLLEGE
