@@ -1483,3 +1483,35 @@ other section roots (`/about`, `/admissions`, `/iqac`, `/students`) still use th
 **Deviations / open questions:** Owner-requested brand sizes documented in §3.2; none outstanding.
 
 **Live verification:** Commit `3458a01` was pushed to main and Vercel reported deployment success. The live homepage rendered the new header classes and the 22 px Hindi name at 1536 px, with no horizontal overflow. The live header was visually inspected after deployment.
+
+---
+
+## Phase C follow-up — faculty portraits and department correction — 2026-12-10
+
+**Status:** requested CMS update complete on the connected WordPress Studio preview.
+
+**Summary:** Replaced the featured portraits for Mrs. Ranjana Chouhan, Mrs. Vidhya Patidar, Mr. Ramesh Chandra Roat and Mr. Pannalal Amaliya with the four owner-supplied JPEGs. Corrected Mr. Ramesh Chandra Roat's `program_department` term from Science to Arts. Mrs. Ranjana Chouhan's CMS designation was already “Incharge Principal”; it was confirmed and retained. No other faculty fields or records were changed.
+
+**Files changed:** WordPress Studio database and media; `wp-content/plugins/snc-core-headless/seed/content.php`, four matching portraits under `seed/data/staff/`, `seed/data/staff/staff_directory_template.csv`, and this log. The repository seed now matches the correction so a future local reseed does not restore the previous portraits or Ramesh's Science term. No frontend file changed.
+
+**CMS deployment and verification:** Full Studio backups are `C:\Temp\snc-studio-before-teacher-photos-2026-12-10.zip` and `C:\Temp\snc-studio-after-teacher-photos-2026-12-10.zip`. The guarded migration dry run checked the four exact post IDs/names, existing designation/staff type/department, and source image SHA-256 hashes before applying. Studio local WP-CLI then showed the four new attachment IDs (1068–1071), expected image hashes, Ramesh in Arts and Ranjana's existing designation. `studio preview update universally-barbarian-traveler.wpcomstaging.com` completed; the final Studio status reports no unsynced local or preview changes. Its public `snc/v1/faculty` API returns the four matching portrait URLs and alt labels, Ramesh in Arts, and Ranjana as Incharge Principal; all four original media URLs return HTTP 200 with `image/jpeg` and byte lengths matching the supplied files. After the data cache refreshed, `snccollege.vercel.app/academics/faculty` returned HTTP 200 with all four new portrait filenames in its server-rendered HTML.
+
+**Checks:** `php -l` for edited seed PHP passed. `npx tsc --noEmit` passed. `npm run lint` passed with the pre-existing anonymous PostCSS default-export warning (0 errors). `npm run build` compiled and exited 0 after network access was granted for Google Fonts; the local Laragon WordPress endpoint at `127.0.0.1:8881` was offline during prerender, so the build used its documented empty-CMS fallback. `git diff --check` passed. Part C banned-pattern scans were empty except the existing ticker keyframe, two form loading spinners and the factual NAAC comment; no frontend file changed.
+
+**Screenshots:** none; this was a CMS record and media update, not a frontend layout change.
+
+**Deviations / open questions:** none for the requested changes. The public `snccollegedpr.in` migration and unrelated college inputs remain tracked in `BLOCKERS.md`.
+
+---
+
+## Phase C follow-up — Class IV portrait loading check — 2026-12-10
+
+**Status:** verified loading on the preview site; no CMS or frontend change was needed for these two portraits.
+
+**Summary:** The owner reported broken images for Jeeva Arhoda and Kantilal Roat. The published faculty API still points to their existing attachments with the expected alt text. The original WordPress JPEGs and the exact resized `i0.wp.com` URLs used by the live page now all return HTTP 200 with `image/jpeg`; Hanju Roat's comparison image does too. A fresh headless Chrome session on `snccollege.vercel.app/academics/faculty` loaded all three Class IV portraits with nonzero `naturalWidth` (Hanju 273, Jeeva 282, Kantilal 254). The screenshot shows all three portraits rendered and no horizontal overflow at 1280 px.
+
+**Files changed:** this log only. The four portrait and Ramesh Arts changes in the preceding entry are included in the requested Git push.
+
+**Screenshots:** `docs/screenshots/phase-C/class-iv-image-check-1280.png`.
+
+**Deviations / open questions:** none. The owner's broken-image screenshot could not be reproduced after the CMS preview sync; no speculative URL or image-processing change was made.

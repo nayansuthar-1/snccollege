@@ -477,7 +477,7 @@ function snc_seed_faculty(): array {
             'experience'     => '3 Years',
             'email'          => 'rameshroat@gmail.com',
             'public_contact' => false,
-            'department'     => 'science',
+            'department'     => 'arts',
             'staff_type'     => 'teaching',
             'photo'          => 'ramesh.jpg',
             'order'          => 4,
